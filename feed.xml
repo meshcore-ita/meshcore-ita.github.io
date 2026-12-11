@@ -4,8 +4,113 @@
   <id>https://meshcore-ita.github.io/blog/</id>
   <link rel="self" href="https://meshcore-ita.github.io/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/"/>
-  <updated>2026-10-29T10:00:00+01:00</updated>
+  <updated>2026-12-12T10:00:00+01:00</updated>
   <author><name>MeshCore ITA</name></author>
+  <entry>
+    <id>https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/</id>
+    <title>Awesome MeshCore diventa un catalogo: ricerca, filtri per paese e stelle GitHub</title>
+    <link rel="alternate" href="https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/"/>
+    <published>2026-12-12T10:00:00+01:00</published>
+    <updated>2026-12-12T10:00:00+01:00</updated>
+    <summary type="text">Un README di quasi 800 righe non si legge più: si cerca. Le 483 voci di awesome-meshcore ora vivono in un catalogo web con ricerca, filtri per categoria e paese, stelle GitHub e un indicatore di attività per ogni progetto.</summary>
+    <category term="risorse" label="Risorse"/>
+    <category term="software" label="Software"/>
+    <category term="contribuire" label="Contribuire"/>
+    <content type="html">&lt;section class=&quot;section&quot;&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-12-12&quot;&gt;12 dicembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 4 min di lettura&lt;/p&gt;
+  &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/risorse/&quot;&gt;Risorse&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/contribuire/&quot;&gt;Contribuire&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;div class=&quot;prose&quot;&gt;
+&lt;h2 id=&quot;perche-cambiare&quot;&gt;Perché cambiare&lt;/h2&gt;
+&lt;p&gt;Quando abbiamo &lt;a href=&quot;../awesome-meshcore/&quot;&gt;presentato awesome-meshcore&lt;/a&gt; le voci
+erano 160. A ottobre, nel &lt;a href=&quot;../percorso-awesome-meshcore/&quot;&gt;percorso tra le risorse&lt;/a&gt;,
+erano 470. Oggi sono &lt;strong&gt;483&lt;/strong&gt;, in 12 categorie, con community di &lt;strong&gt;42 paesi&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Un elenco in Markdown così lungo ha due problemi. Chi lo legge deve
+scorrere centinaia di righe per trovare il client giusto per il suo
+telefono o il gruppo della sua zona. Chi lo mantiene deve controllare a
+mano che una voce non sia duplicata, che sia nella sezione giusta e che il
+progetto sia ancora vivo.&lt;/p&gt;
+&lt;p&gt;Per questo l&amp;#39;elenco ha preso la stessa forma di
+&lt;a href=&quot;https://github.com/zed-industries/awesome-gpui&quot;&gt;awesome-gpui&lt;/a&gt;, il catalogo
+che il team di Zed usa per i progetti GPUI: un file per progetto e un sito
+generato da quei file.&lt;/p&gt;
+&lt;h2 id=&quot;il-catalogo&quot;&gt;Il catalogo&lt;/h2&gt;
+&lt;p&gt;Il catalogo è su
+&lt;a href=&quot;https://meshcore-ita.github.io/awesome-meshcore/&quot;&gt;meshcore-ita.github.io/awesome-meshcore&lt;/a&gt;.
+Ogni progetto è una scheda con nome, descrizione, categoria e i link al
+repository e al sito. Sopra le schede ci sono:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;la ricerca&lt;/strong&gt;, che guarda nome, descrizione e gruppo: scrivi «Italy» o
+«T-Deck» e restano solo le voci che ti interessano;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;il filtro per categoria&lt;/strong&gt;: client, librerie, integrazioni e bot,
+dashboard, analisi dei pacchetti, firmware, hardware, mappe, guide,
+community e così via;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;il filtro per gruppo&lt;/strong&gt;, che compare quando scegli una categoria: la
+piattaforma per i client (Android, iOS, desktop, web, terminale), il tipo
+per firmware e hardware, il &lt;strong&gt;paese&lt;/strong&gt; per le community;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;l&amp;#39;ordinamento per stelle o per nome&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Ogni scelta finisce nell&amp;#39;indirizzo della pagina, quindi si può condividere.
+Per esempio, i
+&lt;a href=&quot;https://meshcore-ita.github.io/awesome-meshcore/?category=Communities&amp;amp;subcategory=Italy&quot;&gt;gruppi italiani&lt;/a&gt;
+o i
+&lt;a href=&quot;https://meshcore-ita.github.io/awesome-meshcore/?category=Clients&amp;amp;subcategory=Android&quot;&gt;client Android&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;stelle-e-attivita&quot;&gt;Stelle e attività&lt;/h2&gt;
+&lt;p&gt;Due volte al giorno, alle 08:37 e alle 20:37 UTC, il catalogo viene
+ricostruito e per ogni repository GitHub chiede le stelle e la data
+dell&amp;#39;ultimo aggiornamento. Accanto alle stelle c&amp;#39;è un pallino:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;verde&lt;/strong&gt; se il repository è stato aggiornato negli ultimi 30 giorni;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;giallo&lt;/strong&gt; se l&amp;#39;ultimo aggiornamento è di 31–90 giorni fa;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;grigio&lt;/strong&gt; se è fermo da più di 90 giorni;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;vuoto&lt;/strong&gt; se il repository è archiviato.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Le stelle dicono quanto è diffuso un progetto, il pallino se qualcuno ci
+sta ancora lavorando. Nel &lt;a href=&quot;../percorso-awesome-meshcore/&quot;&gt;percorso di ottobre&lt;/a&gt;
+questo controllo l&amp;#39;avevamo fatto a mano, una voce alla volta: ora lo fa la
+build. Per i progetti fuori da GitHub (Codeberg, GitLab, siti) stelle e
+pallino non ci sono.&lt;/p&gt;
+&lt;p&gt;Le app senza sorgente pubblico hanno un&amp;#39;etichetta rossa &lt;strong&gt;Closed source&lt;/strong&gt;.
+Oggi sono il 2% delle voci: fra queste l&amp;#39;app ufficiale, gratuita ma non
+open source.&lt;/p&gt;
+&lt;h2 id=&quot;lo-stesso-stile-del-sito&quot;&gt;Lo stesso stile del sito&lt;/h2&gt;
+&lt;p&gt;Il catalogo usa i colori e i caratteri di questo sito e della
+&lt;a href=&quot;https://meshcore-ita.github.io/antenne/&quot;&gt;galleria delle antenne&lt;/a&gt;: fondo
+nero, verde per le etichette, Geist per il testo e JetBrains Mono per i
+dettagli. Come la galleria, il catalogo non carica nulla da domini esterni:
+i font sono ospitati nel repository, e le uniche immagini esterne sono le
+icone e gli screenshot dei progetti che li indicano.&lt;/p&gt;
+&lt;h2 id=&quot;come-aggiungere-un-progetto&quot;&gt;Come aggiungere un progetto&lt;/h2&gt;
+&lt;p&gt;Ogni voce è un piccolo file JSON nella cartella
+&lt;a href=&quot;https://github.com/meshcore-ita/awesome-meshcore/tree/main/projects&quot;&gt;&lt;code&gt;projects/&lt;/code&gt;&lt;/a&gt;.
+Questo, per esempio, è il gruppo Telegram di MeshCore ITA:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-json&quot;&gt;{
+  &amp;quot;name&amp;quot;: &amp;quot;MeshCore ITA Telegram group&amp;quot;,
+  &amp;quot;category&amp;quot;: &amp;quot;Communities&amp;quot;,
+  &amp;quot;subcategory&amp;quot;: &amp;quot;Italy&amp;quot;,
+  &amp;quot;description&amp;quot;: &amp;quot;Public group, per-region topics.&amp;quot;,
+  &amp;quot;website_url&amp;quot;: &amp;quot;https://t.me/meshcore_ita&amp;quot;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Per proporre un progetto basta copiare un file esistente, cambiare i campi
+e aprire una pull request. A ogni pull request un controllo automatico
+verifica che il file rispetti lo
+&lt;a href=&quot;https://github.com/meshcore-ita/awesome-meshcore/blob/main/projects.schema.json&quot;&gt;schema&lt;/a&gt;:
+categoria valida, almeno un link, solo indirizzi &lt;code&gt;https://&lt;/code&gt;, nessun URL già
+presente in un&amp;#39;altra voce. Una volta alla settimana un altro controllo
+cerca i link morti in tutte le schede.&lt;/p&gt;
+&lt;p&gt;Le regole sono le stesse di prima: la risorsa deve riguardare MeshCore,
+funzionare ed essere mantenuta. Le trovi nella
+&lt;a href=&quot;https://github.com/meshcore-ita/awesome-meshcore/blob/main/CONTRIBUTING.md&quot;&gt;guida per contribuire&lt;/a&gt;,
+in inglese come il resto del catalogo.&lt;/p&gt;
+&lt;h2 id=&quot;manca-qualcosa&quot;&gt;Manca qualcosa?&lt;/h2&gt;
+&lt;p&gt;Se il tuo progetto, il tuo repeater o il gruppo della tua città non c&amp;#39;è,
+apri una pull request o una issue sul
+&lt;a href=&quot;https://github.com/meshcore-ita/awesome-meshcore&quot;&gt;repository&lt;/a&gt;, oppure
+scrivici nel gruppo Telegram &lt;a href=&quot;https://t.me/meshcore_ita&quot;&gt;MeshCore ITA&lt;/a&gt;.&lt;/p&gt;
+
+  &lt;/div&gt;
+&lt;/section&gt;</content>
+  </entry>
   <entry>
     <id>https://meshcore-ita.github.io/blog/mesh-node-configurator-qrmesh/</id>
     <title>Mesh Node Configurator e QRMesh: due strumenti per le domande che tornano sempre</title>
