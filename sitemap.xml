@@ -65,11 +65,15 @@
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/pagina/2/</loc>
     <lastmod>2026-09-28</lastmod>
+  </url>
+  <url>
+    <loc>https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/mesh-node-configurator-qrmesh/</loc>
@@ -141,7 +145,7 @@
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/archivio/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/antenne/</loc>
@@ -153,7 +157,7 @@
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/software/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/community/</loc>
@@ -165,7 +169,7 @@
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/risorse/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/hardware/</loc>
@@ -181,6 +185,6 @@
   </url>
   <url>
     <loc>https://meshcore-ita.github.io/blog/tag/contribuire/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
