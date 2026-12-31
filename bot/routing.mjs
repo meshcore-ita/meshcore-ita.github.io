@@ -20,11 +20,28 @@ export function parseCommand(text, commands) {
   return commands.has(name) ? name : null;
 }
 
+const HELP_COMMANDS = new Set(['start', 'help']);
+
+// /start e /help valgono solo in chat privata: nel gruppo /help è di Rose.
+export function isHelpCommand(message) {
+  return message?.chat?.type === 'private' && parseCommand(message.text, HELP_COMMANDS) !== null;
+}
+
 // In chat privata il bot risponde sempre; nei gruppi solo nel topic di
-// supporto, così non invade Annunci, Off-topic o i topic regionali.
+// supporto, così non invade Annunci, Off-topic o i topic regionali. Altrove un
+// comando riceve solo il rimando al topic giusto (REDIRECT_TEXT).
 export function isAllowedThread(message, helpTopicId = DEFAULT_HELP_TOPIC_ID) {
   if (message?.chat?.type === 'private') return true;
   return message?.message_thread_id === helpTopicId;
+}
+
+// Campi che agganciano la risposta al messaggio originale. In General un
+// messaggio può avere message_thread_id senza appartenere a un topic: passarlo
+// a sendMessage farebbe fallire l'invio.
+export function replyTarget(message) {
+  const target = { reply_parameters: { message_id: message.message_id, allow_sending_without_reply: true } };
+  if (message.is_topic_message) target.message_thread_id = message.message_thread_id;
+  return target;
 }
 
 // Le chat private sono sempre ammesse (comandi soltanto, l'AI resta solo di

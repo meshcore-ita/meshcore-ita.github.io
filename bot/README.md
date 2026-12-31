@@ -30,10 +30,11 @@ ammesse indipendentemente da questa variabile (`isAllowedChat` in
 
 Opzionale: `TELEGRAM_HELP_TOPIC_ID` — `message_thread_id` del topic in cui il
 bot risponde ai comandi (default `17`, "Supporto e troubleshooting"). Fuori da
-quel topic i comandi vengono ignorati e loggati come
-`/cmd ignorato chat=… thread=…`: se i topic vengono ricreati, l'id corretto si
+quel topic il bot risponde solo con un rimando al topic e scrive nel log
+`/cmd rimandato al supporto chat=… thread=…`: se i topic vengono ricreati, l'id corretto si
 legge da quel log (o dall'URL `t.me/meshcore_ita/<id>` del topic) e si imposta
-qui. In chat privata col bot i comandi funzionano sempre.
+qui. In chat privata col bot i comandi funzionano sempre, e
+`/start` o `/help` mostrano la guida all'uso.
 
 Questo runtime gestisce solo i comandi fissi: `/chiedi` e le risposte AI a
 una menzione del bot sono disponibili solo tramite il Worker webhook (vedi

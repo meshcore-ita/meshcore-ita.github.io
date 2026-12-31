@@ -3,13 +3,14 @@
 // Token: TELEGRAM_BOT_TOKEN (env) oppure TELEGRAM_BOT_TOKEN_FILE (percorso a un file).
 // Opzionale: TELEGRAM_CHAT_ID per rispondere solo in quel gruppo.
 // Opzionale: TELEGRAM_HELP_TOPIC_ID per cambiare il topic in cui il bot risponde
-// (default: 17, "Supporto e troubleshooting"). In chat privata risponde sempre.
+// (default: 17, "Supporto e troubleshooting"); altrove rimanda a quel topic. In
+// chat privata risponde sempre.
 
 import { readFileSync } from 'node:fs';
 import process from 'node:process';
 import { setTimeout as delay } from 'node:timers/promises';
-import { REPLIES } from './content.mjs';
-import { DEFAULT_HELP_TOPIC_ID, isAllowedChat, isAllowedThread, parseCommand, sendWithRetry } from './routing.mjs';
+import { HELP_TEXT, REDIRECT_TEXT, REPLIES } from './content.mjs';
+import { DEFAULT_HELP_TOPIC_ID, isAllowedChat, isAllowedThread, isHelpCommand, parseCommand, replyTarget, sendWithRetry } from './routing.mjs';
 
 const COMMANDS = new Set(Object.keys(REPLIES));
 
@@ -76,26 +77,26 @@ async function handleMessage(message) {
   if (!isAllowedChat(message, ALLOWED_CHAT_ID)) return;
   const chatId = message.chat && message.chat.id;
 
-  const cmd = parseCommand(message.text, COMMANDS);
+  const cmd = isHelpCommand(message) ? 'help' : parseCommand(message.text, COMMANDS);
   if (!cmd) return;
 
-  // Fuori dal topic di supporto il bot resta zitto: niente risposte nei topic
-  // regionali, in Annunci o in General. Il thread ignorato finisce nei log,
-  // così si ricava l'id giusto se i topic vengono ricreati.
-  if (!isAllowedThread(message, HELP_TOPIC_ID)) {
+  // Fuori dal topic di supporto il bot rimanda soltanto a quel topic. Il thread
+  // finisce nei log, così si ricava l'id giusto se i topic vengono ricreati.
+  const inThread = isAllowedThread(message, HELP_TOPIC_ID);
+  if (!inThread) {
     console.log(
-      `${new Date().toISOString()} /${cmd} ignorato chat=${chatId} thread=${message.message_thread_id ?? 'none'}`
+      `${new Date().toISOString()} /${cmd} rimandato al supporto chat=${chatId} thread=${message.message_thread_id ?? 'none'}`
     );
-    return;
   }
 
   const payload = {
     chat_id: chatId,
-    text: REPLIES[cmd],
+    text: !inThread ? REDIRECT_TEXT : cmd === 'help' ? HELP_TEXT : REPLIES[cmd],
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
   };
-  if (message.message_thread_id) payload.message_thread_id = message.message_thread_id;
+  if (!inThread) Object.assign(payload, replyTarget(message));
+  else if (message.message_thread_id) payload.message_thread_id = message.message_thread_id;
 
   const user = message.from && message.from.username
     ? `@${message.from.username}`

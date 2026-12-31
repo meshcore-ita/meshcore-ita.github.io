@@ -6,8 +6,8 @@
 //   TELEGRAM_WEBHOOK_SECRET valore passato a setWebhook come secret_token
 // Variabile opzionale:
 //   TELEGRAM_CHAT_ID       se impostata, il bot risponde solo in quella chat
-import { REPLIES } from '../bot/content.mjs';
-import { BOT_USERNAME, DEFAULT_HELP_TOPIC_ID, isAllowedChat, isAllowedThread, parseCommand, sendWithRetry } from '../bot/routing.mjs';
+import { HELP_TEXT, REDIRECT_TEXT, REPLIES } from '../bot/content.mjs';
+import { BOT_USERNAME, DEFAULT_HELP_TOPIC_ID, isAllowedChat, isAllowedThread, isHelpCommand, parseCommand, replyTarget, sendWithRetry } from '../bot/routing.mjs';
 import { KB_CHUNKS } from './kb.generated.mjs';
 
 const COMMANDS = new Set(Object.keys(REPLIES));
@@ -19,6 +19,10 @@ const COMMANDS = new Set(Object.keys(REPLIES));
 // mode) decide quali testi diventano una domanda per l'AI.
 const CHIEDI_RE = new RegExp(`^/chiedi(?:@${BOT_USERNAME})?(?:\\s|$)`, 'i');
 const MENTION_RE = new RegExp(`^@${BOT_USERNAME}\\b`, 'i');
+
+// Il messaggio è rivolto all'AI, anche se la domanda manca o è troppo lunga
+// (dal menu dei comandi Telegram invia "/chiedi" da solo).
+const isAskAttempt = (text) => typeof text === 'string' && (CHIEDI_RE.test(text) || MENTION_RE.test(text));
 
 function parseQuestion(text) {
   if (typeof text !== 'string') return null;
@@ -224,6 +228,8 @@ export { retrieveChunks, buildSystemPrompt, parseQuestion, aiQuotaOk, containsDi
 // una bloccata dalla guardia URL, così l'utente non nota la differenza.
 const AI_FALLBACK_TEXT =
   'Non ho una risposta affidabile. Prova con /link oppure scrivi nel topic Supporto e troubleshooting.';
+const ASK_USAGE_TEXT =
+  'Scrivi la domanda dopo /chiedi, fra 3 e 400 caratteri. Esempio: /chiedi come configuro un repeater?';
 const AI_ERROR_TEXT = 'Al momento non riesco a rispondere. Usa /link o scrivi nel topic Supporto e troubleshooting.';
 
 // --- guardia URL sulla risposta AI ---------------------------------------
@@ -386,26 +392,46 @@ export default {
     // gruppo solo se coincide con TELEGRAM_CHAT_ID (quando impostata).
     if (!isAllowedChat(message, env.TELEGRAM_CHAT_ID)) return new Response('ok');
 
-    // Stesso confine del runtime long polling: fuori dal topic di supporto
-    // (e fuori dalla chat privata) il bot non risponde.
-    const helpTopicId = Number(env.TELEGRAM_HELP_TOPIC_ID ?? DEFAULT_HELP_TOPIC_ID);
-    if (!isAllowedThread(message, helpTopicId)) return new Response('ok');
-
     const command = parseCommand(message.text, COMMANDS);
-    // In chat privata solo comandi: l'AI resta riservata al gruppo per tenere
-    // sotto controllo il costo delle chiamate a Workers AI.
-    const question = !command && message.chat.type !== 'private' ? parseQuestion(message.text) : null;
-    if (!command && !question) return new Response('ok');
+    const asking = !command && isAskAttempt(message.text);
+    const help = isHelpCommand(message);
+    if (!command && !asking && !help) return new Response('ok');
 
     const base = {
       chat_id: message.chat.id,
       parse_mode: 'HTML',
       link_preview_options: { is_disabled: true },
     };
+
+    // Stesso confine del runtime long polling: fuori dal topic di supporto
+    // (e fuori dalla chat privata) il bot rimanda soltanto a quel topic.
+    const helpTopicId = Number(env.TELEGRAM_HELP_TOPIC_ID ?? DEFAULT_HELP_TOPIC_ID);
+    if (!isAllowedThread(message, helpTopicId)) {
+      ctx.waitUntil(
+        sendMessage(env.TELEGRAM_BOT_TOKEN, { ...base, ...replyTarget(message), text: REDIRECT_TEXT })
+      );
+      return new Response('ok');
+    }
+
+    // In chat privata solo comandi: l'AI resta riservata al gruppo per tenere
+    // sotto controllo il costo delle chiamate a Workers AI.
+    if (help || (asking && message.chat.type === 'private')) {
+      ctx.waitUntil(sendMessage(env.TELEGRAM_BOT_TOKEN, { ...base, text: HELP_TEXT }));
+      return new Response('ok');
+    }
+
     if (message.message_thread_id) base.message_thread_id = message.message_thread_id;
 
     if (command) {
       ctx.waitUntil(sendMessage(env.TELEGRAM_BOT_TOKEN, { ...base, text: REPLIES[command] }));
+      return new Response('ok');
+    }
+
+    const question = parseQuestion(message.text);
+    if (!question) {
+      ctx.waitUntil(
+        sendMessage(env.TELEGRAM_BOT_TOKEN, { ...base, ...replyTarget(message), text: ASK_USAGE_TEXT })
+      );
       return new Response('ok');
     }
 

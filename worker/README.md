@@ -56,7 +56,8 @@ Oltre ai comandi fissi, il Worker risponde al testo libero con Workers AI
   gestisce solo i comandi fissi
 - solo nel gruppo: in chat privata il Worker esegue solo i comandi, mai l'AI,
   per tenere sotto controllo il costo delle chiamate a Workers AI
-- la domanda deve stare fra 3 e 400 caratteri, altrimenti viene ignorata
+- la domanda deve stare fra 3 e 400 caratteri, altrimenti il bot risponde con
+  un esempio d'uso
 - il modello riceve i testi di `bot/content.mjs` (ripuliti dai tag, i link
   trasformati in "testo (url)") come base sempre presente, più eventuali
   frammenti pertinenti delle pagine del sito (vedi sotto): non può citare
@@ -115,7 +116,9 @@ controllo CI degli altri file generati.
   se non corrisponde, `403`.
 - I comandi funzionano nel topic "Supporto e troubleshooting"
   (`TELEGRAM_HELP_TOPIC_ID`, default 17) e sempre in chat privata — regola
-  condivisa con il runtime long polling in `bot/routing.mjs`. Le risposte AI
+  condivisa con il runtime long polling in `bot/routing.mjs`. Negli altri
+  topic comandi, `/chiedi` e menzioni ricevono solo un rimando a quel topic. In
+  privato `/start`, `/help` e `/chiedi` mostrano la guida all'uso. Le risposte AI
   restano invece riservate al gruppo: in chat privata il Worker esegue solo
   comandi.
 - Con `TELEGRAM_CHAT_ID` impostata il gruppo consentito è solo quello

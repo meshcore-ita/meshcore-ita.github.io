@@ -39,6 +39,20 @@ const regionList = TOPICS.filter((t) => t.kind === 'region')
   .map((t) => t.name)
   .join('\n');
 
+// Risposta a /start e /help in chat privata. Fuori da REPLIES: non è un
+// contenuto MeshCore, quindi non deve finire nella base di conoscenza dell'AI.
+export const HELP_TEXT =
+  '<b>Bot di MeshCore ITA</b>\n\n' +
+  'In questa chat puoi usare i comandi:\n' +
+  '/inizia /preset /hardware /ruoli /nomi /normativa /cli /problemi /app /link /regole /regioni\n\n' +
+  'Per una domanda libera scrivi <code>/chiedi</code> seguito dalla domanda nel topic ' +
+  '<a href="https://t.me/meshcore_ita/17">Supporto e troubleshooting</a> del gruppo: qui in privato non è attivo.';
+
+// Risposta ai comandi inviati nel gruppo fuori dal topic di supporto.
+export const REDIRECT_TEXT =
+  'Rispondo solo nel topic <a href="https://t.me/meshcore_ita/17">Supporto e troubleshooting</a>: ' +
+  'ripeti lì il comando, oppure scrivimi in privato.';
+
 // Risposte HTML (parse_mode: 'HTML'), solo tag <b>, <code>, <a href>.
 // Chiavi = nome comando senza slash, come registrato su BotFather.
 export const REPLIES = {
