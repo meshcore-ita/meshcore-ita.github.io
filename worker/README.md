@@ -79,13 +79,13 @@ funzione basta rimuovere la sezione `[ai]` da `wrangler.toml` e rideployare.
 
 ## Base di conoscenza dal sito
 
-Oltre ai comandi, il Worker cerca nelle pagine `content/*.html` i frammenti
-pertinenti alla domanda:
+Oltre ai comandi, il Worker cerca nelle pagine `content/` e nei post
+`content/blog/` i frammenti pertinenti alla domanda:
 
 - `build.mjs` divide ogni pagina in frammenti (uno per sezione `<h2>`/`<h3>`,
   più uno per ogni domanda `<details class="faq">`) e li scrive in
   `worker/kb.generated.mjs`, un modulo generato — non modificarlo a mano,
-  rilanciare `node build.mjs` dopo ogni modifica a `content/*.html`
+  rilanciare `node build.mjs` dopo ogni modifica a `content/`
 - a runtime, `worker.mjs` normalizza la domanda (minuscolo, senza accenti,
   senza stopword italiane) e assegna un punteggio ai frammenti per
   sovrapposizione di termini (i match nel titolo pesano più di quelli nel

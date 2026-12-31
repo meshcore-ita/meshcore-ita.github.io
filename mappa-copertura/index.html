@@ -44,7 +44,7 @@
       "description": "Guida alla Internet Map pubblica di MeshCore, a come aggiungere un nodo e a come stimare la copertura reale della mesh oltre ciò che mostra la mappa.",
       "inLanguage": "it",
       "about": "MeshCore Internet Map",
-      "dateModified": "2026-09-11"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "FAQPage",
@@ -54,7 +54,7 @@
           "name": "Il mio nodo è automaticamente sulla mappa pubblica?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, non automaticamente: devi caricarlo tu. Per un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io."
+            "text": "Un companion no: devi caricarlo tu. Un repeater o un room server invece può comparire anche tramite il Map Auto Uploader di un altro utente, se trasmette la posizione nell'advert. Per un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io."
           }
         },
         {
@@ -70,7 +70,7 @@
           "name": "La mappa mostra la copertura reale della mesh?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. La mappa mostra solo i nodi che i loro proprietari hanno scelto volontariamente di caricare, non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo."
+            "text": "No. La mappa mostra solo i nodi che qualcuno ha caricato (il proprietario o, per repeater, room server e sensori, un auto uploader), non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo."
           }
         },
         {
@@ -78,11 +78,11 @@
           "name": "Come verifico la copertura reale nella mia zona?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare, invia un advert e controlla con neighbors (funziona anche da remoto) se il tuo repeater lo riceve; per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure stats-radio se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel topic regionale del gruppo Telegram."
+            "text": "Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare. Se porti con te un secondo repeater, invia un advert e controlla con neighbors (funziona anche da remoto, ma elenca solo repeater) se quello fisso lo riceve; se porti un companion, richiedi da lì lo Status del tuo repeater e verifica che risponda. Per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure stats-radio se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel topic regionale del gruppo Telegram."
           }
         }
       ],
-      "dateModified": "2026-09-11"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -153,7 +153,7 @@
     <p class="section__lede">Una mappa pubblica e consultabile da chiunque, dove i proprietari dei nodi possono decidere di comparire.</p>
   </div>
   <div class="prose">
-    <p>La Internet Map, consultabile su <a class="link" href="https://map.meshcore.io/" target="_blank" rel="noopener">map.meshcore.io<span class="ext-arrow">↗</span></a>, è il registro pubblico ufficiale dei nodi MeshCore che i loro proprietari hanno scelto volontariamente di condividere. Ogni puntino sulla mappa rappresenta un companion, un repeater o un room server con nome e posizione caricati da chi lo gestisce: non è un servizio di scansione automatica della rete, e un nodo acceso e perfettamente funzionante può non comparire semplicemente perché nessuno lo ha caricato.</p>
+    <p>La Internet Map, consultabile su <a class="link" href="https://map.meshcore.io/" target="_blank" rel="noopener">map.meshcore.io<span class="ext-arrow">↗</span></a>, è la mappa pubblica ufficiale dei nodi MeshCore. Ogni puntino rappresenta un companion, un repeater, un room server o un sensore con nome e posizione. Non sempre lo ha caricato chi gestisce il nodo: il <a class="link" href="https://github.com/recrof/map.meshcore.io-uploader" target="_blank" rel="noopener">Map Auto Uploader<span class="ext-arrow">↗</span></a>, collegato a un companion in ascolto, carica automaticamente i repeater, i room server e i sensori di cui riceve l'advert (mai i companion). Resta comunque un quadro parziale: un nodo acceso e perfettamente funzionante può non comparire semplicemente perché nessuno lo ha caricato.</p>
     <p>Serve principalmente per due cose: capire a colpo d'occhio dove esistono già repeater e room server pubblici prima di installarne uno nuovo, e dare un riferimento visivo a chi sta valutando se un'area ha già una qualche forma di copertura dichiarata. Non sostituisce, per i motivi spiegati più sotto, una misura di copertura radio reale.</p>
   </div>
 </section>
@@ -176,7 +176,7 @@
     </article>
   </div>
   <div class="prose">
-    <p>In entrambi i casi la pubblicazione è volontaria e reversibile: nessun nodo finisce sulla mappa senza un'azione esplicita di chi lo gestisce. Vale la pena farlo per un repeater o un room server pensato per servire altri, perché aiuta chi sta pianificando una nuova installazione a evitare doppioni inutili nella stessa zona; per un companion privato la scelta va ponderata con attenzione alla privacy, vedi sotto.</p>
+    <p>La pubblicazione manuale è reversibile: il nodo si rimuove dallo stesso companion usato per caricarlo. Un companion compare solo se lo carichi tu; un repeater o un room server può invece finire sulla mappa anche tramite l'auto uploader di qualcun altro, se il suo advert contiene la posizione. Per non trasmetterla usa <code>set advert.loc none</code>. Pubblicare il nodo sulla mappa conviene per un repeater o un room server pensato per servire altri, perché aiuta chi sta pianificando una nuova installazione a evitare doppioni inutili nella stessa zona; per un companion privato la scelta va ponderata con attenzione alla privacy, vedi sotto.</p>
   </div>
 </section>
 
@@ -214,13 +214,13 @@
       <tr><th scope="col">Comando</th><th scope="col">Cosa dice sulla copertura</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><code>neighbors</code></th><td>Elenca i vicini diretti uditi di recente da un repeater: dice chi è effettivamente in portata radio, non chi è sulla mappa. Funziona anche da remoto.</td></tr>
+      <tr><th scope="row"><code>neighbors</code></th><td>Elenca gli altri repeater uditi direttamente di recente da un repeater (non i companion): dice chi è effettivamente in portata radio, non chi è sulla mappa. Funziona anche da remoto.</td></tr>
       <tr><th scope="row"><code>stats-radio</code></th><td>Mostra RSSI e SNR dell'ultimo pacchetto ricevuto, ma è un comando disponibile solo via USB (seriale): non puoi lanciarlo da remoto sull'app. Da remoto, usa la richiesta di Status del repeater nell'app, che riporta comunque l'ultimo RSSI.</td></tr>
-      <tr><th scope="row"><code>advert</code></th><td>Forza un annuncio flood immediato, utile per un test rapido con un secondo nodo mentre ti sposti nel punto da verificare.</td></tr>
+      <tr><th scope="row"><code>advert</code></th><td>Forza un annuncio flood immediato, utile per un test rapido se il secondo nodo che porti nel punto da verificare è un repeater.</td></tr>
     </tbody>
   </table>
   <div class="prose">
-    <p>Il test più affidabile resta pratico: prendi un secondo nodo, spostati nel punto da verificare, invia un <code>advert</code> e controlla se il repeater lo riceve con <code>neighbors</code> (funziona da remoto) o, se lo hai davanti collegato via USB, con <code>stats-radio</code>; da remoto puoi anche usare la richiesta di Status del repeater nell'app per leggere l'ultimo RSSI. Per confermare che la copertura sia utilizzabile, scambia anche un messaggio di prova: un advert ricevuto con SNR basso può non bastare a instradare messaggi in modo affidabile. Sintassi completa nella pagina dei <a class="link" href="../comandi/">comandi CLI di MeshCore</a>; se sospetti un problema di preset, confrontalo con il <a class="link" href="../preset-radio/">preset radio italiano</a>.</p>
+    <p>Il test più affidabile resta pratico: prendi un secondo nodo e spostati nel punto da verificare. Se è un repeater, invia un <code>advert</code> e controlla se quello fisso lo riceve con <code>neighbors</code> (funziona da remoto) o, se lo hai davanti collegato via USB, con <code>stats-radio</code>. Se è un companion, che <code>neighbors</code> non elenca, richiedi dall'app lo Status del repeater: se risponde il collegamento funziona, e puoi leggere l'ultimo RSSI. Per confermare che la copertura sia utilizzabile, scambia anche un messaggio di prova: un advert ricevuto con SNR basso può non bastare a instradare messaggi in modo affidabile. Sintassi completa nella pagina dei <a class="link" href="../comandi/">comandi CLI di MeshCore</a>; se sospetti un problema di preset, confrontalo con il <a class="link" href="../preset-radio/">preset radio italiano</a>.</p>
     <p>Condividi i dati raccolti nel topic regionale del gruppo Telegram: cresce così la conoscenza collettiva della copertura reale, più affidabile della sola mappa. Chi valuta di <a class="link" href="../installare-repeater/">installare un repeater</a> troverà quei riscontri più utili di qualsiasi puntino sulla mappa.</p>
   </div>
 </section>
@@ -232,7 +232,7 @@
   </div>
   <details class="faq" id="il-mio-nodo-e-automaticamente-sulla-mappa-pubblica">
     <summary class="faq__q">Il mio nodo è automaticamente sulla mappa pubblica?</summary>
-    <p class="faq__a">No, non automaticamente: devi caricarlo tu. Per un companion, apri l'app MeshCore, vai su "Internet Map" e scegli "Add me to the Map". Per un repeater o room server, aprilo dalla lista contatti, tocca "Share" e poi "Upload to Internet Map". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io.</p>
+    <p class="faq__a">Un companion no: devi caricarlo tu. Un repeater o un room server invece può comparire anche tramite il Map Auto Uploader di un altro utente, se trasmette la posizione nell'advert. Per un companion, apri l'app MeshCore, vai su "Internet Map" e scegli "Add me to the Map". Per un repeater o room server, aprilo dalla lista contatti, tocca "Share" e poi "Upload to Internet Map". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io.</p>
   </details>
   <details class="faq" id="e-sicuro-pubblicare-la-posizione-di-un-nodo-domestico">
     <summary class="faq__q">È sicuro pubblicare la posizione di un nodo domestico?</summary>
@@ -240,11 +240,11 @@
   </details>
   <details class="faq" id="la-mappa-mostra-la-copertura-reale-della-mesh">
     <summary class="faq__q">La mappa mostra la copertura reale della mesh?</summary>
-    <p class="faq__a">No. La mappa mostra solo i nodi che i loro proprietari hanno scelto volontariamente di caricare, non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo.</p>
+    <p class="faq__a">No. La mappa mostra solo i nodi che qualcuno ha caricato (il proprietario o, per repeater, room server e sensori, un auto uploader), non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo.</p>
   </details>
   <details class="faq" id="come-verifico-la-copertura-reale-nella-mia-zona">
     <summary class="faq__q">Come verifico la copertura reale nella mia zona?</summary>
-    <p class="faq__a">Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare, invia un advert e controlla con <code>neighbors</code> (funziona anche da remoto) se il tuo repeater lo riceve; per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure <code>stats-radio</code> se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel topic regionale del gruppo Telegram.</p>
+    <p class="faq__a">Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare. Se porti con te un secondo repeater, invia un advert e controlla con <code>neighbors</code> (funziona anche da remoto, ma elenca solo repeater) se quello fisso lo riceve; se porti un companion, richiedi da lì lo Status del tuo repeater e verifica che risponda. Per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure <code>stats-radio</code> se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel topic regionale del gruppo Telegram.</p>
   </details>
   <p class="section__lede">Per approfondire i termini tecnici usati in questa pagina vedi il <a class="link" href="../glossario/">glossario MeshCore</a>; per confrontarti su copertura e installazioni nella tua zona vedi il <a class="link" href="https://t.me/meshcore_ita" target="_blank" rel="noopener">gruppo Telegram MeshCore ITA<span class="ext-arrow">↗</span></a>.</p>
 </section>
@@ -315,7 +315,7 @@
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 11 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/mappa-copertura.html" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

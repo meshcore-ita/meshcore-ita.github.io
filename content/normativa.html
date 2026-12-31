@@ -8,7 +8,7 @@
   "description": "Limiti ERP e duty cycle delle sub-bande 868-870 MHz per MeshCore in Italia, calcolo ERP/EIRP con guadagno antenna, banda 433 MHz e uso in banda radioamatoriale.",
   "h1": "Normativa: potenza, duty cycle e frequenze per MeshCore in Italia",
   "lede": "Le sub-bande libere 868-870 MHz, il calcolo ERP/EIRP con il guadagno d'antenna e perché MeshCore non è compatibile con l'uso in banda radioamatoriale con nominativo.",
-  "updated": "2026-09-14",
+  "updated": "2026-12-31",
   "section": "Riferimento",
   "jsonld": [
     {
@@ -38,7 +38,7 @@
         {
           "@type": "Question",
           "name": "Chi controlla che il duty cycle del 10% sia rispettato?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. I parametri di default del preset condiviso e il traffico tipico di una mesh restano ampiamente sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può avvicinarsi al limite." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. Il traffico tipico di una mesh resta sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può superarlo: il firmware di default interviene solo al 50% e il preset radio non cambia questo valore, quindi va impostato a mano con set dutycycle 10." }
         }
       ]
     }
@@ -64,7 +64,7 @@
     <tbody>
       <tr><th scope="row">868.000–868.600 MHz</th><td>25 mW e.r.p.</td><td>≤ 1%</td><td>Non usata dal preset condiviso: potenza troppo bassa per un repeater.</td></tr>
       <tr><th scope="row">869.400–869.650 MHz</th><td>500 mW e.r.p.</td><td>≤ 10%</td><td>Sub-banda del <a class="link" href="../preset-radio/">preset radio condiviso</a> (869.618 MHz).</td></tr>
-      <tr><th scope="row">869.700–870.000 MHz</th><td>5 mW e.r.p. (oppure 25 mW con duty cycle ≤ 1%)</td><td>Nessun limite (oppure ≤ 1%)</td><td>Non usata: 5 mW è troppo poco, 25 mW impone un duty cycle più stretto del preset.</td></tr>
+      <tr><th scope="row">869.700–870.000 MHz</th><td>5 mW e.r.p. (oppure 25 mW con duty cycle ≤ 1%)</td><td>Nessun limite (oppure ≤ 1%)</td><td>Non usata: 5 mW è troppo poco, 25 mW impone un duty cycle più stretto di quello della sub-banda del preset.</td></tr>
     </tbody>
   </table>
   <p class="note">Il preset condiviso 869.618 MHz, BW 62.5 kHz, SF8, CR8 (dettagli nella pagina <a class="link" href="../preset-radio/">preset radio</a>) resta dentro la sub-banda 869.4-869.65 MHz appunto per sfruttarne il tetto di potenza più alto.</p>
@@ -92,7 +92,7 @@
       <tr><th scope="row">Potenza max in uscita dal radio</th><td>27 − 2.85 + 1 = 25.15 dBm ≈ 327 mW</td></tr>
     </tbody>
   </table>
-  <p class="note">Con questa antenna e questo cavo, impostare <code>set tx</code> oltre 327 mW equivalenti (25.15 dBm) porta l'ERP effettivo oltre il limite di 500 mW della sub-banda, anche se il radio da solo potrebbe uscire a potenza più alta.</p>
+  <p class="note">Con questa antenna e questo cavo, un'uscita al connettore oltre 25.15 dBm (327 mW) porta l'ERP effettivo oltre il limite di 500 mW della sub-banda. <code>set tx</code> imposta la potenza del chip LoRa (al massimo 22 dBm sull'SX1262): sulle schede con amplificatore la potenza reale al connettore è più alta.</p>
   <div class="widget" data-widget="erp" aria-label="Calcolatore interattivo di ERP e potenza massima"></div>
 </section>
 
@@ -103,7 +103,7 @@
   </div>
   <div class="prose">
     <p>Il duty cycle del 10% nella sub-banda 869.4–869.65 MHz<sup class="cit"><a href="#f1">1</a></sup> è una frazione di tempo, non di pacchetti: significa al massimo 6 minuti di trasmissione effettiva ogni ora, per singolo dispositivo, indipendentemente da quanti pacchetti vengono inviati in quella finestra. Un pacchetto LoRa più lungo (SF alto, banda stretta, CR alto) consuma più duty cycle di uno breve a parità di dati trasmessi, perché il limite è sul tempo che il trasmettitore resta acceso, non sui byte inviati.</p>
-    <p>Il firmware limita il duty cycle lato repeater/room server: <code>set dutycycle &lt;1-100&gt;</code> (default 50%, firmware ≥ 1.15) o il parametro deprecato <code>set af &lt;0-9&gt;</code> sulle versioni precedenti. Il default supera ampiamente il 10% consentito dalla sub-banda 869.4-869.65 MHz, quindi va abbassato esplicitamente con <code>set dutycycle 10</code> (o <code>set af 9</code> su firmware &lt; 1.15); i companion non espongono questo comando via CLI. I parametri del preset condiviso tengono l'airtime di un singolo pacchetto di 50 byte intorno a 0,6 s (vedi <a class="link" href="../link-budget/">portata e link budget</a>) e il comportamento reale della mesh è spiegato nella pagina sul <a class="link" href="../preset-radio/">preset radio</a>. Un nodo che si limita a scambiare messaggi, advert periodici e path-discovery resta ampiamente sotto il 10% anche con centinaia di pacchetti all'ora; un traffico anomalo (loop di flood, invii ravvicinati non necessari) può invece avvicinarsi al limite, ed è responsabilità dell'operatore evitarlo (e impostare <code>set dutycycle 10</code>). La pagina delle <a class="link" href="../faq/">FAQ</a> approfondisce i casi limite.</p>
+    <p>Il firmware limita il duty cycle con <code>set dutycycle &lt;1-100&gt;</code> (default 50%, firmware ≥ 1.15) o il parametro deprecato <code>set af &lt;0-9&gt;</code> sulle versioni precedenti. Il default supera ampiamente il 10% consentito dalla sub-banda 869.4-869.65 MHz, quindi va abbassato esplicitamente con <code>set dutycycle 10</code> (o <code>set af 9</code> su firmware &lt; 1.15): il preset radio non lo modifica. Sui companion il default è lo stesso e <code>set dutycycle</code> è disponibile dal firmware 1.18. I parametri del preset condiviso tengono l'airtime di un singolo pacchetto di 50 byte intorno a 0,6 s (vedi <a class="link" href="../link-budget/">portata e link budget</a>) e il comportamento reale della mesh è spiegato nella pagina sul <a class="link" href="../preset-radio/">preset radio</a>. Un nodo che si limita a scambiare messaggi, advert periodici e path-discovery resta ampiamente sotto il 10% anche con centinaia di pacchetti all'ora; un traffico anomalo (loop di flood, invii ravvicinati non necessari) può invece avvicinarsi al limite, ed è responsabilità dell'operatore evitarlo (e impostare <code>set dutycycle 10</code>). La pagina delle <a class="link" href="../faq/">FAQ</a> approfondisce i casi limite.</p>
   </div>
   <div class="widget" data-widget="dutycycle" aria-label="Simulatore interattivo del duty cycle"></div>
 </section>
@@ -114,7 +114,7 @@
     <h2 class="section__title">Perché queste frequenze sono ad uso libero</h2>
   </div>
   <div class="prose">
-    <p>Le tre sub-bande della tabella sopra rientrano nella categoria degli apparati a corto raggio non specifici (SRD), disciplinata a livello europeo dalla decisione di armonizzazione dello spettro 2017/1483/UE e dalla relativa norma tecnica armonizzata ETSI EN 300 220-2<sup class="cit"><a href="#f1">1</a></sup>. In Italia questa allocazione è recepita nel Piano Nazionale di Ripartizione delle Frequenze (PNRF), approvato con decreto ministeriale del 31 agosto 2022 e pubblicato nel Supplemento ordinario n. 35 alla Gazzetta Ufficiale n. 214 del 13 settembre 2022<sup class="cit"><a href="#f3">3</a></sup>, ai sensi del Codice delle comunicazioni elettroniche (decreto legislativo 1° agosto 2003, n. 259)<sup class="cit"><a href="#f4">4</a></sup>. Per questa categoria di apparati non serve un'autorizzazione generale né un nominativo: l'uso è libero entro i limiti tecnici della norma armonizzata, ma resta comunque soggetto alle regole generali del Codice sulla non interferenza con altri servizi.</p>
+    <p>Le tre sub-bande della tabella sopra rientrano nella categoria degli apparati a corto raggio non specifici (SRD), disciplinata a livello europeo dalla decisione di armonizzazione dello spettro 2006/771/CE (aggiornata da ultimo dalla decisione di esecuzione (UE) 2025/105) e dalla relativa norma tecnica armonizzata ETSI EN 300 220-2<sup class="cit"><a href="#f1">1</a></sup>. In Italia questa allocazione è recepita nel Piano Nazionale di Ripartizione delle Frequenze (PNRF), approvato con decreto ministeriale del 31 agosto 2022 e pubblicato nel Supplemento ordinario n. 35 alla Gazzetta Ufficiale n. 214 del 13 settembre 2022<sup class="cit"><a href="#f3">3</a></sup>, ai sensi del Codice delle comunicazioni elettroniche (decreto legislativo 1° agosto 2003, n. 259)<sup class="cit"><a href="#f4">4</a></sup>. Per questa categoria di apparati non serve un'autorizzazione generale né un nominativo: l'uso è libero entro i limiti tecnici della norma armonizzata, ma resta comunque soggetto alle regole generali del Codice sulla non interferenza con altri servizi.</p>
     <p class="note">Questa pagina descrive il quadro tecnico-normativo per informazione tecnica: non è consulenza legale. Per un caso specifico verifica direttamente le fonti citate o consulta un professionista.</p>
   </div>
 </section>
@@ -125,7 +125,7 @@
     <h2 class="section__title">LPD 433 MHz: libero uso, ma non è la banda radioamatoriale</h2>
   </div>
   <div class="prose">
-    <p>La sub-banda 433.050–434.790 MHz è anch'essa ad uso libero per SRD, con potenza massima 10 mW e.r.p. sull'intera banda<sup class="cit"><a href="#f1">1</a></sup>: è la stessa banda su cui operano i dispositivi LPD (Low Power Device) commerciali. Numericamente si sovrappone alla porzione 430-440 MHz allocata in Italia, in via secondaria, al servizio di radioamatore<sup class="cit"><a href="#f3">3</a></sup>: stessa porzione di spettro, ma due statuti giuridici diversi. Un nodo MeshCore configurato su questa sub-banda a 10 mW e.r.p. resta nell'uso libero SRD, senza bisogno di nominativo; usare invece i privilegi di potenza più alta della banda radioamatoriale richiederebbe una licenza e ricadrebbe nel problema descritto nella sezione seguente.</p>
+    <p>La sub-banda 433.050–434.790 MHz è anch'essa ad uso libero per SRD, con potenza massima 10 mW e.r.p. e duty cycle massimo del 10% sull'intera banda<sup class="cit"><a href="#f1">1</a></sup>: è la stessa banda su cui operano i dispositivi LPD (Low Power Device) commerciali. Fino a 434 MHz si sovrappone alla banda 430-434 MHz, attribuita in Italia in via secondaria anche al servizio di radioamatore<sup class="cit"><a href="#f3">3</a></sup>: stessa porzione di spettro, ma due statuti giuridici diversi. Un nodo MeshCore configurato su questa sub-banda a 10 mW e.r.p. resta nell'uso libero SRD, senza bisogno di nominativo; usare invece i privilegi di potenza più alta della banda radioamatoriale richiederebbe una licenza e ricadrebbe nel problema descritto nella sezione seguente.</p>
   </div>
 </section>
 
@@ -135,7 +135,7 @@
     <h2 class="section__title">Perché MeshCore non è compatibile con l'uso radioamatoriale</h2>
   </div>
   <div class="prose">
-    <p>MeshCore cifra il contenuto dei canali e dei messaggi diretti per progetto. Il Regolamento delle radiocomunicazioni dell'ITU, ratificato dall'Italia con legge 31 gennaio 1996, n. 61 e richiamato nel PNRF<sup class="cit"><a href="#f3">3</a></sup>, vieta di regola alle stazioni radioamatoriali l'uso di codici o cifrari il cui scopo sia nascondere il significato delle comunicazioni, con la sola eccezione dei segnali di controllo verso satelliti radioamatoriali<sup class="cit"><a href="#f6">6</a></sup>. La normativa italiana sui radioamatori (allegato 26 al Codice delle comunicazioni elettroniche, più volte modificato, tra cui dal decreto ministeriale 21 luglio 2005<sup class="cit"><a href="#f5">5</a></sup>) lega l'uso della banda radioamatoriale all'identificazione della stazione con il nominativo assegnato: trasmettere con MeshCore, cifrato, sotto il proprio nominativo in banda radioamatoriale non è quindi conforme a questo impianto normativo.</p>
+    <p>MeshCore cifra il contenuto dei canali e dei messaggi diretti per progetto. Il Regolamento delle radiocomunicazioni dell'ITU, che integra la Costituzione e la Convenzione ITU ratificate dall'Italia con legge 31 gennaio 1996, n. 61 ed è richiamato nel PNRF<sup class="cit"><a href="#f3">3</a></sup>, vieta nelle trasmissioni tra stazioni radioamatoriali di paesi diversi le codifiche il cui scopo sia nascondere il significato delle comunicazioni, con la sola eccezione dei segnali di controllo verso satelliti radioamatoriali<sup class="cit"><a href="#f6">6</a></sup>. La normativa italiana sui radioamatori (allegato 26 al Codice delle comunicazioni elettroniche, sostituito dal decreto ministeriale 1° marzo 2021) impone inoltre che le comunicazioni fra stazioni di radioamatore avvengano in linguaggio chiaro<sup class="cit"><a href="#f5">5</a></sup> e lega l'uso della banda radioamatoriale all'identificazione della stazione con il nominativo assegnato: trasmettere con MeshCore, cifrato, sotto il proprio nominativo in banda radioamatoriale non è quindi conforme a questo impianto normativo.</p>
     <p>Le opzioni compatibili restano due: usare le sub-bande SRD ad uso libero già viste in questa pagina — il preset condiviso a 869.618 MHz o, in alternativa, la banda LPD 433 MHz a 10 mW e.r.p. — oppure, per chi ha una licenza radioamatoriale e vuole comunque sperimentare su bande radioamatoriali, farlo con un protocollo che non cifri il traffico e rispetti l'obbligo di trasmissione in chiaro.</p>
   </div>
 </section>
@@ -159,7 +159,7 @@
   </details>
   <details class="faq">
     <summary class="faq__q">Chi controlla che il duty cycle del 10% sia rispettato?</summary>
-    <p class="faq__a">Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. I parametri di default del preset condiviso e il traffico tipico di una mesh restano ampiamente sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può avvicinarsi al limite.</p>
+    <p class="faq__a">Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. Il traffico tipico di una mesh resta sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può superarlo: il firmware di default interviene solo al 50% e il preset radio non cambia questo valore, quindi va impostato a mano con set dutycycle 10.</p>
   </details>
   <p class="section__lede">Per la configurazione del preset radio vedi <a class="link" href="../preset-radio/">preset radio MeshCore Italia</a>; per l'installazione di un nodo fisso vedi <a class="link" href="../installare-repeater/">installare un repeater</a>; per altri dubbi tecnici vedi le <a class="link" href="../faq/">FAQ</a>.</p>
 </section>
@@ -174,7 +174,7 @@
     <li id="f2">ETSI, <em>EN 300 220-1 V3.1.1 — Short Range Devices (SRD) operating in the frequency range 25 MHz to 1 000 MHz; Part 1</em>, clausola 5.2.1-5.2.2, 2017-02. <a href="https://www.etsi.org/deliver/etsi_en/300200_300299/30022001/03.01.01_60/en_30022001v030101p.pdf" target="_blank" rel="noopener">etsi.org<span class="ext-arrow">↗</span></a></li>
     <li id="f3">Ministero dello Sviluppo Economico, decreto 31 agosto 2022, <em>Piano nazionale di ripartizione delle frequenze tra 0 e 3000 GHz</em>, Gazzetta Ufficiale n. 214 del 13 settembre 2022, Supplemento ordinario n. 35. <a href="https://www.gazzettaufficiale.it/eli/gu/2022/09/13/214/so/35/sg/pdf" target="_blank" rel="noopener">gazzettaufficiale.it<span class="ext-arrow">↗</span></a></li>
     <li id="f4">Decreto legislativo 1° agosto 2003, n. 259, <em>Codice delle comunicazioni elettroniche</em>. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-08-01;259" target="_blank" rel="noopener">normattiva.it<span class="ext-arrow">↗</span></a></li>
-    <li id="f5">Ministro delle comunicazioni, decreto 21 luglio 2005, <em>Modifiche all'allegato 26 del decreto legislativo 1° agosto 2003, n. 259</em>. <a href="https://www.gazzettaufficiale.it/eli/id/2005/08/24/05A08392/sg" target="_blank" rel="noopener">gazzettaufficiale.it<span class="ext-arrow">↗</span></a></li>
+    <li id="f5">Ministero dello Sviluppo Economico, decreto 1° marzo 2021, <em>Modifiche all'allegato n. 26 al decreto legislativo 1° agosto 2003, n. 259</em>, art. 12, comma 5 dell'allegato. <a href="https://www.gazzettaufficiale.it/eli/id/2021/03/22/21A01607/sg" target="_blank" rel="noopener">gazzettaufficiale.it<span class="ext-arrow">↗</span></a></li>
     <li id="f6">ITU, <em>Radio Regulations — Articles</em>, Edition of 2020, Vol. 1, Art. 25 "Amateur services", n. 25.2A (p. 307). <a href="https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/1.44.48.en.101.pdf" target="_blank" rel="noopener">search.itu.int (PDF)<span class="ext-arrow">↗</span></a></li>
   </ol>
 </section>

@@ -6,7 +6,7 @@
   "h1": "L'hardware mesh vive nel passato?",
   "lede": "Un articolo americano chiede perché i nodi mesh usino ancora un chip del 2018 e propone di guardare ai 2,4 GHz. Abbiamo rifatto i conti con le regole che valgono in Italia.",
   "published": "2026-09-30",
-  "updated": "2026-10-01",
+  "updated": "2026-12-31",
   "tags": ["hardware", "community"]
 }
 -->
@@ -179,7 +179,7 @@ tre ostacoli:
 - **Il software.** Il firmware MeshCore ufficiale gira su Arduino, con una
   copia del core Arduino di Adafruit, che supporta solo la famiglia nRF52. L'nRF54 si programma con
   Zephyr. È uno dei motivi per cui esiste ZephCore, che ha già una build per
-  la XIAO nRF54L15, ancora non provata sull'hardware.
+  la XIAO nRF54L15.
 - **Il guadagno reale è piccolo.** In un repeater la corrente la consuma
   soprattutto la radio LoRa, sempre in ascolto, non il processore. Un
   microcontrollore più efficiente allunga la batteria di un companion, ma

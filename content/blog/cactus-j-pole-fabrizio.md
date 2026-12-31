@@ -6,6 +6,7 @@
   "h1": "Una J-pole che non sente il palo",
   "lede": "Dopo la Yagi LFA, Fabrizio ha caricato nella galleria una J-pole verticale pensata per il palo metallico. Il primo prototipo è già in funzione sul suo nodo di casa.",
   "published": "2026-09-28",
+  "updated": "2026-12-31",
   "tags": ["antenne", "autocostruzione", "community"]
 }
 -->
@@ -53,8 +54,8 @@ A 869,618 MHz, la frequenza del [preset italiano](../../preset-radio/), in
 spazio libero e con 10 cm di palo:
 
 - **Guadagno 3,3 dBi**, cioè 1,1 dB più di un dipolo. Il massimo cade
-  circa 20° sopra l'orizzonte; sull'orizzonte si resta fra 2,7 e
-  3,1 dBi.
+  circa 20° sopra l'orizzonte; sull'orizzonte, nella direzione migliore, si va
+  da 2,7 a 3,1 dBi al variare del palo.
 - **Impedenza 51,6 − j1,3 Ω, ROS 1,04**, senza nessun adattatore oltre alla J.
 - **ROS sotto 2 da 848,5 a 891,5 MHz**: 43 MHz di banda, ben oltre il
   margine che serve per la sub-banda 869,4–869,65 MHz.
@@ -104,6 +105,9 @@ Se volete ripetere la prova, c'è un dettaglio da sapere. Nel file il palo
 segmento diventerebbe lungo 60 cm, troppo per NEC. Quando si allunga
 `pole` bisogna aumentare anche i segmenti. Noi ne abbiamo usato uno ogni
 1,6 cm circa.
+
+*Aggiornamento: dal 30 settembre il file calcola da solo i segmenti del palo
+in base a `pole`.*
 
 ## Potenza
 

@@ -43,7 +43,7 @@
       "headline": "ZephCore: MeshCore senza il loop di Arduino",
       "description": "ZephCore riscrive MeshCore sul sistema operativo Zephyr. Stesso protocollo e stesse app, ma niente loop() che gira a vuoto: il processore dorme finché non succede qualcosa. Cosa cambia rispetto al firmware ufficiale e cosa tenere a mente prima di installarlo.",
       "datePublished": "2026-10-19",
-      "dateModified": "2026-10-19",
+      "dateModified": "2026-12-31",
       "author": {
         "@type": "Organization",
         "name": "MeshCore ITA"
@@ -51,8 +51,8 @@
       "inLanguage": "it",
       "mainEntityOfPage": "https://meshcore-ita.github.io/blog/zephcore-firmware-senza-loop/",
       "keywords": "Software, Rete",
-      "wordCount": 2091,
-      "timeRequired": "PT11M",
+      "wordCount": 2203,
+      "timeRequired": "PT12M",
       "articleSection": "Blog"
     },
     {
@@ -125,7 +125,7 @@
   </section>
 
 <section class="section">
-  <p class="post-meta"><time datetime="2026-10-19">19 ottobre 2026</time> · <span class="post-meta__author">MeshCore ITA</span> · 11 min di lettura</p>
+  <p class="post-meta"><time datetime="2026-10-19">19 ottobre 2026</time> · aggiornato il 31 dicembre 2026 · <span class="post-meta__author">MeshCore ITA</span> · 12 min di lettura</p>
   <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/rete/">Rete</a></li></ul>
 
 <nav class="toc" aria-label="In questo articolo">
@@ -196,8 +196,8 @@ La 1.18.0 di ZephCore contiene le modifiche della 1.18.0 ufficiale.</p>
 </tr>
 <tr>
 <td>Ruoli</td>
-<td>companion, repeater, room server, KISS modem</td>
-<td>gli stessi più l&#39;observer (MQTT)</td>
+<td>companion, repeater, room server, sensor, KISS modem</td>
+<td>companion, repeater, room server, KISS modem, observer (MQTT)</td>
 </tr>
 <tr>
 <td>Chi lo scrive</td>
@@ -328,6 +328,17 @@ consiglio del nostro articolo precedente non si applica. L&#39;unica leva è
 ufficiali è solo un nodo che sceglie il momento in modo diverso. Non
 abbiamo misure sul campo che dicano se una mesh mista funzioni meglio o
 peggio. Se ne hai, scrivici.</p>
+<p><em>Aggiornamento del 31 dicembre 2026:</em> dalla
+<a href="https://github.com/liquidraver/ZephCore/releases/tag/1.18.3-zephcore">1.18.3</a>
+il rinvio a ogni doppione e <code>set backoff.multiplier</code> sono stati rimossi. Al
+posto della finestra fino a 2 secondi, il repeater aspetta un numero
+casuale di brevi slot contati dalla fine della ricezione, in una finestra che
+si allarga con i vicini (fino a 64 slot; dalla 1.19.2 almeno 16). <code>txdelay</code>
+resta ignorato. È cambiata anche l&#39;attesa con il canale occupato: il
+pacchetto parte comunque dopo 15 secondi (<code>set cad.ceiling</code>) e il riavvio
+della radio scatta dopo 10 secondi senza un pacchetto completato. Sono
+arrivati anche un ruolo forwarder (1.18.3) e un ruolo sensor (1.19.1), da
+compilare da sé.</p>
 <h2 id="le-altre-differenze">Le altre differenze</h2>
 <ul>
 <li><strong>Più processori e chip radio.</strong> nRF52840, nRF54L15, la famiglia ESP32,
@@ -515,7 +526,7 @@ sonno su nRF52:
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 19 ottobre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/blog/zephcore-firmware-senza-loop.md" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

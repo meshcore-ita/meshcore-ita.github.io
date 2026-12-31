@@ -6,7 +6,7 @@
   "h1": "Come scrivere un post per il blog",
   "lede": "Dove sta il file, quali chiavi meta servono e come pubblicare un nuovo post nel blog.",
   "published": "2026-09-13",
-  "updated": "2026-09-27",
+  "updated": "2026-12-31",
   "tags": ["contribuire"]
 }
 -->
@@ -54,7 +54,7 @@ Sono opzionali:
 Ogni voce di `tags` deve essere uno slug già presente in
 `content/blog/tags.json`: un tag non registrato fa fallire la build. Gli
 slug attuali sono: `antenne`, `autocostruzione`, `software`, `community`,
-`risorse`, `sito`, `contribuire`.
+`risorse`, `hardware`, `rete`, `sito`, `contribuire`.
 
 Per ogni tag usato da almeno un post la build genera una pagina
 `/blog/tag/<slug>/` (con paginazione e feed Atom propri), usando `label`
@@ -84,8 +84,8 @@ node build.mjs --check  # deve uscire 0: è lo stesso gate della CI
 ```
 
 Committa sia il file sorgente in `content/blog/` sia tutti i file generati
-che cambiano (`blog/`, `feed.xml`, `search-index.json` e l'eventuale
-sitemap). La CI esegue `node build.mjs --check` su ogni pull request e la
+che cambiano (`blog/`, `feed.xml`, `search-index.json`, `index.html`,
+`worker/kb.generated.mjs` e l'eventuale sitemap). La CI esegue `node build.mjs --check` su ogni pull request e la
 rifiuta se i file generati non corrispondono ai sorgenti.
 
 Se preferisci non usare la riga di comando, il link **"Modifica questa

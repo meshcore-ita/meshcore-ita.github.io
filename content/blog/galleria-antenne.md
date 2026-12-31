@@ -6,6 +6,7 @@
   "h1": "La galleria delle antenne della community",
   "lede": "Dopo l'articolo su xnec2c, Fabrizio ci ha mandato la Yagi che usa sul suo nodo. Da lì è nata una galleria aperta: si condivide il file .nec, e il sito simula l'antenna e spiega cosa significano i numeri.",
   "published": "2026-09-26",
+  "updated": "2026-12-31",
   "time": "20:04",
   "tags": ["antenne", "software", "autocostruzione", "community"]
 }
@@ -37,7 +38,8 @@ la [galleria delle antenne](https://meshcore-ita.github.io/antenne/).
   ruotare col mouse o col dito, e i grafici di ROS e impedenza da 855 a
   885 MHz.
 - **Il file `.nec` spiegato riga per riga**, da scaricare e aprire con
-  xnec2c, 4nec2 o EZNEC.
+  4nec2. Usa le variabili `SY`: EZNEC non le legge, e xnec2c solo se compilato
+  dai sorgenti recenti (le versioni fino alla 4.4.18 le ignorano).
 - **Costruzione, esperimenti ed errori comuni**: misure, lista di taglio,
   materiali e cosa succede se si cambia qualcosa.
 
@@ -55,6 +57,9 @@ a 50 Ω, ERP e come si scrive un file NEC.
 | Dipolo a mezz'onda | 2,1 dBi | 1,44 |
 | Ground plane λ/4 con 4 radiali a 45° | 2,2 dBi | 1,01 |
 | Yagi 3 elementi | 8,1 dBi | 1,23 |
+
+*Aggiornamento: il modello della Yagi a 10 elementi di Fabrizio è stato poi
+rivisto; oggi la scheda dà 12,5 dBi e ROS 1,82.*
 
 Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo
 risuona a **160,6 mm**, gli stessi 161 mm a cui arriva il

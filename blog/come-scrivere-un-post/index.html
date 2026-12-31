@@ -43,7 +43,7 @@
       "headline": "Come scrivere un post per il blog di MeshCore ITA",
       "description": "Guida pratica per la community: dove creare il file, quali chiavi meta sono obbligatorie e come pubblicare un nuovo post nel blog del sito.",
       "datePublished": "2026-09-13",
-      "dateModified": "2026-09-27",
+      "dateModified": "2026-12-31",
       "author": {
         "@type": "Organization",
         "name": "MeshCore ITA"
@@ -51,7 +51,7 @@
       "inLanguage": "it",
       "mainEntityOfPage": "https://meshcore-ita.github.io/blog/come-scrivere-un-post/",
       "keywords": "Contribuire",
-      "wordCount": 543,
+      "wordCount": 551,
       "timeRequired": "PT3M",
       "articleSection": "Blog"
     },
@@ -125,7 +125,7 @@
   </section>
 
 <section class="section">
-  <p class="post-meta"><time datetime="2026-09-13">13 settembre 2026</time> · aggiornato il 27 settembre 2026 · <span class="post-meta__author">MeshCore ITA</span> · 3 min di lettura</p>
+  <p class="post-meta"><time datetime="2026-09-13">13 settembre 2026</time> · aggiornato il 31 dicembre 2026 · <span class="post-meta__author">MeshCore ITA</span> · 3 min di lettura</p>
   <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/contribuire/">Contribuire</a></li></ul>
 
 <nav class="toc" aria-label="In questo articolo">
@@ -173,7 +173,7 @@ in quel caso va messa in tutti, e decide quale compare per primo.</li>
 <p>Ogni voce di <code>tags</code> deve essere uno slug già presente in
 <code>content/blog/tags.json</code>: un tag non registrato fa fallire la build. Gli
 slug attuali sono: <code>antenne</code>, <code>autocostruzione</code>, <code>software</code>, <code>community</code>,
-<code>risorse</code>, <code>sito</code>, <code>contribuire</code>.</p>
+<code>risorse</code>, <code>hardware</code>, <code>rete</code>, <code>sito</code>, <code>contribuire</code>.</p>
 <p>Per ogni tag usato da almeno un post la build genera una pagina
 <code>/blog/tag/&lt;slug&gt;/</code> (con paginazione e feed Atom propri), usando <code>label</code>
 e <code>description</code> del registro come titolo e testo introduttivo.</p>
@@ -193,8 +193,8 @@ italiano tecnico, diretto, frasi brevi, niente marketing.</p>
 node build.mjs --check  # deve uscire 0: è lo stesso gate della CI
 </code></pre>
 <p>Committa sia il file sorgente in <code>content/blog/</code> sia tutti i file generati
-che cambiano (<code>blog/</code>, <code>feed.xml</code>, <code>search-index.json</code> e l&#39;eventuale
-sitemap). La CI esegue <code>node build.mjs --check</code> su ogni pull request e la
+che cambiano (<code>blog/</code>, <code>feed.xml</code>, <code>search-index.json</code>, <code>index.html</code>,
+<code>worker/kb.generated.mjs</code> e l&#39;eventuale sitemap). La CI esegue <code>node build.mjs --check</code> su ogni pull request e la
 rifiuta se i file generati non corrispondono ai sorgenti.</p>
 <p>Se preferisci non usare la riga di comando, il link <strong>&quot;Modifica questa
 pagina su GitHub&quot;</strong> in fondo a ogni pagina apre comunque l&#39;editor web e
@@ -298,7 +298,7 @@ e verificare i file di output.</p>
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 27 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/blog/come-scrivere-un-post.md" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

@@ -12,9 +12,9 @@ const F_MAX = 880;
 // hpbwAz/hpbwEl in gradi (-3 dB), fbDb front/back, q banda dell'adattamento.
 // omni: azimuth costante (verticale). z: impedenza al punto di alimentazione.
 const ANTENNAS = [
-  { name: 'Dipolo λ/2 verticale (stock SMA)', gain: 2.15, omni: true, hpbwEl: 78, z: { r: 73, x: 0 }, q: 8, size: 'lunghezza 16.5 cm' },
+  { name: 'Dipolo λ/2 verticale (stock SMA)', gain: 2.15, omni: true, hpbwEl: 78, z: { r: 73, x: 0 }, q: 8, size: 'lunghezza 16.4 cm' },
   { name: 'Antenna PCB / U.FL interna', gain: 0.5, omni: true, hpbwEl: 90, z: { r: 40, x: 15 }, q: 5, size: 'integrata sulla board' },
-  { name: 'Verticale 5/8λ con radiali', gain: 3.5, omni: true, hpbwEl: 55, z: { r: 50, x: 0 }, q: 10, size: 'lunghezza 21.6 cm + radiali' },
+  { name: 'Verticale 5/8λ con radiali', gain: 3.5, omni: true, hpbwEl: 55, z: { r: 50, x: 0 }, q: 10, size: 'lunghezza 21.5 cm + radiali' },
   { name: 'Yagi 3 elementi', gain: 7.5, omni: false, hpbwAz: 65, hpbwEl: 80, fbDb: 12, z: { r: 50, x: 8 }, q: 12, size: 'boom ~25 cm' },
   { name: 'Yagi 6 elementi', gain: 10.5, omni: false, hpbwAz: 48, hpbwEl: 55, fbDb: 18, z: { r: 50, x: 12 }, q: 15, size: 'boom ~70 cm' },
   { name: 'Yagi 10 elementi', gain: 13, omni: false, hpbwAz: 36, hpbwEl: 40, fbDb: 22, z: { r: 50, x: 15 }, q: 18, size: 'boom ~1.5 m' },

@@ -6,6 +6,7 @@
   "h1": "ZephCore: MeshCore senza il loop",
   "lede": "Ne avevamo parlato di passaggio, come il firmware che supporta già i chip LoRa nuovi. Questa volta guardiamo dentro: come gira, cosa fa diversamente dal firmware ufficiale e quando ha senso provarlo.",
   "published": "2026-10-19",
+  "updated": "2026-12-31",
   "time": "10:00",
   "tags": ["software", "rete"]
 }
@@ -52,7 +53,7 @@ La 1.18.0 di ZephCore contiene le modifiche della 1.18.0 ufficiale.
 | Radio | RadioLib, l'interrupt alza un flag | driver Zephyr, l'interrupt mette il pacchetto in coda e sveglia il thread |
 | Ritardo prima di ritrasmettere | `txdelay` fisso | finestra adattiva |
 | Processori | nRF52, ESP32, RP2040, STM32 | nRF52, nRF54L, ESP32, EFR32MG24, STM32WL, Linux |
-| Ruoli | companion, repeater, room server, KISS modem | gli stessi più l'observer (MQTT) |
+| Ruoli | companion, repeater, room server, sensor, KISS modem | companion, repeater, room server, KISS modem, observer (MQTT) |
 | Chi lo scrive | il progetto MeshCore | una persona che dirige, con il codice scritto al 99% da AI |
 
 ## Il loop del firmware ufficiale
@@ -197,6 +198,18 @@ Queste scelte non cambiano niente in aria: un nodo ZephCore in mezzo a nodi
 ufficiali è solo un nodo che sceglie il momento in modo diverso. Non
 abbiamo misure sul campo che dicano se una mesh mista funzioni meglio o
 peggio. Se ne hai, scrivici.
+
+*Aggiornamento del 31 dicembre 2026:* dalla
+[1.18.3](https://github.com/liquidraver/ZephCore/releases/tag/1.18.3-zephcore)
+il rinvio a ogni doppione e `set backoff.multiplier` sono stati rimossi. Al
+posto della finestra fino a 2 secondi, il repeater aspetta un numero
+casuale di brevi slot contati dalla fine della ricezione, in una finestra che
+si allarga con i vicini (fino a 64 slot; dalla 1.19.2 almeno 16). `txdelay`
+resta ignorato. È cambiata anche l'attesa con il canale occupato: il
+pacchetto parte comunque dopo 15 secondi (`set cad.ceiling`) e il riavvio
+della radio scatta dopo 10 secondi senza un pacchetto completato. Sono
+arrivati anche un ruolo forwarder (1.18.3) e un ruolo sensor (1.19.1), da
+compilare da sé.
 
 ## Le altre differenze
 

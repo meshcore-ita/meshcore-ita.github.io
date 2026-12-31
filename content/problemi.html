@@ -8,7 +8,7 @@
   "description": "MeshCore non funziona, il BLE non si accoppia o il web flasher non vede la board su Linux? Diagnosi, causa e comando risolutivo per nove problemi comuni.",
   "h1": "MeshCore non funziona: diagnosi e soluzioni ai problemi più comuni",
   "lede": "Nove casi reali segnalati dalla community italiana, ciascuno con diagnosi, causa e comando risolutivo.",
-  "updated": "2026-09-10",
+  "updated": "2026-12-31",
   "section": "Riferimento",
   "jsonld": [
     {
@@ -27,7 +27,7 @@
           "name": "Il Bluetooth (BLE) non si accoppia",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diagnosi: il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. Causa: sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. Soluzione: verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è 123456."
+            "text": "Diagnosi: il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. Causa: sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. Soluzione: verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è 123456 (sulle board con schermo è invece casuale e compare sul display)."
           }
         },
         {
@@ -59,7 +59,7 @@
           "name": "Il firmware va aggiornato via OTA/DFU",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diagnosi: la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. Causa: gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. Soluzione: su ESP32 lancia start ota dal client admin, collegati all'hotspot Wi-Fi “MeshCore OTA” e vai su 192.168.4.1/update; su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone."
+            "text": "Diagnosi: la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. Causa: gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. Soluzione: su ESP32 lancia start ota dal client admin, collegati all'hotspot Wi-Fi “MeshCore-OTA” e vai su 192.168.4.1/update; su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "Il dispositivo sembra corrotto o bloccato",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diagnosi: il nodo non risponde più correttamente o non entra più in funzionamento normale. Causa: una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. Soluzione: se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher."
+            "text": "Diagnosi: il nodo non risponde più correttamente o non entra più in funzionamento normale. Causa: una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. Soluzione: se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board companion con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher."
           }
         }
       ]
@@ -92,7 +92,7 @@
       "@type": "TechArticle",
       "headline": "MeshCore non funziona: diagnosi e soluzioni ai problemi più comuni",
       "description": "Guida di troubleshooting per MeshCore: nove problemi comuni con diagnosi, causa e comando risolutivo, dal preset radio al web flasher su Linux.",
-      "dateModified": "2026-09-10",
+      "dateModified": "2026-12-31",
       "inLanguage": "it",
       "about": "MeshCore"
     }
@@ -137,7 +137,7 @@
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il Bluetooth (BLE) non si accoppia</h3>
-        <p class="card__body"><strong>Diagnosi:</strong> il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. <strong>Causa:</strong> sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. <strong>Soluzione:</strong> verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è <code>123456</code>.</p>
+        <p class="card__body"><strong>Diagnosi:</strong> il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. <strong>Causa:</strong> sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. <strong>Soluzione:</strong> verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è <code>123456</code> (sulle board con schermo è invece casuale e compare sul display).</p>
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il web flasher non vede la board (Linux)</h3>
@@ -153,7 +153,7 @@
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il firmware va aggiornato via OTA/DFU</h3>
-        <p class="card__body"><strong>Diagnosi:</strong> la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. <strong>Causa:</strong> gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. <strong>Soluzione:</strong> su ESP32 lancia <code>start ota</code> dal client admin, collegati all'hotspot Wi-Fi “MeshCore OTA” e vai su <code>192.168.4.1/update</code>; su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone.</p>
+        <p class="card__body"><strong>Diagnosi:</strong> la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. <strong>Causa:</strong> gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. <strong>Soluzione:</strong> su ESP32 lancia <code>start ota</code> dal client admin, collegati all'hotspot Wi-Fi “MeshCore-OTA” e vai su <code>192.168.4.1/update</code>; su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone.</p>
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il Bluetooth si disconnette in continuazione (Heltec V3)</h3>
@@ -165,7 +165,7 @@
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il dispositivo sembra corrotto o bloccato</h3>
-        <p class="card__body"><strong>Diagnosi:</strong> il nodo non risponde più correttamente o non entra più in funzionamento normale. <strong>Causa:</strong> una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. <strong>Soluzione:</strong> se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher.</p>
+        <p class="card__body"><strong>Diagnosi:</strong> il nodo non risponde più correttamente o non entra più in funzionamento normale. <strong>Causa:</strong> una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. <strong>Soluzione:</strong> se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board companion con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher.</p>
       </article>
     </div>
   </section>

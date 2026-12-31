@@ -74,10 +74,11 @@ l&amp;#39;esempio Vesuvio–Venezia.&lt;/p&gt;
 &lt;p&gt;Lo &lt;strong&gt;script Python&lt;/strong&gt; resta collegato a un companion, via WiFi o USB, e
 registra gli annunci ricevuti con il loro percorso. Quando esporta il file
 arrotonda la posizione del tuo nodo a circa 1 km.&lt;/p&gt;
-&lt;p&gt;Un avvertimento, letto nel codice: lo script scarica anche i messaggi in
-attesa sul companion, ma non li salva. Il firmware li cancella dalla coda
-appena vengono letti, quindi &lt;strong&gt;potresti non ritrovarli nell&amp;#39;app&lt;/strong&gt;. Finché è
-così, meglio usare un companion dedicato all&amp;#39;ascolto.&lt;/p&gt;
+&lt;p&gt;Un avvertimento, letto nel codice: la prima versione dello script scaricava
+anche i messaggi in attesa sul companion senza salvarli, e il firmware li
+cancella dalla coda appena vengono letti, quindi &lt;strong&gt;si rischiava di non
+ritrovarli nell&amp;#39;app&lt;/strong&gt;. Pietro l&amp;#39;ha corretto il 31 dicembre: se usi la versione
+del 29, aggiornala.&lt;/p&gt;
 &lt;h2 id=&quot;meshcore-tools-fin-dove-arriva-il-segnale&quot;&gt;MeshCore Tools: fin dove arriva il segnale&lt;/h2&gt;
 &lt;p&gt;&lt;a href=&quot;https://meshcore.sa-robotics.com/&quot;&gt;meshcore.sa-robotics.com&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Andrea, da Pesaro, non aveva ancora una radio quando ha presentato il suo
@@ -418,12 +419,12 @@ file NEC restano comunque visibili.&lt;/p&gt;
     <title>ZephCore: MeshCore senza il loop di Arduino</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/zephcore-firmware-senza-loop/"/>
     <published>2026-10-19T10:00:00+02:00</published>
-    <updated>2026-10-19T10:00:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Ne avevamo parlato di passaggio, come il firmware che supporta già i chip LoRa nuovi. Questa volta guardiamo dentro: come gira, cosa fa diversamente dal firmware ufficiale e quando ha senso provarlo.</summary>
     <category term="software" label="Software"/>
     <category term="rete" label="Rete"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-19&quot;&gt;19 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 11 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-19&quot;&gt;19 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 12 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/rete/&quot;&gt;Rete&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -489,8 +490,8 @@ La 1.18.0 di ZephCore contiene le modifiche della 1.18.0 ufficiale.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Ruoli&lt;/td&gt;
-&lt;td&gt;companion, repeater, room server, KISS modem&lt;/td&gt;
-&lt;td&gt;gli stessi più l&amp;#39;observer (MQTT)&lt;/td&gt;
+&lt;td&gt;companion, repeater, room server, sensor, KISS modem&lt;/td&gt;
+&lt;td&gt;companion, repeater, room server, KISS modem, observer (MQTT)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Chi lo scrive&lt;/td&gt;
@@ -621,6 +622,17 @@ consiglio del nostro articolo precedente non si applica. L&amp;#39;unica leva è
 ufficiali è solo un nodo che sceglie il momento in modo diverso. Non
 abbiamo misure sul campo che dicano se una mesh mista funzioni meglio o
 peggio. Se ne hai, scrivici.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Aggiornamento del 31 dicembre 2026:&lt;/em&gt; dalla
+&lt;a href=&quot;https://github.com/liquidraver/ZephCore/releases/tag/1.18.3-zephcore&quot;&gt;1.18.3&lt;/a&gt;
+il rinvio a ogni doppione e &lt;code&gt;set backoff.multiplier&lt;/code&gt; sono stati rimossi. Al
+posto della finestra fino a 2 secondi, il repeater aspetta un numero
+casuale di brevi slot contati dalla fine della ricezione, in una finestra che
+si allarga con i vicini (fino a 64 slot; dalla 1.19.2 almeno 16). &lt;code&gt;txdelay&lt;/code&gt;
+resta ignorato. È cambiata anche l&amp;#39;attesa con il canale occupato: il
+pacchetto parte comunque dopo 15 secondi (&lt;code&gt;set cad.ceiling&lt;/code&gt;) e il riavvio
+della radio scatta dopo 10 secondi senza un pacchetto completato. Sono
+arrivati anche un ruolo forwarder (1.18.3) e un ruolo sensor (1.19.1), da
+compilare da sé.&lt;/p&gt;
 &lt;h2 id=&quot;le-altre-differenze&quot;&gt;Le altre differenze&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Più processori e chip radio.&lt;/strong&gt; nRF52840, nRF54L15, la famiglia ESP32,
@@ -703,12 +715,12 @@ sonno su nRF52:
     <title>Un canale per tutti: quanta aria ha davvero la mesh</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/aria-condivisa/"/>
     <published>2026-10-07T00:00:00Z</published>
-    <updated>2026-10-07T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Quando si parla di limiti si guarda sempre il 10% di duty cycle del singolo nodo. Ma tutta la mesh trasmette sulla stessa frequenza, e il limite che arriva prima è un altro: il tempo d'aria condiviso.</summary>
     <category term="rete" label="Rete"/>
     <category term="software" label="Software"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-07&quot;&gt;7 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 10 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-07&quot;&gt;7 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 10 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/rete/&quot;&gt;Rete&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -788,7 +800,7 @@ sente.&lt;/p&gt;
 cui si trova, sommando tutto quello che sente.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Il primo numero può essere basso mentre il secondo è alto. Un repeater che
-ritrasmette 30 messaggi di canale all&amp;#39;ora usa lo 0,7% del suo 10%. Se però
+ritrasmette 30 messaggi di canale all&amp;#39;ora usa lo 0,7% del tempo, ben sotto il suo 10%. Se però
 sente altri 19 repeater che fanno la stessa cosa, il canale intorno a lui è
 occupato per il 13%. E nessuno ha violato niente.&lt;/p&gt;
 &lt;h2 id=&quot;il-conto-degli-advert&quot;&gt;Il conto degli advert&lt;/h2&gt;
@@ -1009,12 +1021,12 @@ casuale:
     <title>Da dove partire tra le 470 risorse di awesome-meshcore</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/percorso-awesome-meshcore/"/>
     <published>2026-10-06T00:00:00Z</published>
-    <updated>2026-10-06T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">L'elenco ha superato le 470 voci. Abbiamo scelto quelle che servono davvero, divise per quello che vuoi fare: usare un nodo, gestire un repeater, pianificare una tratta o scrivere codice.</summary>
     <category term="risorse" label="Risorse"/>
     <category term="software" label="Software"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-06&quot;&gt;6 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-06&quot;&gt;6 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/risorse/&quot;&gt;Risorse&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;perche-un-percorso&quot;&gt;Perché un percorso&lt;/h2&gt;
@@ -1052,14 +1064,15 @@ radio, da noi, vanno presi dalla pagina del preset.&lt;/p&gt;
 &lt;a href=&quot;https://config.meshcore.io/&quot;&gt;config.meshcore.io&lt;/a&gt;, che evita di scrivere a
 mano i comandi della &lt;a href=&quot;../../comandi/&quot;&gt;CLI&lt;/a&gt;. Per aggiornare un repeater senza
 salire sul tetto, la &lt;a href=&quot;https://github.com/Mraanderson/meshcore-ota&quot;&gt;guida OTA di Mraanderson&lt;/a&gt;
-spiega passo per passo l&amp;#39;aggiornamento via Bluetooth di repeater e room
-server.&lt;/p&gt;
+spiega passo per passo l&amp;#39;aggiornamento via Wi-Fi (&lt;code&gt;start ota&lt;/code&gt;) di repeater e
+room server ESP32.&lt;/p&gt;
 &lt;p&gt;Quando il repeater è davvero irraggiungibile c&amp;#39;è
 &lt;a href=&quot;https://github.com/recrof/drone_meshcore_updater&quot;&gt;Drone MeshCore Updater&lt;/a&gt;:
 un firmware Zephyr per le schede Seeed XIAO che si porta il pacchetto di
 aggiornamento fino al repeater, in volo su un drone o a piedi, e lo flasha
 via BLE DFU. È un progetto giovane, ma risolve un problema che chi ha un
-nodo su un traliccio conosce bene.&lt;/p&gt;
+nodo su un traliccio conosce bene. (Aggiornamento del 31 dicembre 2026: ora
+gira anche su RAK4631 e aggiorna via Wi-Fi i repeater ESP32.)&lt;/p&gt;
 &lt;p&gt;Per vedere cosa passa davvero sulla rete servono un osservatore e una
 dashboard:&lt;/p&gt;
 &lt;ul&gt;
@@ -1123,7 +1136,7 @@ bene per capire, meno per seguire le ultime versioni.&lt;/p&gt;
 &lt;p&gt;L&amp;#39;elenco ha più di 40 fork. Tre esempi di direzioni molto diverse:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://github.com/dt267/MeshCore-Low-Power-Firmware&quot;&gt;MeshCore Low-Power&lt;/a&gt;
-per Heltec V3 e V4: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
+per Heltec V3, V4 e diverse altre schede: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
 pensato per più giorni lontano da una presa;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://github.com/ALLFATHER-BV/wadamesh&quot;&gt;Wadamesh&lt;/a&gt;, interfaccia touch per
 T-Deck e Heltec V4 TFT;&lt;/li&gt;
@@ -1164,14 +1177,14 @@ scrivici nel gruppo Telegram &lt;a href=&quot;https://t.me/meshcore_ita&quot;&gt
     <title>Nasce la galleria delle antenne della community</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/galleria-antenne/"/>
     <published>2026-09-26T20:04:00+02:00</published>
-    <updated>2026-09-26T20:04:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Dopo l'articolo su xnec2c, Fabrizio ci ha mandato la Yagi che usa sul suo nodo. Da lì è nata una galleria aperta: si condivide il file .nec, e il sito simula l'antenna e spiega cosa significano i numeri.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="software" label="Software"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;com-e-nata&quot;&gt;Com&amp;#39;è nata&lt;/h2&gt;
@@ -1198,7 +1211,8 @@ I limiti sono spiegati nella pagina sulla &lt;a href=&quot;../../normativa/&quot
 ruotare col mouse o col dito, e i grafici di ROS e impedenza da 855 a
 885 MHz.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Il file &lt;code&gt;.nec&lt;/code&gt; spiegato riga per riga&lt;/strong&gt;, da scaricare e aprire con
-xnec2c, 4nec2 o EZNEC.&lt;/li&gt;
+4nec2. Usa le variabili &lt;code&gt;SY&lt;/code&gt;: EZNEC non le legge, e xnec2c solo se compilato
+dai sorgenti recenti (le versioni fino alla 4.4.18 le ignorano).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Costruzione, esperimenti ed errori comuni&lt;/strong&gt;: misure, lista di taglio,
 materiali e cosa succede se si cambia qualcosa.&lt;/li&gt;
 &lt;/ul&gt;
@@ -1245,6 +1259,8 @@ a 50 Ω, ERP e come si scrive un file NEC.&lt;/p&gt;
 &lt;td&gt;1,23&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;Aggiornamento: il modello della Yagi a 10 elementi di Fabrizio è stato poi
+rivisto; oggi la scheda dà 12,5 dBi e ROS 1,82.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo
 risuona a &lt;strong&gt;160,6 mm&lt;/strong&gt;, gli stessi 161 mm a cui arriva il
 &lt;a href=&quot;https://www.loraitalia.it/eznec-chi-era-costui/&quot;&gt;tutorial di Paolo su Lora Italia&lt;/a&gt;.&lt;/p&gt;
@@ -1273,13 +1289,13 @@ A ogni modifica il sito rifà da solo le simulazioni e rigenera le pagine.&lt;/p
     <title>Simulare antenne senza Windows: xnec2c e il dipolo a 869 MHz</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/antenne-nec-senza-windows/"/>
     <published>2026-09-26T11:13:00+02:00</published>
-    <updated>2026-09-26T11:13:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Avendo letto che EZNEC e 4nec2 girano solo su Windows, ci siamo chiesti: chi usa Linux o macOS come simula un'antenna LoRa? La risposta è che il motore di calcolo è pubblico, e attorno a lui esistono strumenti open source.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="software" label="Software"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 5 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 5 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -1306,7 +1322,7 @@ aperti.&lt;/p&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;&lt;tr&gt;
 &lt;td&gt;&lt;a href=&quot;https://www.xnec2c.org/&quot;&gt;xnec2c&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file &lt;code&gt;.nec&lt;/code&gt; di 4nec2.&lt;/td&gt;
+&lt;td&gt;NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file &lt;code&gt;.nec&lt;/code&gt; di 4nec2, ma le versioni rilasciate (fino alla 4.4.18) ignorano le variabili &lt;code&gt;SY&lt;/code&gt;.&lt;/td&gt;
 &lt;td&gt;Linux, BSD, macOS&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -1321,7 +1337,7 @@ aperti.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;a href=&quot;https://www.openems.de/&quot;&gt;openEMS&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Solutore 3D a elementi finiti nel tempo (FDTD)&lt;/td&gt;
+&lt;td&gt;Solutore 3D alle differenze finite nel dominio del tempo (FDTD)&lt;/td&gt;
 &lt;td&gt;Linux, Windows, macOS&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
@@ -1332,7 +1348,7 @@ piani di massa, dove NEC fatica. Ci torneremo.&lt;/p&gt;
 &lt;h2 id=&quot;installare-xnec2c&quot;&gt;Installare xnec2c&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;Debian, Ubuntu, Raspberry Pi OS: &lt;code&gt;sudo apt install xnec2c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;Arch e derivate: &lt;code&gt;sudo pacman -S xnec2c&lt;/code&gt; (o dall&amp;#39;AUR)&lt;/li&gt;
+&lt;li&gt;Arch e derivate: dall&amp;#39;AUR, per esempio &lt;code&gt;yay -S xnec2c&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;Fedora: &lt;code&gt;sudo dnf install xnec2c&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;macOS: &lt;code&gt;sudo port install xnec2c&lt;/code&gt; con MacPorts&lt;/li&gt;
 &lt;/ul&gt;

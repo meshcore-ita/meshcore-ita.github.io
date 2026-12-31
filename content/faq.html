@@ -8,7 +8,7 @@
   "description": "Le domande più frequenti su MeshCore in italiano: costo, portata reale, ruoli dei nodi, cifratura, preset radio, aggiornamento firmware e mappa pubblica.",
   "h1": "Domande frequenti su MeshCore",
   "lede": "Le risposte alle domande più frequenti della community italiana, dal costo iniziale alla cifratura dei messaggi.",
-  "updated": "2026-10-07",
+  "updated": "2026-12-31",
   "section": "Riferimento",
   "jsonld": [
     {
@@ -27,7 +27,7 @@
           "name": "Che differenza c'è tra i ruoli companion, repeater, room server e sensor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e non ripete mai i pacchetti altrui. Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS, con fino a 32 messaggi non letti conservati per ogni utente. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina comandi CLI per repeater e room server."
+            "text": "Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e di default non ripete i pacchetti altrui (la modalità opzionale off-grid repeat funziona solo su frequenze dedicate, non su quella del preset italiano). Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS: conserva gli ultimi 32 messaggi e invia a ogni utente quelli che non ha ancora letto. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina comandi CLI per repeater e room server."
           }
         },
         {
@@ -59,7 +59,7 @@
           "name": "Che differenza c'è tra MeshCore e Meshtastic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore non ripete mai il traffico degli altri nodi: solo repeater e room server lo fanno, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina MeshCore vs Meshtastic."
+            "text": "MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore di default non ripete il traffico degli altri nodi: lo fanno i repeater, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina MeshCore vs Meshtastic."
           }
         },
         {
@@ -83,7 +83,7 @@
           "name": "Ogni quanto un nodo manda il proprio advert?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ci sono due timer distinti. Il flood advert (flood.advert.interval) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con set flood.advert.interval <ore> (3-168). Esiste anche un advert a zero hop (advert.interval), non rilanciato dagli altri nodi, disattivato di default e regolabile in minuti (60-240) quando abilitato. Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client."
+            "text": "Ci sono due timer distinti. Il flood advert (flood.advert.interval) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con set flood.advert.interval <ore> (3-168). Esiste anche un advert a zero hop (advert.interval), non rilanciato dagli altri nodi: su un'installazione nuova parte ogni 2 minuti, si disattiva al primo salvataggio di un'impostazione e per tenerlo attivo va impostato in minuti (60-240). Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client."
           }
         },
         {
@@ -107,7 +107,7 @@
           "name": "Posso lasciare un nodo acceso H24?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware >= 1.15 si imposta con il comando set dutycycle 10 (sulle versioni precedenti con set af 9); i companion via app non espongono questo comando via CLI."
+            "text": "Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware >= 1.15 si imposta con il comando set dutycycle 10 (sulle versioni precedenti con set af 9); sui companion lo stesso comando è disponibile dal firmware 1.18. Il default del firmware è 50% e il preset radio non lo cambia, quindi va abbassato a mano."
           }
         },
         {
@@ -123,7 +123,7 @@
           "name": "Come aggiorno il firmware?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando start ota dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore OTA” su 192.168.4.1/update. Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla risoluzione dei problemi copre i casi più comuni."
+            "text": "Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando start ota dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore-OTA” su 192.168.4.1/update. Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla risoluzione dei problemi copre i casi più comuni."
           }
         },
         {
@@ -151,7 +151,7 @@
     </details>
     <details class="faq">
       <summary class="faq__q">Che differenza c'è tra i ruoli companion, repeater, room server e sensor?</summary>
-      <p class="faq__a">Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e non ripete mai i pacchetti altrui. Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS, con fino a 32 messaggi non letti conservati per ogni utente. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina <a class="link" href="../comandi/">comandi CLI per repeater e room server</a>.</p>
+      <p class="faq__a">Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e di default non ripete i pacchetti altrui (la modalità opzionale off-grid repeat funziona solo su frequenze dedicate, non su quella del preset italiano). Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS: conserva gli ultimi 32 messaggi e invia a ogni utente quelli che non ha ancora letto. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina <a class="link" href="../comandi/">comandi CLI per repeater e room server</a>.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Serve una licenza radio per usare MeshCore in Italia?</summary>
@@ -175,7 +175,7 @@
     </div>
     <details class="faq">
       <summary class="faq__q">Che differenza c'è tra MeshCore e Meshtastic?</summary>
-      <p class="faq__a">MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore non ripete mai il traffico degli altri nodi: solo repeater e room server lo fanno, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina <a class="link" href="../meshcore-vs-meshtastic/">MeshCore vs Meshtastic</a>.</p>
+      <p class="faq__a">MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore di default non ripete il traffico degli altri nodi: lo fanno i repeater, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina <a class="link" href="../meshcore-vs-meshtastic/">MeshCore vs Meshtastic</a>.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Come sono protetti i messaggi su MeshCore?</summary>
@@ -187,7 +187,7 @@
     </details>
     <details class="faq">
       <summary class="faq__q">Ogni quanto un nodo manda il proprio advert?</summary>
-      <p class="faq__a">Ci sono due timer distinti. Il flood advert (<code>flood.advert.interval</code>) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con <code>set flood.advert.interval &lt;ore&gt;</code> (3-168). Esiste anche un advert a zero hop (<code>advert.interval</code>), non rilanciato dagli altri nodi, disattivato di default e regolabile in minuti (60-240) quando abilitato. Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client.</p>
+      <p class="faq__a">Ci sono due timer distinti. Il flood advert (<code>flood.advert.interval</code>) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con <code>set flood.advert.interval &lt;ore&gt;</code> (3-168). Esiste anche un advert a zero hop (<code>advert.interval</code>), non rilanciato dagli altri nodi: su un'installazione nuova parte ogni 2 minuti, si disattiva al primo salvataggio di un'impostazione e per tenerlo attivo va impostato in minuti (60-240). Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Il preset radio è obbligatorio?</summary>
@@ -207,7 +207,7 @@
     </div>
     <details class="faq">
       <summary class="faq__q">Posso lasciare un nodo acceso H24?</summary>
-      <p class="faq__a">Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware &gt;= 1.15 si imposta con <code>set dutycycle 10</code> (sulle versioni precedenti con <code>set af 9</code>); i companion via app non espongono questo comando via CLI.</p>
+      <p class="faq__a">Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware &gt;= 1.15 si imposta con <code>set dutycycle 10</code> (sulle versioni precedenti con <code>set af 9</code>); sui companion lo stesso comando è disponibile dal firmware 1.18. Il default del firmware è 50% e il preset radio non lo cambia, quindi va abbassato a mano.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Come entro nel gruppo Telegram?</summary>
@@ -215,7 +215,7 @@
     </details>
     <details class="faq">
       <summary class="faq__q">Come aggiorno il firmware?</summary>
-      <p class="faq__a">Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando <code>start ota</code> dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore OTA” su <code>192.168.4.1/update</code>. Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla <a class="link" href="../problemi/">risoluzione dei problemi</a> copre i casi più comuni.</p>
+      <p class="faq__a">Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando <code>start ota</code> dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore-OTA” su <code>192.168.4.1/update</code>. Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla <a class="link" href="../problemi/">risoluzione dei problemi</a> copre i casi più comuni.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Il mio nodo è visibile sulla mappa pubblica?</summary>

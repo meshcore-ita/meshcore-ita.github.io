@@ -6,6 +6,7 @@
   "h1": "Da dove partire tra le 470 risorse di awesome-meshcore",
   "lede": "L'elenco ha superato le 470 voci. Abbiamo scelto quelle che servono davvero, divise per quello che vuoi fare: usare un nodo, gestire un repeater, pianificare una tratta o scrivere codice.",
   "published": "2026-10-06",
+  "updated": "2026-12-31",
   "tags": ["risorse", "software"]
 }
 -->
@@ -51,15 +52,16 @@ Per la configurazione via USB c'è lo strumento ufficiale
 [config.meshcore.io](https://config.meshcore.io/), che evita di scrivere a
 mano i comandi della [CLI](../../comandi/). Per aggiornare un repeater senza
 salire sul tetto, la [guida OTA di Mraanderson](https://github.com/Mraanderson/meshcore-ota)
-spiega passo per passo l'aggiornamento via Bluetooth di repeater e room
-server.
+spiega passo per passo l'aggiornamento via Wi-Fi (`start ota`) di repeater e
+room server ESP32.
 
 Quando il repeater è davvero irraggiungibile c'è
 [Drone MeshCore Updater](https://github.com/recrof/drone_meshcore_updater):
 un firmware Zephyr per le schede Seeed XIAO che si porta il pacchetto di
 aggiornamento fino al repeater, in volo su un drone o a piedi, e lo flasha
 via BLE DFU. È un progetto giovane, ma risolve un problema che chi ha un
-nodo su un traliccio conosce bene.
+nodo su un traliccio conosce bene. (Aggiornamento del 31 dicembre 2026: ora
+gira anche su RAK4631 e aggiorna via Wi-Fi i repeater ESP32.)
 
 Per vedere cosa passa davvero sulla rete servono un osservatore e una
 dashboard:
@@ -131,7 +133,7 @@ bene per capire, meno per seguire le ultime versioni.
 L'elenco ha più di 40 fork. Tre esempi di direzioni molto diverse:
 
 - [MeshCore Low-Power](https://github.com/dt267/MeshCore-Low-Power-Firmware)
-  per Heltec V3 e V4: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
+  per Heltec V3, V4 e diverse altre schede: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
   pensato per più giorni lontano da una presa;
 - [Wadamesh](https://github.com/ALLFATHER-BV/wadamesh), interfaccia touch per
   T-Deck e Heltec V4 TFT;

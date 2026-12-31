@@ -6,6 +6,7 @@
   "h1": "Dal Vesuvio a Venezia in 11 ripetitori",
   "lede": "Il 23 dicembre si accende un ripetitore sul Vesuvio. Due giorni dopo un nodo a Venezia sente il suo annuncio, e nel giro di una settimana lo script che ha disegnato quel percorso diventa uno strumento per tutti. Non è l'unico progetto nato nel gruppo.",
   "published": "2026-12-31",
+  "updated": "2026-12-31",
   "tags": ["community", "software", "rete"]
 }
 -->
@@ -76,10 +77,11 @@ Lo **script Python** resta collegato a un companion, via WiFi o USB, e
 registra gli annunci ricevuti con il loro percorso. Quando esporta il file
 arrotonda la posizione del tuo nodo a circa 1 km.
 
-Un avvertimento, letto nel codice: lo script scarica anche i messaggi in
-attesa sul companion, ma non li salva. Il firmware li cancella dalla coda
-appena vengono letti, quindi **potresti non ritrovarli nell'app**. Finché è
-così, meglio usare un companion dedicato all'ascolto.
+Un avvertimento, letto nel codice: la prima versione dello script scaricava
+anche i messaggi in attesa sul companion senza salvarli, e il firmware li
+cancella dalla coda appena vengono letti, quindi **si rischiava di non
+ritrovarli nell'app**. Pietro l'ha corretto il 31 dicembre: se usi la versione
+del 29, aggiornala.
 
 ## MeshCore Tools: fin dove arriva il segnale
 

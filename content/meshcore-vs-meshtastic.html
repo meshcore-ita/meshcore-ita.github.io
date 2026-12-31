@@ -8,14 +8,14 @@
   "description": "MeshCore vs Meshtastic: differenza tra flood e path-discovery, ruoli, hardware condiviso e quando conviene l'uno o l'altro. Confronto tecnico imparziale.",
   "h1": "MeshCore vs Meshtastic: le differenze tecniche, senza tifo",
   "lede": "Un confronto tecnico e imparziale tra i due protocolli mesh LoRa più diffusi, per capire quando scegliere l'uno o l'altro.",
-  "updated": "2026-10-07",
+  "updated": "2026-12-31",
   "section": "Riferimento",
   "jsonld": [
     {
       "@type": "TechArticle",
       "headline": "MeshCore vs Meshtastic: le differenze tecniche, senza tifo",
       "description": "Confronto tecnico tra il routing ibrido di MeshCore (flood per advert e canali, path-discovery per i messaggi diretti) e il managed flooding di Meshtastic, con ruoli dei nodi, hardware condiviso e non interoperabilità.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-31",
       "inLanguage": "it",
       "about": [
         "MeshCore",
@@ -46,7 +46,7 @@
           "name": "Qual è la differenza principale nel modo in cui instradano i messaggi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i soli repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti."
+            "text": "MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti."
           }
         }
       ]
@@ -60,7 +60,7 @@
       <h2 class="section__title">Due filosofie di routing diverse</h2>
       <p class="section__lede">Entrambi i sistemi risolvono lo stesso problema — far arrivare un messaggio su una rete LoRa senza infrastruttura — ma con meccanismi diversi.</p>
     </div>
-    <p class="prose">In MeshCore gli advert e i messaggi di canale viaggiano sempre in flood: un repeater li ritrasmette a chiunque sia in ascolto, con un annuncio periodico predefinito ogni 47 ore dal firmware 1.16, 12 ore nelle versioni precedenti (regolabile con <code>set flood.advert.interval &lt;ore&gt;</code>). I messaggi privati, invece, usano un meccanismo diverso: il primo invio raggiunge il destinatario in flood, ma la conferma di consegna che torna al mittente porta con sé l'elenco dei repeater attraversati. Da quel momento il mittente incorpora quel percorso nei pacchetti successivi, e solo i repeater che corrispondono al percorso lo ritrasmettono — è un routing diretto, non più un flood. Il limite interno del firmware è di 64 hop per pacchetto. Un punto centrale del disegno: i client MeshCore (companion) non ripetono mai il traffico altrui, solo repeater e room server lo fanno.</p>
+    <p class="prose">In MeshCore gli advert e i messaggi di canale viaggiano sempre in flood: un repeater li ritrasmette a chiunque sia in ascolto, con un annuncio periodico predefinito ogni 47 ore dal firmware 1.16, 12 ore nelle versioni precedenti (regolabile con <code>set flood.advert.interval &lt;ore&gt;</code>). I messaggi privati, invece, usano un meccanismo diverso: il primo invio raggiunge il destinatario in flood, ma la conferma di consegna che torna al mittente porta con sé l'elenco dei repeater attraversati. Da quel momento il mittente incorpora quel percorso nei pacchetti successivi, e solo i repeater che corrispondono al percorso lo ritrasmettono — è un routing diretto, non più un flood. Il limite interno del firmware è di 64 hop per pacchetto. Un punto centrale del disegno: di default i client MeshCore (companion) non ripetono il traffico altrui: lo fanno i repeater, e i room server solo con <code>set repeat on</code> (la modalità opzionale off-grid repeat dei companion funziona solo su frequenze dedicate).</p>
     <p class="prose">Meshtastic risolve il problema dei pacchetti duplicati con un meccanismo che il progetto stesso chiama "managed flooding": ogni nodo che riceve un pacchetto con un HopLimit diverso da zero prova a ritrasmetterlo, ma prima ascolta per un breve intervallo per verificare se un altro nodo lo ha già fatto — in tal caso non ritrasmette. L'intervallo di attesa dipende dal rapporto segnale/rumore (SNR) del pacchetto ricevuto: i nodi più lontani, con SNR più basso, tendono a ritrasmettere per primi, in modo che il messaggio si propaghi più lontano possibile con meno duplicati. Dalla versione 2.6, anche Meshtastic ha introdotto un meccanismo simile al routing diretto per i messaggi non broadcast: il flood iniziale stabilisce un nodo di inoltro successivo (next-hop) che i messaggi seguenti possono riutilizzare, con ritorno automatico al flood se quel percorso smette di rispondere. Il campo HopLimit nell'header dei pacchetti Meshtastic è codificato su soli 3 bit, quindi il suo valore massimo possibile è 7.</p>
   </section>
 
@@ -80,10 +80,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Chi ripete i pacchetti</th><td>Solo repeater e room server; i client (companion) non ripetono mai</td><td>Ogni nodo può ritrasmettere fino al limite di hop, con priorità maggiore per i ruoli Router/Repeater</td></tr>
+        <tr><th scope="row">Chi ripete i pacchetti</th><td>I repeater; di default client (companion) e room server non ripetono</td><td>Ogni nodo può ritrasmettere fino al limite di hop, con priorità maggiore per i ruoli Router/Router Late</td></tr>
         <tr><th scope="row">Messaggi diretti</th><td>Path-discovery: il primo invio usa il flood, la conferma di consegna stabilisce il percorso diretto da riusare</td><td>Dalla v2.6, next-hop routing: il flood iniziale stabilisce un nodo di inoltro successivo, con fallback al flood se il percorso smette di rispondere</td></tr>
         <tr><th scope="row">Traffico broadcast (canali/annunci)</th><td>Sempre in flood, gestito dai repeater; annuncio periodico di un repeater ogni 47 ore per impostazione predefinita (12 ore prima del firmware 1.16)</td><td>Sempre in "managed flooding": un nodo ascolta prima di ritrasmettere, con backoff basato sull'SNR per ridurre i duplicati</td></tr>
-        <tr><th scope="row">Limite di hop</th><td>64 hop per il flood generico (limite interno del firmware); adverts limitati a 8 hop, meno con path hash multi-byte</td><td>Campo HopLimit di 3 bit nell'header, valore massimo possibile 7</td></tr>
+        <tr><th scope="row">Limite di hop</th><td>64 hop per il flood generico (limite interno del firmware; 32 o 21 con path hash multi-byte); advert dei repeater limitati a 8 hop</td><td>Campo HopLimit di 3 bit nell'header, valore massimo possibile 7</td></tr>
         <tr><th scope="row">Licenza del firmware</th><td>MIT, sviluppato da Scott (Ripple Radios)</td><td>GPL-3.0, sviluppato dal progetto open source Meshtastic</td></tr>
       </tbody>
     </table>
@@ -99,11 +99,11 @@
     <div class="grid grid--2">
       <article class="card" data-reveal>
         <h3 class="card__title">Ruoli in MeshCore</h3>
-        <p class="card__body">Un nodo assume uno di quattro ruoli scelti al momento del flash del firmware: companion (client BLE/USB, non ripete), repeater (estende la copertura), room server (bacheca stile BBS con fino a 32 messaggi non letti per utente) o sensor (telemetria). Per la configurazione di ciascuno vedi la pagina <a class="link" href="../comandi/">comandi CLI per repeater e room server</a>.</p>
+        <p class="card__body">Un nodo assume uno di quattro ruoli scelti al momento del flash del firmware: companion (client BLE/USB, di default non ripete), repeater (estende la copertura), room server (bacheca stile BBS che conserva gli ultimi 32 messaggi e invia a ogni utente quelli non letti) o sensor (telemetria). Per la configurazione di ciascuno vedi la pagina <a class="link" href="../comandi/">comandi CLI per repeater e room server</a>.</p>
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Ruoli in Meshtastic</h3>
-        <p class="card__body">Meshtastic assegna un ruolo software a ogni nodo (tra cui Client, Router e Repeater) che ne modifica il comportamento nel flooding: i ruoli Router e Repeater hanno priorità più alta nel ritrasmettere un pacchetto anche se hanno già sentito un'altra ritrasmissione, mentre un Client segue il normale backoff basato sull'SNR.</p>
+        <p class="card__body">Meshtastic assegna un ruolo software a ogni nodo (tra cui Client, Client Mute e Router) che ne modifica il comportamento nel flooding: i ruoli Router e Router Late hanno priorità più alta nel ritrasmettere un pacchetto anche se hanno già sentito un'altra ritrasmissione, mentre un Client segue il normale backoff basato sull'SNR.</p>
       </article>
     </div>
     <p class="prose">Sul piano dell'hardware, i due ecosistemi si sovrappongono molto: entrambi girano su board LoRa economiche e diffuse come Heltec V3, RAK4631/WisBlock o LilyGO T-Beam. Questo non significa che le reti siano compatibili tra loro: un nodo va flashato con il firmware dell'uno o dell'altro progetto, non con entrambi contemporaneamente, e le due mesh non si sentono anche sulla stessa frequenza — protocolli, formati dei pacchetti e chiavi di cifratura sono incompatibili. Puoi però tenere board diverse per reti diverse, ad esempio una Heltec V3 su MeshCore e un'altra board separata su Meshtastic, senza alcun conflitto tra le due installazioni.</p>
@@ -145,6 +145,6 @@
     </details>
     <details class="faq">
       <summary class="faq__q">Qual è la differenza principale nel modo in cui instradano i messaggi?</summary>
-      <p class="faq__a">MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i soli repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti.</p>
+      <p class="faq__a">MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti.</p>
     </details>
   </section>

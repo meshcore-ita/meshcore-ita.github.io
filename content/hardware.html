@@ -8,7 +8,7 @@
   "description": "Guida hardware MeshCore: confronto tra Heltec V3, RAK4631, LilyGO T-Beam, T3S3, T-Deck e altre board LoRa compatibili, chip ESP32 vs nRF52, consumo e antenne.",
   "h1": "Hardware compatibile con MeshCore",
   "lede": "Le board LoRa supportate dal firmware Companion, confrontate per chip, connettività e uso tipico.",
-  "updated": "2026-09-10",
+  "updated": "2026-12-31",
   "section": "Hardware",
   "jsonld": [
     {
@@ -39,7 +39,7 @@
   <div class="section__head">
     <p class="eyelash">Hardware supportato</p>
     <h2 class="section__title">Una scelta ampia, tutta a basso costo</h2>
-    <p class="section__lede">MeshCore gira su firmware Arduino/PlatformIO open source, portato su due famiglie di chip: ESP32 e nRF52. La scelta della board dipende dall'uso che vuoi farne, non da vincoli del protocollo.</p>
+    <p class="section__lede">MeshCore gira su firmware Arduino/PlatformIO open source, portato soprattutto su due famiglie di chip, ESP32 e nRF52 (esistono anche board STM32 e RP2040). La scelta della board dipende dall'uso che vuoi farne, non da vincoli del protocollo.</p>
   </div>
   <div class="prose">
     <p>Non esiste una board "ufficiale" per MeshCore: il firmware Companion, Repeater e Room Server è compilato per decine di dispositivi LoRa diversi, dalle economiche Heltec ESP32 ai moduli nRF52840 a basso consumo di RAK e Seeed. Questa pagina confronta le board che la community italiana usa più spesso, indicate anche nella <a class="link" href="../guida/">guida passo passo per configurare un nodo MeshCore</a>. Qualunque board tu scelga, dopo il primo flash dovrai comunque allinearti al <a class="link" href="../preset-radio/">preset radio italiano per MeshCore</a> perché il tuo nodo venga sentito dal resto della mesh.</p>
@@ -64,7 +64,7 @@
     <tbody>
       <tr><th scope="row">Heltec V3</th><td>ESP32-S3</td><td>BLE, USB, Wi-Fi</td><td>Companion o repeater, buon punto di partenza</td></tr>
       <tr><th scope="row">Heltec T114</th><td>nRF52840</td><td>BLE, USB</td><td>Repeater da tavolo (con display) o companion</td></tr>
-      <tr><th scope="row">Heltec T190</th><td>ESP32-S3</td><td>BLE, USB</td><td>Companion con display o repeater</td></tr>
+      <tr><th scope="row">Heltec T190</th><td>ESP32-S3</td><td>BLE, USB</td><td>Companion con display o repeater (senza firmware precompilato recente: va compilato dai sorgenti)</td></tr>
       <tr><th scope="row">LilyGO T-Deck</th><td>ESP32-S3</td><td>BLE, USB</td><td>Companion portatile, con tastiera e schermo</td></tr>
       <tr><th scope="row">LilyGO T-Beam</th><td>ESP32</td><td>BLE, USB</td><td>Companion o repeater, con GPS integrato</td></tr>
       <tr><th scope="row">LilyGO T3S3</th><td>ESP32-S3</td><td>BLE, USB</td><td>Repeater compatto o companion</td></tr>

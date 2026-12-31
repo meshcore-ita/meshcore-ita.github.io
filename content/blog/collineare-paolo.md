@@ -6,6 +6,7 @@
   "h1": "Una bobina, un filo e un radome più lungo",
   "lede": "Paolo ha caricato nella galleria la collineare a due elementi che ha ricavato da uno sleeve dipole commerciale, e sul suo blog racconta sia il modello EZNEC sia la costruzione e la taratura con il NanoVNA.",
   "published": "2026-10-21",
+  "updated": "2026-12-31",
   "time": "18:00",
   "tags": ["antenne", "autocostruzione", "community"]
 }
@@ -60,7 +61,7 @@ A 869,618 MHz, in spazio libero, il simulatore della galleria dà:
 ## Il ROS "sbagliato" che non è sbagliato
 
 Qui c'è la parte più istruttiva. Il modello originale di Paolo in EZNEC
-include un pezzo che il motore della galleria non sa simulare: la **linea di
+include un pezzo che il modello della galleria non ha: la **linea di
 trasmissione** dentro lo sleeve dipole. Il cavo che va dal connettore N al
 centro del dipolo è un coassiale lungo circa 19 cm, che a 869 MHz vale
 grosso modo **tre quarti d'onda**.

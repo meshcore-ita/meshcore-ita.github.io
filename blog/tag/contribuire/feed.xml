@@ -4,7 +4,7 @@
   <id>https://meshcore-ita.github.io/blog/tag/contribuire/</id>
   <link rel="self" href="https://meshcore-ita.github.io/blog/tag/contribuire/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/tag/contribuire/"/>
-  <updated>2026-12-12T10:00:00+01:00</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>MeshCore ITA</name></author>
   <entry>
     <id>https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/</id>
@@ -116,11 +116,11 @@ scrivici nel gruppo Telegram &lt;a href=&quot;https://t.me/meshcore_ita&quot;&gt
     <title>Come scrivere un post per il blog di MeshCore ITA</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/come-scrivere-un-post/"/>
     <published>2026-09-13T00:00:00Z</published>
-    <updated>2026-09-27T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Dove sta il file, quali chiavi meta servono e come pubblicare un nuovo post nel blog.</summary>
     <category term="contribuire" label="Contribuire"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-13&quot;&gt;13 settembre 2026&lt;/time&gt; · aggiornato il 27 settembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-13&quot;&gt;13 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/contribuire/&quot;&gt;Contribuire&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;dove-sta-il-file&quot;&gt;Dove sta il file&lt;/h2&gt;
@@ -163,7 +163,7 @@ in quel caso va messa in tutti, e decide quale compare per primo.&lt;/li&gt;
 &lt;p&gt;Ogni voce di &lt;code&gt;tags&lt;/code&gt; deve essere uno slug già presente in
 &lt;code&gt;content/blog/tags.json&lt;/code&gt;: un tag non registrato fa fallire la build. Gli
 slug attuali sono: &lt;code&gt;antenne&lt;/code&gt;, &lt;code&gt;autocostruzione&lt;/code&gt;, &lt;code&gt;software&lt;/code&gt;, &lt;code&gt;community&lt;/code&gt;,
-&lt;code&gt;risorse&lt;/code&gt;, &lt;code&gt;sito&lt;/code&gt;, &lt;code&gt;contribuire&lt;/code&gt;.&lt;/p&gt;
+&lt;code&gt;risorse&lt;/code&gt;, &lt;code&gt;hardware&lt;/code&gt;, &lt;code&gt;rete&lt;/code&gt;, &lt;code&gt;sito&lt;/code&gt;, &lt;code&gt;contribuire&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Per ogni tag usato da almeno un post la build genera una pagina
 &lt;code&gt;/blog/tag/&amp;lt;slug&amp;gt;/&lt;/code&gt; (con paginazione e feed Atom propri), usando &lt;code&gt;label&lt;/code&gt;
 e &lt;code&gt;description&lt;/code&gt; del registro come titolo e testo introduttivo.&lt;/p&gt;
@@ -183,8 +183,8 @@ italiano tecnico, diretto, frasi brevi, niente marketing.&lt;/p&gt;
 node build.mjs --check  # deve uscire 0: è lo stesso gate della CI
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Committa sia il file sorgente in &lt;code&gt;content/blog/&lt;/code&gt; sia tutti i file generati
-che cambiano (&lt;code&gt;blog/&lt;/code&gt;, &lt;code&gt;feed.xml&lt;/code&gt;, &lt;code&gt;search-index.json&lt;/code&gt; e l&amp;#39;eventuale
-sitemap). La CI esegue &lt;code&gt;node build.mjs --check&lt;/code&gt; su ogni pull request e la
+che cambiano (&lt;code&gt;blog/&lt;/code&gt;, &lt;code&gt;feed.xml&lt;/code&gt;, &lt;code&gt;search-index.json&lt;/code&gt;, &lt;code&gt;index.html&lt;/code&gt;,
+&lt;code&gt;worker/kb.generated.mjs&lt;/code&gt; e l&amp;#39;eventuale sitemap). La CI esegue &lt;code&gt;node build.mjs --check&lt;/code&gt; su ogni pull request e la
 rifiuta se i file generati non corrispondono ai sorgenti.&lt;/p&gt;
 &lt;p&gt;Se preferisci non usare la riga di comando, il link &lt;strong&gt;&amp;quot;Modifica questa
 pagina su GitHub&amp;quot;&lt;/strong&gt; in fondo a ogni pagina apre comunque l&amp;#39;editor web e

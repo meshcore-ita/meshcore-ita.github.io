@@ -11,8 +11,9 @@ crea una pull request. È il modo più rapido per correggere un refuso o
 aggiungere un paragrafo.
 
 I sorgenti delle pagine stanno in `content/<slug>.html`. **Non modificare i
-file generati** (`<slug>/index.html`, `sitemap.xml`, `robots.txt`,
-`404.html`): vengono riscritti dalla build e la CI rifiuta la PR se
+file generati** (`<slug>/index.html`, `blog/`, `feed.xml`,
+`search-index.json`, `sitemap.xml`, `robots.txt`, `404.html`,
+`worker/kb.generated.mjs`): vengono riscritti dalla build e la CI rifiuta la PR se
 divergono.
 
 ## Regola sui fatti

@@ -6,6 +6,7 @@
   "h1": "Un canale per tutti",
   "lede": "Quando si parla di limiti si guarda sempre il 10% di duty cycle del singolo nodo. Ma tutta la mesh trasmette sulla stessa frequenza, e il limite che arriva prima è un altro: il tempo d'aria condiviso.",
   "published": "2026-10-07",
+  "updated": "2026-12-31",
   "tags": ["rete", "software"]
 }
 -->
@@ -74,7 +75,7 @@ Da qui la distinzione che conta:
   cui si trova, sommando tutto quello che sente.
 
 Il primo numero può essere basso mentre il secondo è alto. Un repeater che
-ritrasmette 30 messaggi di canale all'ora usa lo 0,7% del suo 10%. Se però
+ritrasmette 30 messaggi di canale all'ora usa lo 0,7% del tempo, ben sotto il suo 10%. Se però
 sente altri 19 repeater che fanno la stessa cosa, il canale intorno a lui è
 occupato per il 13%. E nessuno ha violato niente.
 

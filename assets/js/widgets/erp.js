@@ -34,7 +34,7 @@ export default function mount(root) {
       <div><dt>TX massimo consentito</dt><dd id="erp-maxtx"></dd></div>
     </dl>
     <pre class="widget__cmd" id="erp-cmd"></pre>
-    <p class="widget__note">Non è consulenza legale: verifica la fonte 1 in fondo alla pagina.</p>
+    <p class="widget__note">Su schede con amplificatore <code>set tx</code> imposta la potenza del chip, non quella al connettore. Non è consulenza legale: verifica la fonte 1 in fondo alla pagina.</p>
   `;
 
   const gain = root.querySelector('#erp-gain');

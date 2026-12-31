@@ -64,6 +64,7 @@ export const REPLIES = {
     'Spreading Factor: <code>SF8</code>\n' +
     'Coding Rate: <code>CR8</code>\n\n' +
     'Imposta questo preset su ogni nodo (repeater, room server, companion) per restare compatibile con la mesh italiana.\n\n' +
+    'Il preset non cambia il duty cycle, che di default è 50%: per rispettare il limite del 10% usa <code>set dutycycle 10</code> (repeater e room server dal firmware 1.15, prima <code>set af 9</code>; companion dal firmware 1.18).\n\n' +
     'Nota: il vecchio preset <code>869.525 MHz / SF11 / BW250 / CR5</code> è segnato come <b>Deprecated</b> dal progetto upstream MeshCore: i nodi rimasti su quel preset non sentono più la rete attuale e vanno aggiornati al preset Narrow qui sopra.',
 
 
@@ -90,9 +91,9 @@ export const REPLIES = {
     '<b>Ruoli dei nodi MeshCore</b>\n\n' +
     '<b>Companion</b>: collegato via BLE/USB a un\'app, non ripete i messaggi altrui\n' +
     '<b>Repeater</b>: inoltra i messaggi per estendere la copertura della mesh\n' +
-    '<b>Room Server</b>: punto di ritrovo per canali/gruppi, conserva fino a 32 messaggi non letti per utente\n' +
+    '<b>Room Server</b>: bacheca condivisa, conserva gli ultimi 32 messaggi e li consegna a chi era assente\n' +
     '<b>Sensor</b>: nodo che pubblica dati di sensori sulla mesh\n\n' +
-    'Routing: ibrido, flood per advert e canali (advert dei repeater ogni 47 ore di default dal firmware 1.16, 12 ore prima), path-discovery per i messaggi diretti, limite interno di 64 hop per il flood (8 hop per gli advert dei repeater, meno con path hash multi-byte).\n' +
+    'Routing: ibrido, flood per advert e canali (advert dei repeater ogni 47 ore di default dal firmware 1.16, 12 ore prima), path-discovery per i messaggi diretti, limite interno di 64 hop per il flood (meno con path hash multi-byte), 8 per gli advert ritrasmessi dai repeater.\n' +
     'Crittografia: Ed25519 + X25519 + AES-128.',
 
   nomi:
@@ -106,14 +107,14 @@ export const REPLIES = {
     '<b>Normativa radio (banda 869 MHz)</b>\n\n' +
     'Sotto-banda: <code>869.4–869.65 MHz</code>\n' +
     'Potenza massima: <code>500 mW ERP</code>\n' +
-    'Duty cycle: <code>10%</code> (massimo 6 minuti/ora)\n\n' +
+    'Duty cycle: <code>10%</code> (massimo 6 minuti/ora). Il firmware parte da 50%: impostalo con <code>set dutycycle 10</code>\n\n' +
     'Il preset attuale (869.618 MHz, BW 62.5 kHz) resta comodamente dentro la sotto-banda: 869.587–869.649 MHz.\n\n' +
     'Riferimenti normativi: ETSI EN 300 220 e Piano Nazionale di Ripartizione delle Frequenze.\n\n' +
     'Rispetta questi limiti per evitare interferenze e restare in regola.',
 
   link:
     '<b>Link utili</b>\n\n' +
-    'Sito MeshCore: <a href="https://meshcore.co.uk/">meshcore.co.uk</a>\n' +
+    'Sito MeshCore: <a href="https://meshcore.io/">meshcore.io</a>\n' +
     'Documentazione: <a href="https://docs.meshcore.io/">docs.meshcore.io</a>\n' +
     'Flasher: <a href="https://flasher.meshcore.io/">flasher.meshcore.io</a>\n' +
     'Mappa copertura: <a href="https://map.meshcore.io/">map.meshcore.io</a>\n' +
@@ -140,10 +141,10 @@ export const REPLIES = {
 
   cli:
     '<b>Comandi CLI essenziali</b>\n\n' +
-    'Da inviare via console seriale/BLE su repeater e room server:\n\n' +
+    'Da inviare a repeater e room server via console seriale o da remoto dall\'app (login admin):\n\n' +
     '<code>get radio</code> — mostra i parametri radio attuali (freq,bw,sf,cr)\n' +
     '<code>set radio 869.618,62.5,8,8</code> — imposta il preset Narrow (richiede reboot)\n' +
-    '<code>get freq</code> / <code>set freq &lt;MHz&gt;</code> — vedi/cambia solo la frequenza\n' +
+    '<code>get freq</code> / <code>set freq &lt;MHz&gt;</code> — vedi/cambia solo la frequenza (<code>set freq</code> solo da seriale)\n' +
     '<code>password &lt;nuova&gt;</code> — cambia la password admin (default: <code>password</code>)\n' +
     '<code>set repeat on</code> — abilita il repeat su un room server\n' +
     '<code>set lat &lt;lat&gt;</code> / <code>set lon &lt;lon&gt;</code> — imposta la posizione GPS\n' +

@@ -91,8 +91,8 @@
         { "@type": "Question", "name": "Come entro nel gruppo?", "acceptedAnswer": { "@type": "Answer", "text": "Il gruppo Telegram MeshCore ITA è pubblico: chiunque può entrare senza bisogno di un invito. Il link è t.me/meshcore_ita." } },
         { "@type": "Question", "name": "Il preset è obbligatorio?", "acceptedAnswer": { "@type": "Answer", "text": "Non è obbligatorio, ma è fortemente raccomandato: è ciò che garantisce l'interoperabilità tra i nodi italiani." } },
         { "@type": "Question", "name": "Perché il preset è cambiato?", "acceptedAnswer": { "@type": "Answer", "text": "Il vecchio preset EU/UK (869.525 MHz · SF11 · BW 250 kHz · CR5) è oggi etichettato come deprecato nell'elenco ufficiale dei preset del client MeshCore. La community internazionale è passata a un preset \"narrow\" (banda più stretta, SF più basso) per una migliore interoperabilità: per l'Italia il preset attuale è 869.618 MHz · SF8 · BW 62.5 kHz · CR8, corrispondente a EU/UK (Narrow) nel client." } },
-        { "@type": "Question", "name": "Come aggiorno il firmware?", "acceptedAnswer": { "@type": "Answer", "text": "Su board ESP32 (es. Heltec V3) usa il web flasher ufficiale, oppure l'aggiornamento OTA via Wi-Fi lanciando start ota dal client admin e collegandoti all'hotspot \"MeshCore OTA\". Su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin \"non-merged\" mantiene l'abbinamento Bluetooth esistente; il bin \"merged\" lo azzera ma mantiene nome, chiavi e preset salvati." } },
-        { "@type": "Question", "name": "Il mio nodo è sulla mappa pubblica?", "acceptedAnswer": { "@type": "Answer", "text": "Non automaticamente. Per un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". La mappa è consultabile su map.meshcore.io." } }
+        { "@type": "Question", "name": "Come aggiorno il firmware?", "acceptedAnswer": { "@type": "Answer", "text": "Su board ESP32 (es. Heltec V3) usa il web flasher ufficiale, oppure l'aggiornamento OTA via Wi-Fi lanciando start ota dal client admin e collegandoti all'hotspot \"MeshCore-OTA\". Su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin \"non-merged\" mantiene l'abbinamento Bluetooth esistente; il bin \"merged\" lo azzera ma mantiene nome, chiavi e preset salvati." } },
+        { "@type": "Question", "name": "Il mio nodo è sulla mappa pubblica?", "acceptedAnswer": { "@type": "Answer", "text": "Un companion no. Un repeater o un room server può comparire anche tramite il Map Auto Uploader di un altro utente, se trasmette la posizione nell'advert. Per caricare tu un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". La mappa è consultabile su map.meshcore.io." } }
       ]
     }
   ]
@@ -132,7 +132,7 @@
   <section id="top" class="hero">
     <p class="eyelash">MeshCore ITA · Community italiana</p>
     <h1 class="hero__title"><span class="t-fg">Messaggi via radio,</span> <span class="t-accent">senza internet</span> <span class="t-muted">né rete cellulare.</span></h1>
-    <p class="hero__lede"><strong>MeshCore</strong> è un progetto open source che trasforma piccole radio LoRa a basso costo in una rete di messaggistica cifrata. Ogni radio inoltra i messaggi alle altre, così la rete sta in piedi da sola: funziona dove il telefono non prende, in montagna o durante un blackout. <strong>MeshCore ITA</strong> è la community di chi la sta costruendo in Italia.</p>
+    <p class="hero__lede"><strong>MeshCore</strong> è un progetto open source che trasforma piccole radio LoRa a basso costo in una rete di messaggistica cifrata. Le radio configurate come ripetitori inoltrano i messaggi alle altre, così la rete sta in piedi da sola: funziona dove il telefono non prende, in montagna o durante un blackout. <strong>MeshCore ITA</strong> è la community di chi la sta costruendo in Italia.</p>
 
     <div class="hero__actions">
       <a class="btn btn--primary" href="#inizia">Come iniziare</a>
@@ -143,7 +143,7 @@
     <dl class="terms">
       <div class="term">
         <dt class="term__name">Mesh</dt>
-        <dd class="term__def">Rete “a maglie”: ogni nodo ripete i messaggi agli altri, senza antenna né server centrale.</dd>
+        <dd class="term__def">Rete “a maglie”: i nodi ripetitori rilanciano i messaggi agli altri, senza antenna né server centrale.</dd>
       </div>
       <div class="term">
         <dt class="term__name">LoRa</dt>
@@ -193,7 +193,7 @@
     <details class="faq faq--tech">
       <summary class="faq__q">Per chi vuole i dettagli tecnici</summary>
       <p class="faq__a"><strong>Cifratura.</strong> Identità Ed25519, chiavi condivise via ECDH/X25519 e cifratura simmetrica AES-128: i messaggi restano privati anche senza rete internet o cellulare.</p>
-      <p class="faq__a"><strong>Routing ibrido.</strong> Advert e messaggi di canale viaggiano in flood; i repeater annunciano di default ogni 12 ore, i companion solo su richiesta. I messaggi privati usano path-discovery e routing diretto, con un limite interno di 64 hop per il flood generico (8 hop per gli advert dei repeater, meno con path hash multi-byte): non tutti i nodi ripetono tutto.</p>
+      <p class="faq__a"><strong>Routing ibrido.</strong> Advert e messaggi di canale viaggiano in flood; i repeater annunciano di default ogni 47 ore, i companion solo su richiesta. I messaggi privati usano path-discovery e routing diretto, con un limite interno di 64 hop per il flood (32 o 21 con path hash di 2 o 3 byte; 8 hop per gli advert): non tutti i nodi ripetono tutto.</p>
       <p class="faq__a"><strong>Hardware e software.</strong> Gira su board LoRa diffuse e a basso costo, dalle Heltec V3 alle RAK4631. Firmware MIT di Scott (Ripple Radios), client mobile e web di Liam Cottle.</p>
     </details>
     <p class="section__lede">Per capire le differenze rispetto ad altri sistemi mesh leggi il confronto <a class="link" href="meshcore-vs-meshtastic/">MeshCore vs Meshtastic</a>, oppure consulta il <a class="link" href="glossario/">glossario dei termini MeshCore</a>.</p>
@@ -221,7 +221,7 @@
       <li class="step" data-reveal>
         <p class="step__num">03</p>
         <h3 class="step__title">Installa l'app e accoppia il nodo</h3>
-        <p class="step__body">Su Android/iOS installa l'app MeshCore, oppure usa il client web su app.meshcore.nz. Accoppia il nodo via Bluetooth (companion BLE, PIN di default <code>123456</code>) o via USB, poi passa al preset radio.</p>
+        <p class="step__body">Su Android/iOS installa l'app MeshCore, oppure usa il client web su app.meshcore.nz. Accoppia il nodo via Bluetooth (companion BLE: le board con display mostrano un PIN casuale, le altre usano <code>123456</code>) o via USB, poi passa al preset radio.</p>
       </li>
       <li class="step" data-reveal>
         <p class="step__num">04</p>
@@ -252,7 +252,10 @@
           <button class="cmdbox__copy" data-copy-target="cmd-radio"><span class="cmdbox__copy-label">Copia</span></button>
         </div>
         <div class="cmdbox__panel" id="cmd-repeater" role="tabpanel" aria-labelledby="tab-repeater" hidden>
-          <code class="cmdbox__code">set name IT-&lt;citta&gt;-01 ; set flood.advert.interval 12 ; set tx 20</code>
+          <code class="cmdbox__code">set name IT-&lt;citta&gt;-RPT-01
+set dutycycle 10
+set flood.advert.interval 12
+set tx 20</code>
           <button class="cmdbox__copy" data-copy-target="cmd-repeater"><span class="cmdbox__copy-label">Copia</span></button>
         </div>
       </div>
@@ -264,12 +267,12 @@
     <div class="section__head">
       <p class="eyelash">Ruoli dei nodi</p>
       <h2 class="section__title">Quattro ruoli, una mesh</h2>
-      <p class="section__lede">Ogni nodo MeshCore assume uno di questi ruoli, a seconda di come lo configuri.</p>
+      <p class="section__lede">Ogni nodo MeshCore assume uno di questi ruoli, a seconda del firmware che installi.</p>
     </div>
     <div class="grid grid--2">
       <article class="card card--role" data-reveal>
         <h3 class="card__title">Companion</h3>
-        <p class="card__body">Client collegato via BLE o USB, tramite app mobile o interfaccia web. Non ripete i pacchetti degli altri nodi.</p>
+        <p class="card__body">Client collegato via BLE o USB, tramite app mobile o interfaccia web. Di norma non ripete i pacchetti degli altri nodi (la modalità repeat opzionale funziona solo su frequenze dedicate, non su quella del preset italiano).</p>
       </article>
       <article class="card card--role" data-reveal>
         <h3 class="card__title">Repeater</h3>
@@ -277,7 +280,7 @@
       </article>
       <article class="card card--role" data-reveal>
         <h3 class="card__title">Room Server</h3>
-        <p class="card__body">Funziona come una bacheca in stile BBS: conserva fino a 32 messaggi non letti per ogni utente.</p>
+        <p class="card__body">Funziona come una bacheca in stile BBS: conserva gli ultimi 32 messaggi e consegna a ogni utente quelli che non ha ancora letto.</p>
       </article>
       <article class="card card--role" data-reveal>
         <h3 class="card__title">Sensor</h3>
@@ -296,7 +299,7 @@
     <ul class="hwlist">
       <li class="hw"><span class="hw__name">Heltec V3</span><span class="hw__note">board LoRa economica e diffusa, buon punto di partenza.</span></li>
       <li class="hw"><span class="hw__name">Heltec T114</span><span class="hw__note">con display, adatta a un repeater da tavolo.</span></li>
-      <li class="hw"><span class="hw__name">Heltec T190</span><span class="hw__note">altra variante Heltec supportata.</span></li>
+      <li class="hw"><span class="hw__name">Heltec T190</span><span class="hw__note">altra variante Heltec, oggi da compilare dai sorgenti.</span></li>
       <li class="hw"><span class="hw__name">LilyGO T-Deck</span><span class="hw__note">con tastiera e schermo, per un companion portatile.</span></li>
       <li class="hw"><span class="hw__name">LilyGO T-Beam</span><span class="hw__note">con GPS integrato.</span></li>
       <li class="hw"><span class="hw__name">LilyGO T3S3</span><span class="hw__note">compatta, buona per un repeater.</span></li>
@@ -329,7 +332,7 @@
         <tr><th scope="row">Spreading Factor</th><td>SF8</td><td>—</td></tr>
         <tr><th scope="row">Coding Rate</th><td>CR8</td><td>—</td></tr>
         <tr><th scope="row">Potenza max</th><td>500 mW ERP</td><td>Entro la sub-banda 869.4–869.65 MHz</td></tr>
-        <tr><th scope="row">Duty cycle</th><td>10%</td><td>Max 6 minuti di trasmissione per ora</td></tr>
+        <tr><th scope="row">Duty cycle</th><td>10%</td><td>Limite di legge: max 6 minuti di trasmissione per ora. Il default del firmware è 50% e il preset non lo cambia: imposta <code>set dutycycle 10</code></td></tr>
       </tbody>
     </table>
     <p class="note">Il preset precedente — <code>869.525 MHz</code> · <code>SF11</code> · <code>BW 250 kHz</code> · <code>CR5</code> — è etichettato <strong>Deprecato</strong> nell'elenco ufficiale dei preset del client MeshCore: i nodi rimasti su quel preset non sentiranno più la rete attuale. Nel client MeshCore (app o web) scegli il preset <strong>EU/UK (Narrow)</strong> per allinearti. Riferimento: <a class="link" href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener">docs.meshcore.io<span class="ext-arrow">↗</span></a></p>
@@ -372,11 +375,11 @@
     </details>
     <details class="faq">
       <summary class="faq__q">Come aggiorno il firmware?</summary>
-      <p class="faq__a">Su board ESP32 (es. Heltec V3) usa il web flasher ufficiale, oppure l'aggiornamento OTA via Wi-Fi lanciando <code>start ota</code> dal client admin e collegandoti all'hotspot "MeshCore OTA". Su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone. Il bin "non-merged" mantiene l'abbinamento Bluetooth esistente; il bin "merged" lo azzera ma mantiene nome, chiavi e preset salvati.</p>
+      <p class="faq__a">Su board ESP32 (es. Heltec V3) usa il web flasher ufficiale, oppure l'aggiornamento OTA via Wi-Fi lanciando <code>start ota</code> dal client admin e collegandoti all'hotspot "MeshCore-OTA". Su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU sullo smartphone. Il bin "non-merged" mantiene l'abbinamento Bluetooth esistente; il bin "merged" lo azzera ma mantiene nome, chiavi e preset salvati.</p>
     </details>
     <details class="faq">
       <summary class="faq__q">Il mio nodo è sulla mappa pubblica?</summary>
-      <p class="faq__a">Non automaticamente. Per un companion, apri l'app MeshCore, vai su "Internet Map" e scegli "Add me to the Map". Per un repeater o room server, aprilo dalla lista contatti, tocca "Share" e poi "Upload to Internet Map". La mappa è consultabile su map.meshcore.io.</p>
+      <p class="faq__a">Un companion no. Un repeater o un room server può comparire anche tramite il Map Auto Uploader di un altro utente, se trasmette la posizione nell'advert. Per caricare tu un companion, apri l'app MeshCore, vai su "Internet Map" e scegli "Add me to the Map". Per un repeater o room server, aprilo dalla lista contatti, tocca "Share" e poi "Upload to Internet Map". La mappa è consultabile su map.meshcore.io.</p>
     </details>
     <p class="section__lede">Altre domande e risposte: <a class="link" href="faq/">FAQ complete su MeshCore ITA</a>.</p>
   </section>
@@ -394,7 +397,7 @@
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il BLE non si accoppia</h3>
-        <p class="card__body">Verifica di aver flashato il firmware "Companion BLE" e non quello "USB-only": un repeater o room server non accetta connessioni BLE, solo un companion. Il PIN di pairing di default è <code>123456</code>.</p>
+        <p class="card__body">Verifica di aver flashato il firmware "Companion BLE" e non quello "USB-only": un repeater o room server non accetta connessioni BLE, solo un companion. Il PIN di pairing è quello mostrato sul display; sulle board senza display è <code>123456</code>.</p>
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il web flasher non vede la board</h3>
@@ -410,7 +413,7 @@
       </article>
       <article class="card" data-reveal>
         <h3 class="card__title">Il firmware va aggiornato via OTA/DFU</h3>
-        <p class="card__body">Su ESP32 lancia <code>start ota</code> dal client admin: il nodo apre l'hotspot Wi-Fi "MeshCore OTA", collegati e vai su <code>192.168.4.1/update</code>. Su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU dello smartphone.</p>
+        <p class="card__body">Su ESP32 lancia <code>start ota</code> dal client admin: il nodo apre l'hotspot Wi-Fi "MeshCore-OTA", collegati e vai su <code>192.168.4.1/update</code>. Su board nRF (RAK, T114, Seeed XIAO) usa <code>start ota</code> insieme all'app nRF DFU dello smartphone.</p>
       </article>
     </div>
     <p class="section__lede">Guida estesa alla risoluzione dei problemi: <a class="link" href="problemi/">problemi comuni MeshCore e soluzioni</a>.</p>
@@ -436,14 +439,14 @@
         <tr><th scope="row"><code>password &lt;nuova-password&gt;</code></th><td>Cambia la password admin (default <code>password</code>).</td></tr>
         <tr><th scope="row"><code>get tx</code> / <code>set tx &lt;dbm&gt;</code></th><td>Legge o imposta la potenza TX in dBm (1–22).</td></tr>
         <tr><th scope="row"><code>advert</code></th><td>Invia subito un advert flood.</td></tr>
-        <tr><th scope="row"><code>set flood.advert.interval &lt;ore&gt;</code></th><td>Intervallo dell'advert flood periodico (default 12h).</td></tr>
+        <tr><th scope="row"><code>set flood.advert.interval &lt;ore&gt;</code></th><td>Intervallo dell'advert flood periodico (default 47h).</td></tr>
         <tr><th scope="row"><code>time &lt;epoch&gt;</code></th><td>Imposta l'orologio, utile senza GPS.</td></tr>
         <tr><th scope="row"><code>clock sync</code></th><td>Sincronizza l'orologio col dispositivo collegato.</td></tr>
-        <tr><th scope="row"><code>neighbors</code></th><td>Vicini diretti uditi di recente (solo repeater).</td></tr>
+        <tr><th scope="row"><code>neighbors</code></th><td>Repeater vicini uditi direttamente di recente (comando solo per repeater).</td></tr>
         <tr><th scope="row"><code>stats-radio</code> (solo seriale)</th><td>Noise floor, ultimo RSSI/SNR, airtime.</td></tr>
         <tr><th scope="row"><code>log start</code> / <code>log stop</code></th><td>Avvia o ferma la cattura del log di ricezione.</td></tr>
         <tr><th scope="row"><code>set repeat &lt;on|off&gt;</code></th><td>Attiva o disattiva la ripetizione dei pacchetti.</td></tr>
-        <tr><th scope="row"><code>reboot</code></th><td>Riavvia il nodo (necessario dopo modifiche radio/nome).</td></tr>
+        <tr><th scope="row"><code>reboot</code></th><td>Riavvia il nodo (necessario dopo modifiche radio).</td></tr>
         <tr><th scope="row"><code>start ota</code></th><td>Avvia l'aggiornamento firmware via OTA.</td></tr>
       </tbody>
     </table>

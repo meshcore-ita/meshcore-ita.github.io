@@ -31,7 +31,7 @@ export const KB_CHUNKS = [
     "page": "Guida",
     "title": "Flasha il firmware Companion",
     "url": "https://meshcore-ita.github.io/guida/#flasha-il-firmware-companion",
-    "text": "Collega la board al computer via USB e apri flasher.meshcore.io ↗ da un browser basato su Chromium (richiede WebSerial). Seleziona la board dall'elenco e installa il firmware Companion. Su Linux, se il flasher non vede la porta seriale, è quasi sempre un problema di permessi: dai i permessi con sudo setfacl -m u:$USER:rw /dev/ttyUSB0 (adatta il device path al tuo caso, ad esempio /dev/ttyACM0 ) e ricarica la pagina. Se il problema persiste, consulta la pagina soluzioni ai problemi più comuni di MeshCore ."
+    "text": "Collega la board al computer via USB e apri flasher.meshcore.io ↗ da un browser desktop con supporto Web Serial (Chrome, Edge o altri basati su Chromium, oppure Firefox 151 o successivo). Seleziona la board dall'elenco e installa il firmware Companion. Su Linux, se il flasher non vede la porta seriale, è quasi sempre un problema di permessi: dai i permessi con sudo setfacl -m u:$USER:rw /dev/ttyUSB0 (adatta il device path al tuo caso, ad esempio /dev/ttyACM0 ) e ricarica la pagina. Se il problema persiste, consulta la pagina soluzioni ai problemi più comuni di MeshCore ."
   },
   {
     "id": "guida--installa-l-app-o-usa-il-client-web",
@@ -45,7 +45,7 @@ export const KB_CHUNKS = [
     "page": "Guida",
     "title": "Accoppia il nodo",
     "url": "https://meshcore-ita.github.io/guida/#accoppia-il-nodo",
-    "text": "Dall'app cerca il nodo via Bluetooth (companion BLE) e accoppialo inserendo il PIN di default 123456 . Se preferisci non usare il Bluetooth, o se il firmware installato è la variante \"USB-only\", collega il nodo via cavo USB: sia l'app mobile sia il client web supportano la connessione seriale."
+    "text": "Dall'app cerca il nodo via Bluetooth (companion BLE) e accoppialo inserendo il PIN: sulle board con schermo è casuale e compare sul display, su quelle senza schermo il default è 123456 . Se preferisci non usare il Bluetooth, o se il firmware installato è la variante \"USB-only\", collega il nodo via cavo USB: l'app Android e il client web supportano la connessione seriale (l'app iOS si collega via Bluetooth)."
   },
   {
     "id": "guida--imposta-il-preset-radio-italiano",
@@ -66,7 +66,7 @@ export const KB_CHUNKS = [
     "page": "Guida",
     "title": "Invia il primo advert e verifica i contatti",
     "url": "https://meshcore-ita.github.io/guida/#invia-il-primo-advert-e-verifica-i-contatti",
-    "text": "Dopo aver riavviato il nodo con il nuovo preset, invia un advert (dal client, o via CLI con il comando advert ) e chiedi a un altro membro della community di verificare che il tuo nodo compaia tra i suoi contatti. Se non succede, il problema quasi sempre è un preset radio non allineato: la pagina soluzioni ai problemi più comuni di MeshCore copre anche questo caso."
+    "text": "Dopo aver riavviato il nodo con il nuovo preset, invia un advert dal client (su un repeater o room server c'è anche il comando CLI advert ) e chiedi a un altro membro della community di verificare che il tuo nodo compaia tra i suoi contatti. Se non succede, il problema quasi sempre è un preset radio non allineato: la pagina soluzioni ai problemi più comuni di MeshCore copre anche questo caso."
   },
   {
     "id": "guida--presentati-nel-gruppo-telegram",
@@ -87,14 +87,14 @@ export const KB_CHUNKS = [
     "page": "Guida",
     "title": "Companion",
     "url": "https://meshcore-ita.github.io/guida/#companion",
-    "text": "Il client collegato via BLE o USB tramite app mobile o interfaccia web, quello configurato in questa guida. Non ripete i pacchetti degli altri nodi: serve per leggere e inviare messaggi, ed è il ruolo giusto per iniziare finché non hai familiarità con la mesh e con il preset radio condiviso."
+    "text": "Il client collegato via BLE o USB tramite app mobile o interfaccia web, quello configurato in questa guida. Di default non ripete i pacchetti degli altri nodi: serve per leggere e inviare messaggi, ed è il ruolo giusto per iniziare finché non hai familiarità con la mesh e con il preset radio condiviso."
   },
   {
     "id": "guida--repeater-e-room-server",
     "page": "Guida",
     "title": "Repeater e room server",
     "url": "https://meshcore-ita.github.io/guida/#repeater-e-room-server",
-    "text": "Un repeater estende la copertura della mesh inoltrando i pacchetti sui percorsi appresi dal routing ibrido; un room server conserva fino a 32 messaggi non letti per utente, come una bacheca in stile BBS. Entrambi i ruoli danno il meglio se restano sempre accesi e raggiungibili, con lo stesso preset radio e lo stesso firmware aggiornato del resto della mesh."
+    "text": "Un repeater estende la copertura della mesh inoltrando i pacchetti sui percorsi appresi dal routing ibrido; un room server conserva gli ultimi 32 messaggi e invia a ogni utente quelli non ancora letti, come una bacheca in stile BBS. Entrambi i ruoli danno il meglio se restano sempre accesi e raggiungibili, con lo stesso preset radio e lo stesso firmware aggiornato del resto della mesh."
   },
   {
     "id": "preset-radio--il-preset-radio-e-obbligatorio-per-usare-meshcore-in-italia",
@@ -115,7 +115,7 @@ export const KB_CHUNKS = [
     "page": "Preset radio",
     "title": "Cosa succede se resto sul preset vecchio?",
     "url": "https://meshcore-ita.github.io/preset-radio/#cosa-succede-se-resto-sul-preset-vecchio",
-    "text": "Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda, spreading factor e coding rate devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato."
+    "text": "Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda e spreading factor devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato."
   },
   {
     "id": "preset-radio--serve-una-licenza-radioamatoriale-per-usare-questo-preset",
@@ -129,21 +129,21 @@ export const KB_CHUNKS = [
     "page": "Preset radio",
     "title": "I parametri condivisi dalla community italiana",
     "url": "https://meshcore-ita.github.io/preset-radio/#i-parametri-condivisi-dalla-community-italiana",
-    "text": "Una radio LoRa sente solo un'altra radio impostata esattamente sugli stessi parametri: frequenza, banda, spreading factor e coding rate devono coincidere. Preset radio EU/Italia — EU/UK (Narrow) Parametro Valore Note Frequenza 869.618 MHz Banda occupata 869.587–869.649 MHz Bandwidth 62.5 kHz — Spreading Factor SF8 — Coding Rate CR8 — Potenza max 500 mW ERP Entro la sub-banda 869.4–869.65 MHz Duty cycle 10% Max 6 minuti di trasmissione per ora Nel client MeshCore (app o web) questo insieme di parametri corrisponde al preset EU/UK (Narrow) nella lista dei preset disponibili. Configurazione"
+    "text": "Una radio LoRa sente solo un'altra radio impostata sugli stessi parametri: frequenza, banda e spreading factor devono coincidere esattamente. Il coding rate viaggia nell'header di ogni pacchetto, quindi il ricevitore lo legge da lì, ma va comunque allineato al preset. Preset radio EU/Italia — EU/UK (Narrow) Parametro Valore Note Frequenza 869.618 MHz Banda occupata 869.587–869.649 MHz Bandwidth 62.5 kHz — Spreading Factor SF8 — Coding Rate CR8 — Potenza max 500 mW ERP Entro la sub-banda 869.4–869.65 MHz Duty cycle 10% Limite di legge: max 6 minuti di trasmissione per ora. Il default del firmware è 50% e il preset non lo cambia: va impostato a mano con set dutycycle 10 Nel client MeshCore…"
   },
   {
     "id": "preset-radio--come-impostarlo",
     "page": "Preset radio",
     "title": "Come impostarlo",
     "url": "https://meshcore-ita.github.io/preset-radio/#come-impostarlo",
-    "text": "Il modo più diretto è da riga di comando, via USB seriale o da un client MeshCore autenticato come admin su repeater e room server: Comandi CLI Comando Cosa fa set radio 869.618,62.5,8,8 Imposta frequenza, banda, SF e CR in un colpo solo. Richiede reboot per applicarsi. get radio Legge i parametri radio correnti, per verificare che il preset sia stato applicato. Su repeater e room server imposta anche il duty cycle al 10% con set dutycycle 10 (fw 1.15+; sulle versioni precedenti usa set af 9 ), come richiesto dalla sub-banda 869.4-869.65 MHz. Nell'app mobile Android/iOS e nel client web su app.meshcore.nz ↗ lo stesso risultato si ottiene dal menu delle impostazioni radio del nodo,…"
+    "text": "Il modo più diretto è da riga di comando, via USB seriale o da un client MeshCore autenticato come admin su repeater e room server: Comandi CLI Comando Cosa fa set radio 869.618,62.5,8,8 Imposta frequenza, banda, SF e CR in un colpo solo. Richiede reboot per applicarsi. get radio Legge i parametri radio correnti, per verificare che il preset sia stato applicato. Imposta anche il duty cycle. Il firmware parte dal 50% su tutti i ruoli e né set radio né il preset dell'app lo modificano, mentre la sub-banda 869.4-869.65 MHz ammette al massimo il 10%. Su repeater e room server usa set dutycycle 10 (fw 1.15+; sulle versioni precedenti set af 9 ); sui companion lo stesso comando è disponibile dal…"
   },
   {
     "id": "preset-radio--il-vecchio-preset-e-deprecato",
     "page": "Preset radio",
     "title": "Il vecchio preset è deprecato",
     "url": "https://meshcore-ita.github.io/preset-radio/#il-vecchio-preset-e-deprecato",
-    "text": "Il preset precedente — 869.525 MHz , SF11 , BW 250 kHz , CR5 — è oggi etichettato come Deprecato nell'elenco ufficiale dei preset del client MeshCore. La community internazionale è passata a un preset \"narrow\", con banda più stretta e spreading factor più basso, per migliorare l'interoperabilità tra reti nazionali diverse. Chi resta sul preset vecchio non è in errore di configurazione in senso stretto, ma è semplicemente su una frequenza e con parametri che nessun altro nodo italiano ascolta più: frequenza, banda, SF e CR devono coincidere esattamente perché due radio LoRa si sentano, quindi un nodo disallineato resta isolato dalla mesh anche se acceso e funzionante. Se hai un nodo…"
+    "text": "Il preset precedente — 869.525 MHz , SF11 , BW 250 kHz , CR5 — è oggi etichettato come Deprecato nell'elenco ufficiale dei preset del client MeshCore. La community internazionale è passata a un preset \"narrow\", con banda più stretta e spreading factor più basso, per migliorare l'interoperabilità tra reti nazionali diverse. Chi resta sul preset vecchio non è in errore di configurazione in senso stretto, ma è semplicemente su una frequenza e con parametri che nessun altro nodo italiano ascolta più: frequenza, banda e SF devono coincidere esattamente perché due radio LoRa si sentano, quindi un nodo disallineato resta isolato dalla mesh anche se acceso e funzionante. Se hai un nodo configurato…"
   },
   {
     "id": "preset-radio--cosa-significano-frequenza-banda-sf-e-cr",
@@ -185,21 +185,21 @@ export const KB_CHUNKS = [
     "page": "Preset radio",
     "title": "Limiti di potenza e duty cycle",
     "url": "https://meshcore-ita.github.io/preset-radio/#limiti-di-potenza-e-duty-cycle",
-    "text": "Il preset condiviso opera nella sub-banda 869.4–869.65 MHz , dove la normativa europea (ETSI EN 300 220) e il Piano Nazionale di Ripartizione delle Frequenze consentono l'uso libero, senza licenza, entro precisi limiti: potenza massima 500 mW ERP e duty cycle del 10% , cioè al massimo 6 minuti di trasmissione ogni ora per ogni dispositivo. Questi limiti sono già rispettati dai parametri di default consigliati dalla community, ma restano comunque responsabilità di chi configura e gestisce il nodo, in particolare se si aumenta la potenza di trasmissione oltre i valori di default con il comando set tx . Per i termini tecnici usati in questa pagina — advert, path-discovery, room server e altri…"
+    "text": "Il preset condiviso opera nella sub-banda 869.4–869.65 MHz , dove la normativa europea (ETSI EN 300 220) e il Piano Nazionale di Ripartizione delle Frequenze consentono l'uso libero, senza licenza, entro precisi limiti: potenza massima 500 mW ERP e duty cycle del 10% , cioè al massimo 6 minuti di trasmissione ogni ora per ogni dispositivo. Il preset da solo non garantisce il rispetto di questi limiti: il duty cycle di default del firmware è 50% e va abbassato con set dutycycle 10 . La responsabilità resta di chi configura e gestisce il nodo, in particolare se si aumenta la potenza di trasmissione oltre i valori di default con il comando set tx . Per i termini tecnici usati in questa pagina…"
   },
   {
     "id": "hardware--una-scelta-ampia-tutta-a-basso-costo",
     "page": "Hardware",
     "title": "Una scelta ampia, tutta a basso costo",
     "url": "https://meshcore-ita.github.io/hardware/#una-scelta-ampia-tutta-a-basso-costo",
-    "text": "MeshCore gira su firmware Arduino/PlatformIO open source, portato su due famiglie di chip: ESP32 e nRF52. La scelta della board dipende dall'uso che vuoi farne, non da vincoli del protocollo. Non esiste una board \"ufficiale\" per MeshCore: il firmware Companion, Repeater e Room Server è compilato per decine di dispositivi LoRa diversi, dalle economiche Heltec ESP32 ai moduli nRF52840 a basso consumo di RAK e Seeed. Questa pagina confronta le board che la community italiana usa più spesso, indicate anche nella guida passo passo per configurare un nodo MeshCore . Qualunque board tu scelga, dopo il primo flash dovrai comunque allinearti al preset radio italiano per MeshCore perché il tuo nodo…"
+    "text": "MeshCore gira su firmware Arduino/PlatformIO open source, portato soprattutto su due famiglie di chip, ESP32 e nRF52 (esistono anche board STM32 e RP2040). La scelta della board dipende dall'uso che vuoi farne, non da vincoli del protocollo. Non esiste una board \"ufficiale\" per MeshCore: il firmware Companion, Repeater e Room Server è compilato per decine di dispositivi LoRa diversi, dalle economiche Heltec ESP32 ai moduli nRF52840 a basso consumo di RAK e Seeed. Questa pagina confronta le board che la community italiana usa più spesso, indicate anche nella guida passo passo per configurare un nodo MeshCore . Qualunque board tu scelga, dopo il primo flash dovrai comunque allinearti al…"
   },
   {
     "id": "hardware--le-board",
     "page": "Hardware",
     "title": "Le board",
     "url": "https://meshcore-ita.github.io/hardware/#le-board",
-    "text": "Board LoRa supportate dal firmware MeshCore Board Chip BLE / USB Uso tipico Heltec V3 ESP32-S3 BLE, USB, Wi-Fi Companion o repeater, buon punto di partenza Heltec T114 nRF52840 BLE, USB Repeater da tavolo (con display) o companion Heltec T190 ESP32-S3 BLE, USB Companion con display o repeater LilyGO T-Deck ESP32-S3 BLE, USB Companion portatile, con tastiera e schermo LilyGO T-Beam ESP32 BLE, USB Companion o repeater, con GPS integrato LilyGO T3S3 ESP32-S3 BLE, USB Repeater compatto o companion RAK4631 / WisBlock nRF52840 BLE, USB (Ethernet opzionale) Repeater o room server per installazioni permanenti Seeed XIAO nRF52840 + Wio-SX1262 nRF52840 BLE, USB Companion o repeater a basso consumo,…"
+    "text": "Board LoRa supportate dal firmware MeshCore Board Chip BLE / USB Uso tipico Heltec V3 ESP32-S3 BLE, USB, Wi-Fi Companion o repeater, buon punto di partenza Heltec T114 nRF52840 BLE, USB Repeater da tavolo (con display) o companion Heltec T190 ESP32-S3 BLE, USB Companion con display o repeater (senza firmware precompilato recente: va compilato dai sorgenti) LilyGO T-Deck ESP32-S3 BLE, USB Companion portatile, con tastiera e schermo LilyGO T-Beam ESP32 BLE, USB Companion o repeater, con GPS integrato LilyGO T3S3 ESP32-S3 BLE, USB Repeater compatto o companion RAK4631 / WisBlock nRF52840 BLE, USB (Ethernet opzionale) Repeater o room server per installazioni permanenti Seeed XIAO nRF52840 +…"
   },
   {
     "id": "hardware--esp32-o-nrf52840",
@@ -255,7 +255,7 @@ export const KB_CHUNKS = [
     "page": "Comandi",
     "title": "Come raggiungere la console del nodo",
     "url": "https://meshcore-ita.github.io/comandi/#come-raggiungere-la-console-del-nodo",
-    "text": "Ogni repeater e room server MeshCore espone una console di comandi testuali, raggiungibile in due modi. Il primo è via USB seriale: colleghi il nodo al computer con un cavo dati (non solo di ricarica) e apri una console seriale, ad esempio il web flasher ufficiale dal browser oppure picocom da terminale su Linux. Questo metodo funziona anche prima di aver mai configurato il nodo, perché non richiede una rete mesh già funzionante. Il secondo è da remoto, tramite un client MeshCore (app o web) già autenticato come amministratore sul nodo target: utile per un repeater o un room server già installato in un punto alto o difficile da raggiungere fisicamente. In entrambi i casi serve la password…"
+    "text": "Ogni repeater e room server MeshCore espone una console di comandi testuali, raggiungibile in due modi. Il primo è via USB seriale: colleghi il nodo al computer con un cavo dati (non solo di ricarica) e apri una console seriale, ad esempio il web flasher ufficiale dal browser oppure picocom da terminale su Linux. Questo metodo funziona anche prima di aver mai configurato il nodo, perché non richiede una rete mesh già funzionante. Il secondo è da remoto, tramite un client MeshCore (app o web) già autenticato come amministratore sul nodo target: utile per un repeater o un room server già installato in un punto alto o difficile da raggiungere fisicamente. Da remoto serve la password admin (via…"
   },
   {
     "id": "comandi--nome-e-password-amministrativa",
@@ -269,35 +269,35 @@ export const KB_CHUNKS = [
     "page": "Comandi",
     "title": "Preset, potenza e diagnostica radio",
     "url": "https://meshcore-ita.github.io/comandi/#preset-potenza-e-diagnostica-radio",
-    "text": "Configurazione e diagnostica radio Comando Effetto get radio / set radio <freq>,<bw>,<sf>,<cr> Legge o imposta frequenza, banda, spreading factor e coding rate in un solo comando. Richiede reboot per applicarsi. get freq / set freq <MHz> Legge o cambia la sola frequenza, senza toccare banda, SF o CR. get tx / set tx <dbm> Legge o imposta la potenza di trasmissione in dBm (1–22). set lat <lat> / set lon <lon> Imposta la posizione GPS del nodo, usata per la mappa pubblica e per l'advert. advert Invia subito un advert flood, senza aspettare l'intervallo periodico. set flood.advert.interval <ore> Cambia l'intervallo dell'advert flood periodico, 3–168 ore (default 12 sui repeater, 0 sui sensori…"
+    "text": "Configurazione e diagnostica radio Comando Effetto get radio / set radio <freq>,<bw>,<sf>,<cr> Legge o imposta frequenza, banda, spreading factor e coding rate in un solo comando. Richiede reboot per applicarsi. get freq / set freq <MHz> Legge o cambia la sola frequenza, senza toccare banda, SF o CR. set freq funziona solo via USB seriale e richiede reboot . get tx / set tx <dbm> Legge o imposta la potenza di trasmissione in dBm (1–22). set lat <lat> / set lon <lon> Imposta la posizione GPS del nodo, usata per la mappa pubblica e per l'advert. advert Invia subito un advert flood, senza aspettare l'intervallo periodico. set flood.advert.interval <ore> Cambia l'intervallo dell'advert flood…"
   },
   {
     "id": "comandi--risparmio-energetico-e-stato-del-nodo",
     "page": "Comandi",
     "title": "Risparmio energetico e stato del nodo",
     "url": "https://meshcore-ita.github.io/comandi/#risparmio-energetico-e-stato-del-nodo",
-    "text": "Alimentazione e risparmio Comando Effetto powersaving <on|off> Attiva o disattiva il risparmio energetico: il nodo dorme tra una trasmissione e l'altra. stats-core (solo seriale) Mostra stato batteria, uptime e coda messaggi del nodo. Comando USB seriale, non disponibile da remoto. Su un repeater alimentato a batteria o pannello solare, powersaving on è spesso la prima leva da usare se l'autonomia non basta, insieme a una potenza TX ( set tx ) non più alta del necessario per la copertura richiesta. Se la batteria si scarica comunque troppo in fretta, stats-core aiuta a capire se il problema è di consumo o se il nodo si sta riavviando in loop: la pagina soluzioni ai problemi più comuni di…"
+    "text": "Alimentazione e risparmio Comando Effetto powersaving <on|off> Solo repeater. Attiva o disattiva il risparmio energetico: il nodo dorme tra una trasmissione e l'altra (su ESP32 non prima di 2 minuti dall'avvio). stats-core (solo seriale) Mostra stato batteria, uptime e coda messaggi del nodo. Comando USB seriale, non disponibile da remoto. Su un repeater alimentato a batteria o pannello solare, powersaving on è spesso la prima leva da usare se l'autonomia non basta, insieme a una potenza TX ( set tx ) non più alta del necessario per la copertura richiesta. Se la batteria si scarica comunque troppo in fretta, stats-core aiuta a capire se il problema è di consumo o se il nodo si sta…"
   },
   {
     "id": "comandi--sincronizzazione-dell-ora",
     "page": "Comandi",
     "title": "Sincronizzazione dell'ora",
     "url": "https://meshcore-ita.github.io/comandi/#sincronizzazione-dell-ora",
-    "text": "Orologio Comando Effetto time <epoch> Imposta manualmente l'orologio del nodo, utile su board senza GPS o senza fix. clock sync Sincronizza l'orologio del nodo con quello del dispositivo collegato (companion o client admin). Un orologio sbagliato è una delle cause più comuni per cui un nodo sembra \"sparito\": gli advert non risultano validi e il nodo smette di comparire come recente nei contatti altrui. Su una board con GPS (ad esempio LilyGO T-Beam o T-Deck) il fix corregge l'ora da solo appena disponibile; su una board senza GPS, o finché il fix non arriva, usa clock sync da un client collegato oppure imposta l'epoch manualmente con time <epoch> via seriale. Amministrazione e OTA"
+    "text": "Orologio Comando Effetto time <epoch> Imposta manualmente l'orologio del nodo, utile su board senza GPS o senza fix. L'orologio può solo andare avanti: se è in anticipo usa prima clkreboot , che lo azzera e riavvia. clock sync Sincronizza l'orologio del nodo con quello del dispositivo collegato (companion o client admin). Un orologio sbagliato è una delle cause più comuni per cui un nodo sembra \"sparito\": gli advert non risultano validi e il nodo smette di comparire come recente nei contatti altrui. Su una board con GPS (ad esempio LilyGO T-Beam o T-Deck) con il GPS attivo ( gps on , spento di default sui repeater) il fix corregge l'ora da solo appena disponibile; su una board senza GPS, o…"
   },
   {
     "id": "comandi--riavvio-e-aggiornamento-firmware",
     "page": "Comandi",
     "title": "Riavvio e aggiornamento firmware",
     "url": "https://meshcore-ita.github.io/comandi/#riavvio-e-aggiornamento-firmware",
-    "text": "Amministrazione e OTA Comando Effetto reboot Riavvia il nodo: necessario dopo aver cambiato parametri radio o nome. start ota Avvia l'aggiornamento firmware via OTA (Wi-Fi su ESP32, DFU su nRF52). Su board ESP32 come Heltec V3, start ota apre un hotspot Wi-Fi chiamato \"MeshCore OTA\": ti colleghi a quell'hotspot dal telefono o dal computer e vai su 192.168.4.1/update per caricare il nuovo firmware. Su board nRF52 (RAK4631, Heltec T114, Seeed XIAO) lo stesso comando prepara il nodo, ma il caricamento avviene con l'app nRF DFU dello smartphone. In entrambi i casi non scollegare l'alimentazione del nodo durante il trasferimento: un OTA interrotto a metà può lasciare il nodo in uno stato da…"
+    "text": "Amministrazione e OTA Comando Effetto reboot Riavvia il nodo: necessario dopo aver cambiato i parametri radio (il nuovo nome ha effetto subito). start ota Avvia l'aggiornamento firmware via OTA (Wi-Fi su ESP32, DFU su nRF52). Su board ESP32 come Heltec V3, start ota apre un hotspot Wi-Fi chiamato \"MeshCore-OTA\": ti colleghi a quell'hotspot dal telefono o dal computer e vai su 192.168.4.1/update per caricare il nuovo firmware (per l'OTA usa sempre il bin \"non-merged\"). Su board nRF52 (RAK4631, Heltec T114, Seeed XIAO) lo stesso comando prepara il nodo, ma il caricamento avviene con l'app nRF DFU dello smartphone. In entrambi i casi non scollegare l'alimentazione del nodo durante il…"
   },
   {
     "id": "comandi--firmware-recenti-path-hash-loop-detect-e-region-scoping",
     "page": "Comandi",
     "title": "Firmware recenti: path hash, loop detect e region scoping",
     "url": "https://meshcore-ita.github.io/comandi/#firmware-recenti-path-hash-loop-detect-e-region-scoping",
-    "text": "Path hash e loop detect (firmware 1.14+), region scoping (firmware 1.10+) Comando Effetto set path.hash.mode <0-2> Dimensione dell'ID/hash con cui il repeater si annuncia negli advert: 0 = 1 byte (default, max 64 hop), 1 = 2 byte (max 32 hop), 2 = 3 byte (max 21 hop). Non cambia cosa il repeater inoltra: dalla 1.14 inoltra tutte le dimensioni. set loop.detect <off|minimal|moderate|strict> Scarta i pacchetti flood in cui l'ID del repeater compare già troppe volte nel percorso, per fermare le tempeste di pacchetti causate da firmware difettosi (default off ). set flood.max.unscoped <hop> Numero massimo di hop per i pacchetti in flood non associati a una region (default 64). region home…"
+    "text": "Path hash e loop detect (firmware 1.14+), region scoping (firmware 1.10+) Comando Effetto set path.hash.mode <0-2> Dimensione dell'ID/hash con cui il repeater si annuncia negli advert: 0 = 1 byte (default, max 64 hop), 1 = 2 byte (max 32 hop), 2 = 3 byte (max 21 hop). Non cambia cosa il repeater inoltra: dalla 1.14 inoltra tutte le dimensioni. set loop.detect <off|minimal|moderate|strict> Scarta i pacchetti flood in cui l'ID del repeater compare già troppe volte nel percorso, per fermare le tempeste di pacchetti causate da firmware difettosi (default minimal sui repeater dal firmware 1.18, off prima). set flood.max.unscoped <hop> Numero massimo di hop per i pacchetti in flood non associati…"
   },
   {
     "id": "problemi--il-metodo-veloce-in-tre-passaggi",
@@ -346,7 +346,7 @@ export const KB_CHUNKS = [
     "page": "Problemi",
     "title": "Il Bluetooth (BLE) non si accoppia",
     "url": "https://meshcore-ita.github.io/problemi/#il-bluetooth-ble-non-si-accoppia",
-    "text": "Diagnosi: il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. Causa: sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. Soluzione: verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è 123456 ."
+    "text": "Diagnosi: il client MeshCore non trova il nodo tra i dispositivi Bluetooth disponibili, oppure il pairing fallisce. Causa: sul nodo è stato flashato il firmware Companion USB-only invece di Companion BLE: solo un companion accetta connessioni Bluetooth, un repeater o un room server non ne aprono mai una. Soluzione: verifica con il web flasher di aver installato il firmware Companion BLE corretto per la tua board; il PIN di pairing di default è 123456 (sulle board con schermo è invece casuale e compare sul display)."
   },
   {
     "id": "problemi--il-web-flasher-non-vede-la-board-linux",
@@ -374,7 +374,7 @@ export const KB_CHUNKS = [
     "page": "Problemi",
     "title": "Il firmware va aggiornato via OTA/DFU",
     "url": "https://meshcore-ita.github.io/problemi/#il-firmware-va-aggiornato-via-ota-dfu",
-    "text": "Diagnosi: la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. Causa: gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. Soluzione: su ESP32 lancia start ota dal client admin, collegati all'hotspot Wi-Fi “MeshCore OTA” e vai su 192.168.4.1/update ; su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone."
+    "text": "Diagnosi: la board è già installata in un punto scomodo da raggiungere via USB e serve aggiornare il firmware da remoto. Causa: gli aggiornamenti via cavo richiedono accesso fisico alla board a ogni versione. Soluzione: su ESP32 lancia start ota dal client admin, collegati all'hotspot Wi-Fi “MeshCore-OTA” e vai su 192.168.4.1/update ; su board nRF (RAK, T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone."
   },
   {
     "id": "problemi--il-bluetooth-si-disconnette-in-continuazione-heltec-v3",
@@ -395,7 +395,7 @@ export const KB_CHUNKS = [
     "page": "Problemi",
     "title": "Il dispositivo sembra corrotto o bloccato",
     "url": "https://meshcore-ita.github.io/problemi/#il-dispositivo-sembra-corrotto-o-bloccato",
-    "text": "Diagnosi: il nodo non risponde più correttamente o non entra più in funzionamento normale. Causa: una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. Soluzione: se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher. Serve altro…"
+    "text": "Diagnosi: il nodo non risponde più correttamente o non entra più in funzionamento normale. Causa: una configurazione o un firmware corrotti, spesso dopo un aggiornamento interrotto. Soluzione: se riesci a collegarti dall'app, esporta le impostazioni, esegui un factory reset e poi reimportale dopo aver ripristinato il pairing Bluetooth; se non riesci a collegarti, usa il web flasher per entrare in modalità DFU, esegui “Erase Flash” e poi reinstalla il firmware con “Flash!”. Dalla versione firmware 1.7.0, le board companion con pulsante utente (alcune RAK, T114) hanno anche una modalità di recovery: tienilo premuto entro 8 secondi dall'accensione per accedere alla console del web flasher.…"
   },
   {
     "id": "problemi--se-il-problema-persiste",
@@ -416,7 +416,7 @@ export const KB_CHUNKS = [
     "page": "FAQ",
     "title": "Che differenza c'è tra i ruoli companion, repeater, room server e sensor?",
     "url": "https://meshcore-ita.github.io/faq/#che-differenza-c-e-tra-i-ruoli-companion-repeater-room-server-e-sensor",
-    "text": "Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e non ripete mai i pacchetti altrui. Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS, con fino a 32 messaggi non letti conservati per ogni utente. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina comandi CLI per repeater e room server ."
+    "text": "Sono i quattro ruoli che un nodo MeshCore può assumere, a seconda del firmware flashato. Un companion è un client via BLE o USB con app mobile o interfaccia web, e di default non ripete i pacchetti altrui (la modalità opzionale off-grid repeat funziona solo su frequenze dedicate, non su quella del preset italiano). Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi dal routing ibrido. Un room server funziona come una bacheca in stile BBS: conserva gli ultimi 32 messaggi e invia a ogni utente quelli che non ha ancora letto. Un sensor trasmette telemetria o payload personalizzati sulla mesh. Per configurare ciascun ruolo vedi la pagina comandi CLI per repeater e room…"
   },
   {
     "id": "faq--serve-una-licenza-radio-per-usare-meshcore-in-italia",
@@ -444,7 +444,7 @@ export const KB_CHUNKS = [
     "page": "FAQ",
     "title": "Che differenza c'è tra MeshCore e Meshtastic?",
     "url": "https://meshcore-ita.github.io/faq/#che-differenza-c-e-tra-meshcore-e-meshtastic",
-    "text": "MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore non ripete mai il traffico degli altri nodi: solo repeater e room server lo fanno, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina MeshCore vs Meshtastic ."
+    "text": "MeshCore usa un routing ibrido: gli advert e i messaggi di canale viaggiano in flood, mentre i messaggi privati sfruttano un path-discovery che scopre e poi riutilizza un percorso diretto tra mittente e destinatario. Un client MeshCore di default non ripete il traffico degli altri nodi: lo fanno i repeater, il che riduce il traffico ripetuto e il consumo energetico dei client. Per un confronto tecnico completo vedi la pagina MeshCore vs Meshtastic ."
   },
   {
     "id": "faq--come-sono-protetti-i-messaggi-su-meshcore",
@@ -465,7 +465,7 @@ export const KB_CHUNKS = [
     "page": "FAQ",
     "title": "Ogni quanto un nodo manda il proprio advert?",
     "url": "https://meshcore-ita.github.io/faq/#ogni-quanto-un-nodo-manda-il-proprio-advert",
-    "text": "Ci sono due timer distinti. Il flood advert ( flood.advert.interval ) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con set flood.advert.interval <ore> (3-168). Esiste anche un advert a zero hop ( advert.interval ), non rilanciato dagli altri nodi, disattivato di default e regolabile in minuti (60-240) quando abilitato. Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client."
+    "text": "Ci sono due timer distinti. Il flood advert ( flood.advert.interval ) è quello dei repeater/room server, di default ogni 47 ore dal firmware 1.16 (12 ore nelle versioni precedenti; un nodo aggiornato mantiene il valore che aveva), regolabile con set flood.advert.interval <ore> (3-168). Esiste anche un advert a zero hop ( advert.interval ), non rilanciato dagli altri nodi: su un'installazione nuova parte ogni 2 minuti, si disattiva al primo salvataggio di un'impostazione e per tenerlo attivo va impostato in minuti (60-240). Un companion, invece, si annuncia solo quando l'utente lo richiede esplicitamente dall'app o dal client web: non c'è un annuncio periodico automatico lato client."
   },
   {
     "id": "faq--il-preset-radio-e-obbligatorio",
@@ -486,7 +486,7 @@ export const KB_CHUNKS = [
     "page": "FAQ",
     "title": "Posso lasciare un nodo acceso H24?",
     "url": "https://meshcore-ita.github.io/faq/#posso-lasciare-un-nodo-acceso-h24",
-    "text": "Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware >= 1.15 si imposta con set dutycycle 10 (sulle versioni precedenti con set af 9 ); i companion via app non espongono questo comando via CLI."
+    "text": "Sì, ed è anzi consigliato per repeater e room server: sono utili alla mesh solo se restano sempre accesi e raggiungibili dagli altri nodi. Il limite di duty cycle è per-dispositivo, non aggregato sulla mesh: la sub-banda usata in Italia impone il 10%, massimo 6 minuti di trasmissione per ora per ciascun nodo. Sui repeater e room server con firmware >= 1.15 si imposta con set dutycycle 10 (sulle versioni precedenti con set af 9 ); sui companion lo stesso comando è disponibile dal firmware 1.18. Il default del firmware è 50% e il preset radio non lo cambia, quindi va abbassato a mano."
   },
   {
     "id": "faq--come-entro-nel-gruppo-telegram",
@@ -500,7 +500,7 @@ export const KB_CHUNKS = [
     "page": "FAQ",
     "title": "Come aggiorno il firmware?",
     "url": "https://meshcore-ita.github.io/faq/#come-aggiorno-il-firmware",
-    "text": "Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando start ota dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore OTA” su 192.168.4.1/update . Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla risoluzione dei problemi copre i casi più comuni."
+    "text": "Il metodo dipende dal chip della board. Su ESP32 (es. Heltec V3) usa il web flasher via USB, oppure aggiorna via OTA lanciando start ota dal client admin e collegandoti all'hotspot Wi-Fi “MeshCore-OTA” su 192.168.4.1/update . Su board nRF (RAK4631, Heltec T114, Seeed XIAO) usa start ota insieme all'app nRF DFU sullo smartphone. Il bin “non-merged” mantiene l'abbinamento Bluetooth esistente; il “merged” lo azzera ma mantiene nome, chiavi e preset salvati. Se qualcosa va storto, la pagina sulla risoluzione dei problemi copre i casi più comuni."
   },
   {
     "id": "faq--il-mio-nodo-e-visibile-sulla-mappa-pubblica",
@@ -549,7 +549,7 @@ export const KB_CHUNKS = [
     "page": "Confronti",
     "title": "Qual è la differenza principale nel modo in cui instradano i messaggi?",
     "url": "https://meshcore-ita.github.io/meshcore-vs-meshtastic/#qual-e-la-differenza-principale-nel-modo-in-cui-instradano-i-messaggi",
-    "text": "MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i soli repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti."
+    "text": "MeshCore separa nettamente flood (per advert e canali) e routing diretto scoperto via path-discovery (per i messaggi privati), con i repeater a ripetere il traffico. Meshtastic gestisce tutto con un unico meccanismo di managed flooding con backoff basato sull'SNR, a cui dalla versione 2.6 si affianca un next-hop routing per i messaggi diretti."
   },
   {
     "id": "meshcore-vs-meshtastic--due-filosofie-di-routing-diverse",
@@ -563,7 +563,7 @@ export const KB_CHUNKS = [
     "page": "Confronti",
     "title": "MeshCore vs Meshtastic, punto per punto",
     "url": "https://meshcore-ita.github.io/meshcore-vs-meshtastic/#meshcore-vs-meshtastic-punto-per-punto",
-    "text": "Le differenze tecniche principali, senza dichiarare un vincitore assoluto: dipende dall'uso. Routing, ruoli e licenza a confronto Parametro MeshCore Meshtastic Chi ripete i pacchetti Solo repeater e room server; i client (companion) non ripetono mai Ogni nodo può ritrasmettere fino al limite di hop, con priorità maggiore per i ruoli Router/Repeater Messaggi diretti Path-discovery: il primo invio usa il flood, la conferma di consegna stabilisce il percorso diretto da riusare Dalla v2.6, next-hop routing: il flood iniziale stabilisce un nodo di inoltro successivo, con fallback al flood se il percorso smette di rispondere Traffico broadcast (canali/annunci) Sempre in flood, gestito dai…"
+    "text": "Le differenze tecniche principali, senza dichiarare un vincitore assoluto: dipende dall'uso. Routing, ruoli e licenza a confronto Parametro MeshCore Meshtastic Chi ripete i pacchetti I repeater; di default client (companion) e room server non ripetono Ogni nodo può ritrasmettere fino al limite di hop, con priorità maggiore per i ruoli Router/Router Late Messaggi diretti Path-discovery: il primo invio usa il flood, la conferma di consegna stabilisce il percorso diretto da riusare Dalla v2.6, next-hop routing: il flood iniziale stabilisce un nodo di inoltro successivo, con fallback al flood se il percorso smette di rispondere Traffico broadcast (canali/annunci) Sempre in flood, gestito dai…"
   },
   {
     "id": "meshcore-vs-meshtastic--ruoli-e-hardware-condiviso",
@@ -577,14 +577,14 @@ export const KB_CHUNKS = [
     "page": "Confronti",
     "title": "Ruoli in MeshCore",
     "url": "https://meshcore-ita.github.io/meshcore-vs-meshtastic/#ruoli-in-meshcore",
-    "text": "Un nodo assume uno di quattro ruoli scelti al momento del flash del firmware: companion (client BLE/USB, non ripete), repeater (estende la copertura), room server (bacheca stile BBS con fino a 32 messaggi non letti per utente) o sensor (telemetria). Per la configurazione di ciascuno vedi la pagina comandi CLI per repeater e room server ."
+    "text": "Un nodo assume uno di quattro ruoli scelti al momento del flash del firmware: companion (client BLE/USB, di default non ripete), repeater (estende la copertura), room server (bacheca stile BBS che conserva gli ultimi 32 messaggi e invia a ogni utente quelli non letti) o sensor (telemetria). Per la configurazione di ciascuno vedi la pagina comandi CLI per repeater e room server ."
   },
   {
     "id": "meshcore-vs-meshtastic--ruoli-in-meshtastic",
     "page": "Confronti",
     "title": "Ruoli in Meshtastic",
     "url": "https://meshcore-ita.github.io/meshcore-vs-meshtastic/#ruoli-in-meshtastic",
-    "text": "Meshtastic assegna un ruolo software a ogni nodo (tra cui Client, Router e Repeater) che ne modifica il comportamento nel flooding: i ruoli Router e Repeater hanno priorità più alta nel ritrasmettere un pacchetto anche se hanno già sentito un'altra ritrasmissione, mentre un Client segue il normale backoff basato sull'SNR. Sul piano dell'hardware, i due ecosistemi si sovrappongono molto: entrambi girano su board LoRa economiche e diffuse come Heltec V3, RAK4631/WisBlock o LilyGO T-Beam. Questo non significa che le reti siano compatibili tra loro: un nodo va flashato con il firmware dell'uno o dell'altro progetto, non con entrambi contemporaneamente, e le due mesh non si sentono anche sulla…"
+    "text": "Meshtastic assegna un ruolo software a ogni nodo (tra cui Client, Client Mute e Router) che ne modifica il comportamento nel flooding: i ruoli Router e Router Late hanno priorità più alta nel ritrasmettere un pacchetto anche se hanno già sentito un'altra ritrasmissione, mentre un Client segue il normale backoff basato sull'SNR. Sul piano dell'hardware, i due ecosistemi si sovrappongono molto: entrambi girano su board LoRa economiche e diffuse come Heltec V3, RAK4631/WisBlock o LilyGO T-Beam. Questo non significa che le reti siano compatibili tra loro: un nodo va flashato con il firmware dell'uno o dell'altro progetto, non con entrambi contemporaneamente, e le due mesh non si sentono anche…"
   },
   {
     "id": "meshcore-vs-meshtastic--meshcore-o-meshtastic-dipende-dall-uso",
@@ -682,14 +682,14 @@ export const KB_CHUNKS = [
     "page": "Glossario",
     "title": "Hop e advert",
     "url": "https://meshcore-ita.github.io/glossario/#hop-e-advert",
-    "text": "Un hop è ogni passaggio di un pacchetto attraverso un repeater: il flood generico ha un limite interno di 64 hop, ma gli advert dei repeater/room server non vengono rilanciati oltre 8 hop, e con path hash multi-byte il tetto scende a 32 o 21 hop. L'advert è il pacchetto con cui un nodo annuncia la propria presenza e identità: un repeater o un room server lo invia periodicamente (default ogni 47 ore dal firmware 1.16, 12 ore nelle versioni precedenti), un companion solo su richiesta esplicita dell'utente o con il comando advert ."
+    "text": "Un hop è ogni passaggio di un pacchetto attraverso un repeater: il flood generico ha un limite interno di 64 hop, ma gli advert dei repeater/room server non vengono rilanciati oltre 8 hop, e con path hash multi-byte il tetto scende a 32 o 21 hop. L'advert è il pacchetto con cui un nodo annuncia la propria presenza e identità: un repeater o un room server lo invia periodicamente (default ogni 47 ore dal firmware 1.16, 12 ore nelle versioni precedenti), un companion solo su richiesta esplicita dell'utente."
   },
   {
     "id": "glossario--nodo-repeater-room-server-companion-sensor",
     "page": "Glossario",
     "title": "Nodo, repeater, room server, companion, sensor",
     "url": "https://meshcore-ita.github.io/glossario/#nodo-repeater-room-server-companion-sensor",
-    "text": "Nodo è il termine generico per qualsiasi dispositivo che esegue il firmware MeshCore. Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi. Un room server funziona come una bacheca condivisa, conservando fino a 32 messaggi non letti per ogni utente. Un companion è collegato via BLE o USB a un'app o a un client web e non ripete i pacchetti altrui. Un sensor trasmette telemetria o payload personalizzati sulla mesh. I dettagli su hardware e configurazione di ciascun ruolo sono nella guida passo passo a MeshCore in italiano ."
+    "text": "Nodo è il termine generico per qualsiasi dispositivo che esegue il firmware MeshCore. Un repeater estende la copertura inoltrando i pacchetti sui percorsi appresi. Un room server funziona come una bacheca condivisa, conservando gli ultimi 32 messaggi e inviando a ogni utente quelli non ancora letti. Un companion è collegato via BLE o USB a un'app o a un client web e di default non ripete i pacchetti altrui. Un sensor trasmette telemetria o payload personalizzati sulla mesh. I dettagli su hardware e configurazione di ciascun ruolo sono nella guida passo passo a MeshCore in italiano ."
   },
   {
     "id": "glossario--routing-ibrido-e-path-hash",
@@ -731,14 +731,14 @@ export const KB_CHUNKS = [
     "page": "Glossario",
     "title": "PIN di pairing",
     "url": "https://meshcore-ita.github.io/glossario/#pin-di-pairing",
-    "text": "Il PIN di pairing è il codice numerico richiesto per accoppiare via Bluetooth un nodo companion; il valore di default è 123456 . Se l'accoppiamento fallisce, la pagina soluzioni ai problemi più comuni di MeshCore elenca le cause più frequenti."
+    "text": "Il PIN di pairing è il codice numerico richiesto per accoppiare via Bluetooth un nodo companion: sulle board con schermo è casuale e compare sul display, su quelle senza schermo il default è 123456 . Se l'accoppiamento fallisce, la pagina soluzioni ai problemi più comuni di MeshCore elenca le cause più frequenti."
   },
   {
     "id": "glossario--cli-e-pairing",
     "page": "Glossario",
     "title": "CLI e pairing",
     "url": "https://meshcore-ita.github.io/glossario/#cli-e-pairing",
-    "text": "La CLI è l'interfaccia a riga di comando del firmware, usata via seriale o da remoto per leggere lo stato e impostare i parametri di un nodo. Il pairing è l'accoppiamento Bluetooth tra un nodo companion e un'app o client, protetto da un PIN numerico (default 123456 ). Terminologia"
+    "text": "La CLI è l'interfaccia a riga di comando del firmware, usata via seriale o da remoto per leggere lo stato e impostare i parametri di un nodo. Il pairing è l'accoppiamento Bluetooth tra un nodo companion e un'app o client, protetto da un PIN numerico (casuale a display sulle board con schermo, default 123456 sulle altre). Terminologia"
   },
   {
     "id": "glossario--firmware-e-aggiornamenti",
@@ -773,7 +773,7 @@ export const KB_CHUNKS = [
     "page": "Community",
     "title": "Una community indipendente, aperta e documentata",
     "url": "https://meshcore-ita.github.io/community/#una-community-indipendente-aperta-e-documentata",
-    "text": "MeshCore ITA esiste per dare a chi usa MeshCore in Italia un punto di riferimento in italiano, verificato e aperto a tutti. MeshCore ITA è una community indipendente: non è affiliata al progetto upstream MeshCore né lo rappresenta ufficialmente. MeshCore, il firmware e i client su cui ci basiamo, è un progetto open source rilasciato con licenza MIT; la nostra community italiana esiste per tre ragioni concrete. La prima è avere un preset radio condiviso, così che i nodi installati da persone diverse in città diverse si sentano davvero tra loro invece di restare isole isolate. La seconda è offrire documentazione tecnica in italiano, verificata rispetto alle fonti ufficiali del progetto e non…"
+    "text": "MeshCore ITA esiste per dare a chi usa MeshCore in Italia un punto di riferimento in italiano, verificato e aperto a tutti. MeshCore ITA è una community indipendente: non è affiliata al progetto upstream MeshCore né lo rappresenta ufficialmente. MeshCore, il progetto su cui ci basiamo, è open source: il firmware è rilasciato con licenza MIT (le app ufficiali per smartphone invece non sono open source); la nostra community italiana esiste per tre ragioni concrete. La prima è avere un preset radio condiviso, così che i nodi installati da persone diverse in città diverse si sentano davvero tra loro invece di restare isole isolate. La seconda è offrire documentazione tecnica in italiano,…"
   },
   {
     "id": "community--il-gruppo-telegram-e-pubblico",
@@ -955,7 +955,7 @@ export const KB_CHUNKS = [
     "page": "Repeater",
     "title": "Verifica sul campo",
     "url": "https://meshcore-ita.github.io/installare-repeater/#verifica-sul-campo",
-    "text": "Dopo il riavvio, se hai accesso fisico usa neighbors via USB per controllare quali nodi il tuo repeater sente direttamente (mostra solo gli ultimi 8 advert ricevuti). stats-radio e stats-core funzionano solo da collegamento seriale diretto: da remoto, tramite app o client admin, usa invece la richiesta di stato del repeater, che restituisce batteria, coda di trasmissione, noise floor, RSSI dell'ultimo pacchetto e contatori dei pacchetti inviati/ricevuti. Il riscontro più affidabile resta però quello umano: chiedi nel gruppo Telegram a chi ha un nodo nella tua zona di confermare che il tuo repeater compare tra i suoi contatti dopo l'advert."
+    "text": "Dopo il riavvio, se hai accesso fisico usa neighbors via USB per controllare quali altri repeater il tuo sente direttamente (mostra solo gli ultimi 8 advert ricevuti). stats-radio e stats-core funzionano solo da collegamento seriale diretto: da remoto, tramite app o client admin, usa invece la richiesta di stato del repeater, che restituisce batteria, coda di trasmissione, noise floor, RSSI dell'ultimo pacchetto e contatori dei pacchetti inviati/ricevuti. Il riscontro più affidabile resta però quello umano: chiedi nel gruppo Telegram a chi ha un nodo nella tua zona di confermare che il tuo repeater compare tra i suoi contatti dopo l'advert."
   },
   {
     "id": "installare-repeater--pianifica-la-manutenzione",
@@ -1004,7 +1004,7 @@ export const KB_CHUNKS = [
     "page": "Mappa",
     "title": "Il mio nodo è automaticamente sulla mappa pubblica?",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#il-mio-nodo-e-automaticamente-sulla-mappa-pubblica",
-    "text": "No, non automaticamente: devi caricarlo tu. Per un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io."
+    "text": "Un companion no: devi caricarlo tu. Un repeater o un room server invece può comparire anche tramite il Map Auto Uploader di un altro utente, se trasmette la posizione nell'advert. Per un companion, apri l'app MeshCore, vai su \"Internet Map\" e scegli \"Add me to the Map\". Per un repeater o room server, aprilo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". Una volta caricato, il nodo è consultabile sulla mappa pubblica su map.meshcore.io."
   },
   {
     "id": "mappa-copertura--e-sicuro-pubblicare-la-posizione-di-un-nodo-domestico",
@@ -1018,21 +1018,21 @@ export const KB_CHUNKS = [
     "page": "Mappa",
     "title": "La mappa mostra la copertura reale della mesh?",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#la-mappa-mostra-la-copertura-reale-della-mesh",
-    "text": "No. La mappa mostra solo i nodi che i loro proprietari hanno scelto volontariamente di caricare, non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo."
+    "text": "No. La mappa mostra solo i nodi che qualcuno ha caricato (il proprietario o, per repeater, room server e sensori, un auto uploader), non le aree effettivamente coperte dal segnale. Un'area senza puntini sulla mappa può comunque avere copertura da nodi non pubblicati, mentre un'area con più puntini non garantisce che i messaggi passino davvero tra quei nodi: per questo serve una verifica sul campo."
   },
   {
     "id": "mappa-copertura--come-verifico-la-copertura-reale-nella-mia-zona",
     "page": "Mappa",
     "title": "Come verifico la copertura reale nella mia zona?",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#come-verifico-la-copertura-reale-nella-mia-zona",
-    "text": "Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare, invia un advert e controlla con neighbors (funziona anche da remoto) se il tuo repeater lo riceve; per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure stats-radio se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel topic regionale del gruppo Telegram."
+    "text": "Il modo più affidabile è un test con un secondo nodo: spostati nel punto che vuoi verificare. Se porti con te un secondo repeater, invia un advert e controlla con neighbors (funziona anche da remoto, ma elenca solo repeater) se quello fisso lo riceve; se porti un companion, richiedi da lì lo Status del tuo repeater e verifica che risponda. Per leggere RSSI e SNR da remoto usa la richiesta di Status del repeater nell'app, oppure stats-radio se sei collegato via USB (è un comando solo seriale). Sentire un advert non basta a garantire che un messaggio venga instradato con successo: conferma la copertura scambiando anche un messaggio di prova con un altro nodo della zona, e confrontati nel…"
   },
   {
     "id": "mappa-copertura--la-internet-map-di-meshcore",
     "page": "Mappa",
     "title": "La Internet Map di MeshCore",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#la-internet-map-di-meshcore",
-    "text": "Una mappa pubblica e consultabile da chiunque, dove i proprietari dei nodi possono decidere di comparire. La Internet Map, consultabile su map.meshcore.io ↗ , è il registro pubblico ufficiale dei nodi MeshCore che i loro proprietari hanno scelto volontariamente di condividere. Ogni puntino sulla mappa rappresenta un companion, un repeater o un room server con nome e posizione caricati da chi lo gestisce: non è un servizio di scansione automatica della rete, e un nodo acceso e perfettamente funzionante può non comparire semplicemente perché nessuno lo ha caricato. Serve principalmente per due cose: capire a colpo d'occhio dove esistono già repeater e room server pubblici prima di installarne…"
+    "text": "Una mappa pubblica e consultabile da chiunque, dove i proprietari dei nodi possono decidere di comparire. La Internet Map, consultabile su map.meshcore.io ↗ , è la mappa pubblica ufficiale dei nodi MeshCore. Ogni puntino rappresenta un companion, un repeater, un room server o un sensore con nome e posizione. Non sempre lo ha caricato chi gestisce il nodo: il Map Auto Uploader ↗ , collegato a un companion in ascolto, carica automaticamente i repeater, i room server e i sensori di cui riceve l'advert (mai i companion). Resta comunque un quadro parziale: un nodo acceso e perfettamente funzionante può non comparire semplicemente perché nessuno lo ha caricato. Serve principalmente per due cose:…"
   },
   {
     "id": "mappa-copertura--companion",
@@ -1046,7 +1046,7 @@ export const KB_CHUNKS = [
     "page": "Mappa",
     "title": "Repeater o room server",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#repeater-o-room-server",
-    "text": "Apri il nodo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". La posizione caricata è quella impostata sul nodo con set lat e set lon , descritti nella pagina dei comandi CLI per amministrare un nodo MeshCore . In entrambi i casi la pubblicazione è volontaria e reversibile: nessun nodo finisce sulla mappa senza un'azione esplicita di chi lo gestisce. Vale la pena farlo per un repeater o un room server pensato per servire altri, perché aiuta chi sta pianificando una nuova installazione a evitare doppioni inutili nella stessa zona; per un companion privato la scelta va ponderata con attenzione alla privacy, vedi sotto. Privacy"
+    "text": "Apri il nodo dalla lista contatti, tocca \"Share\" e poi \"Upload to Internet Map\". La posizione caricata è quella impostata sul nodo con set lat e set lon , descritti nella pagina dei comandi CLI per amministrare un nodo MeshCore . La pubblicazione manuale è reversibile: il nodo si rimuove dallo stesso companion usato per caricarlo. Un companion compare solo se lo carichi tu; un repeater o un room server può invece finire sulla mappa anche tramite l'auto uploader di qualcun altro, se il suo advert contiene la posizione. Per non trasmetterla usa set advert.loc none . Pubblicare il nodo sulla mappa conviene per un repeater o un room server pensato per servire altri, perché aiuta chi sta…"
   },
   {
     "id": "mappa-copertura--cosa-comporta-pubblicare-una-posizione",
@@ -1067,7 +1067,7 @@ export const KB_CHUNKS = [
     "page": "Mappa",
     "title": "Come stimare la copertura reale",
     "url": "https://meshcore-ita.github.io/mappa-copertura/#come-stimare-la-copertura-reale",
-    "text": "Segnali da controllare per stimare la copertura Comando Cosa dice sulla copertura neighbors Elenca i vicini diretti uditi di recente da un repeater: dice chi è effettivamente in portata radio, non chi è sulla mappa. Funziona anche da remoto. stats-radio Mostra RSSI e SNR dell'ultimo pacchetto ricevuto, ma è un comando disponibile solo via USB (seriale): non puoi lanciarlo da remoto sull'app. Da remoto, usa la richiesta di Status del repeater nell'app, che riporta comunque l'ultimo RSSI. advert Forza un annuncio flood immediato, utile per un test rapido con un secondo nodo mentre ti sposti nel punto da verificare. Il test più affidabile resta pratico: prendi un secondo nodo, spostati nel…"
+    "text": "Segnali da controllare per stimare la copertura Comando Cosa dice sulla copertura neighbors Elenca gli altri repeater uditi direttamente di recente da un repeater (non i companion): dice chi è effettivamente in portata radio, non chi è sulla mappa. Funziona anche da remoto. stats-radio Mostra RSSI e SNR dell'ultimo pacchetto ricevuto, ma è un comando disponibile solo via USB (seriale): non puoi lanciarlo da remoto sull'app. Da remoto, usa la richiesta di Status del repeater nell'app, che riporta comunque l'ultimo RSSI. advert Forza un annuncio flood immediato, utile per un test rapido se il secondo nodo che porti nel punto da verificare è un repeater. Il test più affidabile resta pratico:…"
   },
   {
     "id": "mappa-copertura--faq-sulla-mappa-e-la-copertura",
@@ -1081,7 +1081,7 @@ export const KB_CHUNKS = [
     "page": "App",
     "title": "Qual è il PIN per accoppiare il nodo via Bluetooth?",
     "url": "https://meshcore-ita.github.io/app/#qual-e-il-pin-per-accoppiare-il-nodo-via-bluetooth",
-    "text": "Il PIN di default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa."
+    "text": "Sulle board con schermo il PIN è casuale e compare sul display; su quelle senza schermo il default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa."
   },
   {
     "id": "app--perche-un-contatto-risulta-visto-molti-giorni-fa-anche-se-e-acceso",
@@ -1151,14 +1151,14 @@ export const KB_CHUNKS = [
     "page": "App",
     "title": "Connettersi al nodo: Bluetooth o USB",
     "url": "https://meshcore-ita.github.io/app/#connettersi-al-nodo-bluetooth-o-usb",
-    "text": "Un nodo con firmware Companion BLE si accoppia cercandolo tra i dispositivi Bluetooth e inserendo il PIN di default 123456 . Un nodo Companion USB-only, o semplicemente collegato via cavo, si raggiunge invece con una connessione seriale, supportata sia dall'app sia dal client web. Un dettaglio spesso frainteso: un nodo con firmware repeater o room server non apre mai una connessione Bluetooth diretta; per amministrarlo servono un client admin via USB oppure la gestione remota via LoRa dall'app, collegandoti prima a un tuo companion. Interfaccia"
+    "text": "Un nodo con firmware Companion BLE si accoppia cercandolo tra i dispositivi Bluetooth e inserendo il PIN: sulle board con schermo è casuale e compare sul display, su quelle senza schermo il default è 123456 . Un nodo Companion USB-only, o semplicemente collegato via cavo, si raggiunge invece con una connessione seriale, supportata dall'app Android e dal client web (l'app iOS si collega via Bluetooth). Un dettaglio spesso frainteso: un nodo con firmware repeater o room server non apre mai una connessione Bluetooth diretta; per amministrarlo servono un client admin via USB oppure la gestione remota via LoRa dall'app, collegandoti prima a un tuo companion. Interfaccia"
   },
   {
     "id": "app--contatti-messaggi-diretti-canali-e-room-server",
     "page": "App",
     "title": "Contatti, messaggi diretti, canali e room server",
     "url": "https://meshcore-ita.github.io/app/#contatti-messaggi-diretti-canali-e-room-server",
-    "text": "L'elenco contatti è il punto centrale del client: raccoglie ogni nodo di cui hai ricevuto un advert, con l'indicazione di quando è stato \"visto\" l'ultima volta. Un contatto normale apre una chat diretta uno-a-uno; i canali funzionano invece come una bacheca condivisa in flood, dove chiunque nel canale legge tutti i messaggi. Un room server è diverso da entrambi: è un server BBS che conserva i messaggi non letti — fino a 32 per utente — così puoi tornare online più tardi e recuperarli, invece di perderli come accade con un canale se sei fuori portata al momento dell'invio. Contatti"
+    "text": "L'elenco contatti è il punto centrale del client: raccoglie ogni nodo di cui hai ricevuto un advert, con l'indicazione di quando è stato \"visto\" l'ultima volta. Un contatto normale apre una chat diretta uno-a-uno; i canali funzionano invece come una bacheca condivisa in flood, dove chiunque nel canale legge tutti i messaggi. Un room server è diverso da entrambi: è un server BBS che conserva gli ultimi 32 messaggi e ti invia quelli non ancora letti, così puoi tornare online più tardi e recuperarli, invece di perderli come accade con un canale se sei fuori portata al momento dell'invio. Contatti"
   },
   {
     "id": "app--come-si-aggiunge-e-si-riscopre-un-contatto",
@@ -1193,7 +1193,7 @@ export const KB_CHUNKS = [
     "page": "Regioni",
     "title": "Perché MeshCore cresce regione per regione",
     "url": "https://meshcore-ita.github.io/regioni/#perche-meshcore-cresce-regione-per-regione",
-    "text": "Un nodo LoRa parla con chi ha vicino, non con l'Italia intera: la mesh si costruisce a partire da isole locali che si allargano. MeshCore non ha un server centrale: ogni nodo comunica solo con chi riesce a sentire in radio, direttamente o attraverso repeater intermedi. Due nodi a 400 km di distanza semplicemente non si sentono, qualunque sia il preset radio impostato: non è un limite di configurazione, è fisica della propagazione LoRa. Per questo la community italiana organizza il gruppo Telegram con un topic per ciascuna regione: le discussioni utili — chi ha già copertura, dove serve un repeater, chi cerca un aggancio — hanno senso solo tra persone geograficamente vicine. Una mesh…"
+    "text": "Un nodo LoRa parla con chi ha vicino, non con l'Italia intera: la mesh si costruisce a partire da isole locali che si allargano. MeshCore non ha un server centrale: ogni nodo comunica solo con chi riesce a sentire in radio, direttamente o attraverso repeater intermedi. Due nodi a 400 km di distanza semplicemente non si sentono direttamente, qualunque sia il preset radio impostato (per collegarli serve una catena continua di repeater): non è un limite di configurazione, è fisica della propagazione LoRa. Per questo la community italiana organizza il gruppo Telegram con un topic per ciascuna regione: le discussioni utili — chi ha già copertura, dove serve un repeater, chi cerca un aggancio —…"
   },
   {
     "id": "regioni--tutte-le-regioni-italiane-nel-gruppo-telegram",
@@ -1256,14 +1256,14 @@ export const KB_CHUNKS = [
     "page": "Normativa",
     "title": "Chi controlla che il duty cycle del 10% sia rispettato?",
     "url": "https://meshcore-ita.github.io/normativa/#chi-controlla-che-il-duty-cycle-del-10-sia-rispettato",
-    "text": "Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. I parametri di default del preset condiviso e il traffico tipico di una mesh restano ampiamente sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può avvicinarsi al limite."
+    "text": "Nessun ente misura in automatico il duty cycle dei singoli nodi: il limite è normativo e la sua osservanza è responsabilità dell'operatore. Il traffico tipico di una mesh resta sotto il 10%, ma un uso anomalo (ad esempio un loop di flood) può superarlo: il firmware di default interviene solo al 50% e il preset radio non cambia questo valore, quindi va impostato a mano con set dutycycle 10."
   },
   {
     "id": "normativa--le-sub-bande-863-870-mhz-rilevanti-per-meshcore",
     "page": "Normativa",
     "title": "Le sub-bande 863-870 MHz rilevanti per MeshCore",
     "url": "https://meshcore-ita.github.io/normativa/#le-sub-bande-863-870-mhz-rilevanti-per-meshcore",
-    "text": "Solo tre sub-bande contano per un nodo MeshCore in Italia: quella del preset condiviso e le due adiacenti spesso confuse con essa. Limiti di potenza e duty cycle, apparati a corto raggio non specifici 1 Sub-banda Potenza max Duty cycle Uso per MeshCore 868.000–868.600 MHz 25 mW e.r.p. ≤ 1% Non usata dal preset condiviso: potenza troppo bassa per un repeater. 869.400–869.650 MHz 500 mW e.r.p. ≤ 10% Sub-banda del preset radio condiviso (869.618 MHz). 869.700–870.000 MHz 5 mW e.r.p. (oppure 25 mW con duty cycle ≤ 1%) Nessun limite (oppure ≤ 1%) Non usata: 5 mW è troppo poco, 25 mW impone un duty cycle più stretto del preset. Il preset condiviso 869.618 MHz, BW 62.5 kHz, SF8, CR8 (dettagli…"
+    "text": "Solo tre sub-bande contano per un nodo MeshCore in Italia: quella del preset condiviso e le due adiacenti spesso confuse con essa. Limiti di potenza e duty cycle, apparati a corto raggio non specifici 1 Sub-banda Potenza max Duty cycle Uso per MeshCore 868.000–868.600 MHz 25 mW e.r.p. ≤ 1% Non usata dal preset condiviso: potenza troppo bassa per un repeater. 869.400–869.650 MHz 500 mW e.r.p. ≤ 10% Sub-banda del preset radio condiviso (869.618 MHz). 869.700–870.000 MHz 5 mW e.r.p. (oppure 25 mW con duty cycle ≤ 1%) Nessun limite (oppure ≤ 1%) Non usata: 5 mW è troppo poco, 25 mW impone un duty cycle più stretto di quello della sub-banda del preset. Il preset condiviso 869.618 MHz, BW 62.5…"
   },
   {
     "id": "normativa--erp-eirp-e-come-si-calcola-la-potenza-massima-consentita",
@@ -1277,28 +1277,28 @@ export const KB_CHUNKS = [
     "page": "Normativa",
     "title": "Cosa conta per il 10% di duty cycle",
     "url": "https://meshcore-ita.github.io/normativa/#cosa-conta-per-il-10-di-duty-cycle",
-    "text": "Il duty cycle del 10% nella sub-banda 869.4–869.65 MHz 1 è una frazione di tempo, non di pacchetti: significa al massimo 6 minuti di trasmissione effettiva ogni ora, per singolo dispositivo, indipendentemente da quanti pacchetti vengono inviati in quella finestra. Un pacchetto LoRa più lungo (SF alto, banda stretta, CR alto) consuma più duty cycle di uno breve a parità di dati trasmessi, perché il limite è sul tempo che il trasmettitore resta acceso, non sui byte inviati. Il firmware limita il duty cycle lato repeater/room server: set dutycycle <1-100> (default 50%, firmware ≥ 1.15) o il parametro deprecato set af <0-9> sulle versioni precedenti. Il default supera ampiamente il 10%…"
+    "text": "Il duty cycle del 10% nella sub-banda 869.4–869.65 MHz 1 è una frazione di tempo, non di pacchetti: significa al massimo 6 minuti di trasmissione effettiva ogni ora, per singolo dispositivo, indipendentemente da quanti pacchetti vengono inviati in quella finestra. Un pacchetto LoRa più lungo (SF alto, banda stretta, CR alto) consuma più duty cycle di uno breve a parità di dati trasmessi, perché il limite è sul tempo che il trasmettitore resta acceso, non sui byte inviati. Il firmware limita il duty cycle con set dutycycle <1-100> (default 50%, firmware ≥ 1.15) o il parametro deprecato set af <0-9> sulle versioni precedenti. Il default supera ampiamente il 10% consentito dalla sub-banda…"
   },
   {
     "id": "normativa--perche-queste-frequenze-sono-ad-uso-libero",
     "page": "Normativa",
     "title": "Perché queste frequenze sono ad uso libero",
     "url": "https://meshcore-ita.github.io/normativa/#perche-queste-frequenze-sono-ad-uso-libero",
-    "text": "Le tre sub-bande della tabella sopra rientrano nella categoria degli apparati a corto raggio non specifici (SRD), disciplinata a livello europeo dalla decisione di armonizzazione dello spettro 2017/1483/UE e dalla relativa norma tecnica armonizzata ETSI EN 300 220-2 1 . In Italia questa allocazione è recepita nel Piano Nazionale di Ripartizione delle Frequenze (PNRF), approvato con decreto ministeriale del 31 agosto 2022 e pubblicato nel Supplemento ordinario n. 35 alla Gazzetta Ufficiale n. 214 del 13 settembre 2022 3 , ai sensi del Codice delle comunicazioni elettroniche (decreto legislativo 1° agosto 2003, n. 259) 4 . Per questa categoria di apparati non serve un'autorizzazione generale…"
+    "text": "Le tre sub-bande della tabella sopra rientrano nella categoria degli apparati a corto raggio non specifici (SRD), disciplinata a livello europeo dalla decisione di armonizzazione dello spettro 2006/771/CE (aggiornata da ultimo dalla decisione di esecuzione (UE) 2025/105) e dalla relativa norma tecnica armonizzata ETSI EN 300 220-2 1 . In Italia questa allocazione è recepita nel Piano Nazionale di Ripartizione delle Frequenze (PNRF), approvato con decreto ministeriale del 31 agosto 2022 e pubblicato nel Supplemento ordinario n. 35 alla Gazzetta Ufficiale n. 214 del 13 settembre 2022 3 , ai sensi del Codice delle comunicazioni elettroniche (decreto legislativo 1° agosto 2003, n. 259) 4 . Per…"
   },
   {
     "id": "normativa--lpd-433-mhz-libero-uso-ma-non-e-la-banda-radioamatoriale",
     "page": "Normativa",
     "title": "LPD 433 MHz: libero uso, ma non è la banda radioamatoriale",
     "url": "https://meshcore-ita.github.io/normativa/#lpd-433-mhz-libero-uso-ma-non-e-la-banda-radioamatoriale",
-    "text": "La sub-banda 433.050–434.790 MHz è anch'essa ad uso libero per SRD, con potenza massima 10 mW e.r.p. sull'intera banda 1 : è la stessa banda su cui operano i dispositivi LPD (Low Power Device) commerciali. Numericamente si sovrappone alla porzione 430-440 MHz allocata in Italia, in via secondaria, al servizio di radioamatore 3 : stessa porzione di spettro, ma due statuti giuridici diversi. Un nodo MeshCore configurato su questa sub-banda a 10 mW e.r.p. resta nell'uso libero SRD, senza bisogno di nominativo; usare invece i privilegi di potenza più alta della banda radioamatoriale richiederebbe una licenza e ricadrebbe nel problema descritto nella sezione seguente. Radioamatori"
+    "text": "La sub-banda 433.050–434.790 MHz è anch'essa ad uso libero per SRD, con potenza massima 10 mW e.r.p. e duty cycle massimo del 10% sull'intera banda 1 : è la stessa banda su cui operano i dispositivi LPD (Low Power Device) commerciali. Fino a 434 MHz si sovrappone alla banda 430-434 MHz, attribuita in Italia in via secondaria anche al servizio di radioamatore 3 : stessa porzione di spettro, ma due statuti giuridici diversi. Un nodo MeshCore configurato su questa sub-banda a 10 mW e.r.p. resta nell'uso libero SRD, senza bisogno di nominativo; usare invece i privilegi di potenza più alta della banda radioamatoriale richiederebbe una licenza e ricadrebbe nel problema descritto nella sezione…"
   },
   {
     "id": "normativa--perche-meshcore-non-e-compatibile-con-l-uso-radioamatoriale",
     "page": "Normativa",
     "title": "Perché MeshCore non è compatibile con l'uso radioamatoriale",
     "url": "https://meshcore-ita.github.io/normativa/#perche-meshcore-non-e-compatibile-con-l-uso-radioamatoriale",
-    "text": "MeshCore cifra il contenuto dei canali e dei messaggi diretti per progetto. Il Regolamento delle radiocomunicazioni dell'ITU, ratificato dall'Italia con legge 31 gennaio 1996, n. 61 e richiamato nel PNRF 3 , vieta di regola alle stazioni radioamatoriali l'uso di codici o cifrari il cui scopo sia nascondere il significato delle comunicazioni, con la sola eccezione dei segnali di controllo verso satelliti radioamatoriali 6 . La normativa italiana sui radioamatori (allegato 26 al Codice delle comunicazioni elettroniche, più volte modificato, tra cui dal decreto ministeriale 21 luglio 2005 5 ) lega l'uso della banda radioamatoriale all'identificazione della stazione con il nominativo assegnato:…"
+    "text": "MeshCore cifra il contenuto dei canali e dei messaggi diretti per progetto. Il Regolamento delle radiocomunicazioni dell'ITU, che integra la Costituzione e la Convenzione ITU ratificate dall'Italia con legge 31 gennaio 1996, n. 61 ed è richiamato nel PNRF 3 , vieta nelle trasmissioni tra stazioni radioamatoriali di paesi diversi le codifiche il cui scopo sia nascondere il significato delle comunicazioni, con la sola eccezione dei segnali di controllo verso satelliti radioamatoriali 6 . La normativa italiana sui radioamatori (allegato 26 al Codice delle comunicazioni elettroniche, sostituito dal decreto ministeriale 1° marzo 2021) impone inoltre che le comunicazioni fra stazioni di…"
   },
   {
     "id": "normativa--faq-sulla-normativa",
@@ -1312,7 +1312,7 @@ export const KB_CHUNKS = [
     "page": "Normativa",
     "title": "Fonti",
     "url": "https://meshcore-ita.github.io/normativa/#fonti",
-    "text": "ETSI, EN 300 220-2 V3.2.1 — Short Range Devices (SRD) operating in the frequency range 25 MHz to 1 000 MHz; Part 2 , Annex B, 2018-06. etsi.org ↗ ETSI, EN 300 220-1 V3.1.1 — Short Range Devices (SRD) operating in the frequency range 25 MHz to 1 000 MHz; Part 1 , clausola 5.2.1-5.2.2, 2017-02. etsi.org ↗ Ministero dello Sviluppo Economico, decreto 31 agosto 2022, Piano nazionale di ripartizione delle frequenze tra 0 e 3000 GHz , Gazzetta Ufficiale n. 214 del 13 settembre 2022, Supplemento ordinario n. 35. gazzettaufficiale.it ↗ Decreto legislativo 1° agosto 2003, n. 259, Codice delle comunicazioni elettroniche . normattiva.it ↗ Ministro delle comunicazioni, decreto 21 luglio 2005, Modifiche…"
+    "text": "ETSI, EN 300 220-2 V3.2.1 — Short Range Devices (SRD) operating in the frequency range 25 MHz to 1 000 MHz; Part 2 , Annex B, 2018-06. etsi.org ↗ ETSI, EN 300 220-1 V3.1.1 — Short Range Devices (SRD) operating in the frequency range 25 MHz to 1 000 MHz; Part 1 , clausola 5.2.1-5.2.2, 2017-02. etsi.org ↗ Ministero dello Sviluppo Economico, decreto 31 agosto 2022, Piano nazionale di ripartizione delle frequenze tra 0 e 3000 GHz , Gazzetta Ufficiale n. 214 del 13 settembre 2022, Supplemento ordinario n. 35. gazzettaufficiale.it ↗ Decreto legislativo 1° agosto 2003, n. 259, Codice delle comunicazioni elettroniche . normattiva.it ↗ Ministero dello Sviluppo Economico, decreto 1° marzo 2021,…"
   },
   {
     "id": "link-budget--perche-due-nodi-con-margine-di-segnale-abbondante-a-volte-non-si-sentono-comunque",
@@ -1333,7 +1333,7 @@ export const KB_CHUNKS = [
     "page": "Portata e link budget",
     "title": "Conviene un cavo coassiale lungo per portare l'antenna più in alto?",
     "url": "https://meshcore-ita.github.io/link-budget/#conviene-un-cavo-coassiale-lungo-per-portare-l-antenna-piu-in-alto",
-    "text": "Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, quanto quasi dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati."
+    "text": "Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, cioè più che dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati."
   },
   {
     "id": "link-budget--un-piccolo-pannello-solare-basta-per-un-nodo-nrf52-sempre-acceso",
@@ -1361,14 +1361,14 @@ export const KB_CHUNKS = [
     "page": "Portata e link budget",
     "title": "Perdita di spazio libero a 869 MHz",
     "url": "https://meshcore-ita.github.io/link-budget/#perdita-di-spazio-libero-a-869-mhz",
-    "text": "La FSPL da sola lascia margini enormi anche a 50 km: quasi mai è lei a fermare un collegamento MeshCore in Italia. La perdita di spazio libero (free space path loss, FSPL) in decibel è FSPL = 20·log₁₀(d_km) + 20·log₁₀(f_MHz) + 32.44 . Applicandola a 869.618 MHz, con il limite di potenza di 500 mW ERP (27 dBm ERP) della sub-banda 869.4-869.65 MHz 3 — limiti approfonditi nella pagina sulla normativa delle sub-bande libere — e la sensibilità stimata di circa -129.6 dBm per SF8/BW62.5 kHz: FSPL e margine teorico a 869.618 MHz, 27 dBm ERP, sensibilità -129.6 dBm Distanza FSPL Margine (antenne unitarie, no ostacoli) 1 km 91.2 dB +65.4 dB 5 km 105.2 dB +51.4 dB 10 km 111.2 dB +45.4 dB 20 km 117.3…"
+    "text": "La FSPL da sola lascia margini enormi anche a 50 km: quasi mai è lei a fermare un collegamento MeshCore in Italia. La perdita di spazio libero (free space path loss, FSPL) in decibel è FSPL = 20·log₁₀(d_km) + 20·log₁₀(f_MHz) + 32.44 . Applicandola a 869.618 MHz, con 27 dBm irradiati da antenne a 0 dBi, entro il limite di potenza di 500 mW ERP (27 dBm ERP) della sub-banda 869.4-869.65 MHz 3 — limiti approfonditi nella pagina sulla normativa delle sub-bande libere — e la sensibilità stimata di circa -129.6 dBm per SF8/BW62.5 kHz: FSPL e margine teorico a 869.618 MHz, 27 dBm EIRP, sensibilità -129.6 dBm Distanza FSPL Margine (antenne unitarie, no ostacoli) 1 km 91.2 dB +65.4 dB 5 km 105.2 dB…"
   },
   {
     "id": "link-budget--quanto-costa-in-db-il-cavo-coassiale",
     "page": "Portata e link budget",
     "title": "Quanto costa in dB il cavo coassiale",
     "url": "https://meshcore-ita.github.io/link-budget/#quanto-costa-in-db-il-cavo-coassiale",
-    "text": "Un cavo economico può vanificare in pochi metri il guadagno di un'antenna migliore. Perdita indicativa per 10 m di cavo coassiale a ~869-900 MHz Cavo Perdita / 10 m Fonte RG-58 ≈4.3 dB Crown Electronics, 13 dB/100 ft a 900 MHz (valore tabulato più vicino) 7 RG-213 ≈2.5 dB FeedFlex RG213/U, 24.9 dB/100 m a 900 MHz (valore tabulato più vicino) 6 LMR-400 ≈1.3 dB Times Microwave, formula datasheet a 869.618 MHz 5 4.3 dB persi in soli 10 m di RG-58 equivalgono a lasciare a terra più di due terzi della potenza trasmessa. La regola pratica resta la stessa: tenere il cavo il più corto possibile, e se la distanza tra radio e antenna è superiore a qualche metro conviene un cavo a bassa perdita come…"
+    "text": "Un cavo economico può vanificare in pochi metri il guadagno di un'antenna migliore. Perdita indicativa per 10 m di cavo coassiale a ~869-900 MHz Cavo Perdita / 10 m Fonte RG-58 ≈4.3 dB Crown Electronics, 13 dB/100 ft a 900 MHz (valore tabulato più vicino) 7 RG-213 ≈2.5 dB FeedFlex RG213/U, 24.9 dB/100 m a 900 MHz (valore tabulato più vicino) 6 LMR-400 ≈1.3 dB Times Microwave, formula datasheet a 869.618 MHz 5 4.3 dB persi in soli 10 m di RG-58 equivalgono a lasciare a terra quasi due terzi della potenza trasmessa. La regola pratica resta la stessa: tenere il cavo il più corto possibile, e se la distanza tra radio e antenna è superiore a qualche metro conviene un cavo a bassa perdita come…"
   },
   {
     "id": "link-budget--strumenti-gratuiti-per-simulare-la-copertura",
@@ -1662,7 +1662,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Il ROS \"sbagliato\" che non è sbagliato",
     "url": "https://meshcore-ita.github.io/blog/collineare-paolo/#il-ros-sbagliato-che-non-e-sbagliato",
-    "text": "Qui c'è la parte più istruttiva. Il modello originale di Paolo in EZNEC include un pezzo che il motore della galleria non sa simulare: la linea di trasmissione dentro lo sleeve dipole. Il cavo che va dal connettore N al centro del dipolo è un coassiale lungo circa 19 cm, che a 869 MHz vale grosso modo tre quarti d'onda . Una linea a quarto d'onda (o a tre quarti) è un trasformatore di impedenza. I circa 75 Ω di un dipolo a mezz'onda, visti attraverso 3/4 d'onda di cavo a 50 Ω, diventano circa 33 Ω. Paolo aveva misurato 30,5 Ω al connettore dello sleeve dipole originale e all'inizio non tornava nulla: con questo modello torna tutto. La regola che ne esce è utile per chiunque usi un NanoVNA:…"
+    "text": "Qui c'è la parte più istruttiva. Il modello originale di Paolo in EZNEC include un pezzo che il modello della galleria non ha: la linea di trasmissione dentro lo sleeve dipole. Il cavo che va dal connettore N al centro del dipolo è un coassiale lungo circa 19 cm, che a 869 MHz vale grosso modo tre quarti d'onda . Una linea a quarto d'onda (o a tre quarti) è un trasformatore di impedenza. I circa 75 Ω di un dipolo a mezz'onda, visti attraverso 3/4 d'onda di cavo a 50 Ω, diventano circa 33 Ω. Paolo aveva misurato 30,5 Ω al connettore dello sleeve dipole originale e all'inizio non tornava nulla: con questo modello torna tutto. La regola che ne esce è utile per chiunque usi un NanoVNA: Una…"
   },
   {
     "id": "blog/collineare-paolo--dal-modello-al-banco",
@@ -1907,7 +1907,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Gestisci un repeater",
     "url": "https://meshcore-ita.github.io/blog/percorso-awesome-meshcore/#gestisci-un-repeater",
-    "text": "Per la configurazione via USB c'è lo strumento ufficiale config.meshcore.io , che evita di scrivere a mano i comandi della CLI . Per aggiornare un repeater senza salire sul tetto, la guida OTA di Mraanderson spiega passo per passo l'aggiornamento via Bluetooth di repeater e room server. Quando il repeater è davvero irraggiungibile c'è Drone MeshCore Updater : un firmware Zephyr per le schede Seeed XIAO che si porta il pacchetto di aggiornamento fino al repeater, in volo su un drone o a piedi, e lo flasha via BLE DFU. È un progetto giovane, ma risolve un problema che chi ha un nodo su un traliccio conosce bene. Per vedere cosa passa davvero sulla rete servono un osservatore e una dashboard:…"
+    "text": "Per la configurazione via USB c'è lo strumento ufficiale config.meshcore.io , che evita di scrivere a mano i comandi della CLI . Per aggiornare un repeater senza salire sul tetto, la guida OTA di Mraanderson spiega passo per passo l'aggiornamento via Wi-Fi ( start ota ) di repeater e room server ESP32. Quando il repeater è davvero irraggiungibile c'è Drone MeshCore Updater : un firmware Zephyr per le schede Seeed XIAO che si porta il pacchetto di aggiornamento fino al repeater, in volo su un drone o a piedi, e lo flasha via BLE DFU. È un progetto giovane, ma risolve un problema che chi ha un nodo su un traliccio conosce bene. (Aggiornamento del 31 dicembre 2026: ora gira anche su RAK4631 e…"
   },
   {
     "id": "blog/percorso-awesome-meshcore--vuoi-pianificare-una-tratta",
@@ -1928,7 +1928,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Cerchi un firmware diverso",
     "url": "https://meshcore-ita.github.io/blog/percorso-awesome-meshcore/#cerchi-un-firmware-diverso",
-    "text": "L'elenco ha più di 40 fork. Tre esempi di direzioni molto diverse: MeshCore Low-Power per Heltec V3 e V4: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine, pensato per più giorni lontano da una presa; Wadamesh , interfaccia touch per T-Deck e Heltec V4 TFT; ZephCore , che riscrive MeshCore da Arduino al sistema operativo Zephyr e supporta già i chip LoRa di nuova generazione di cui abbiamo parlato nell'articolo sull'hardware mesh . Un fork non è il firmware ufficiale: quando qualcosa non va, la prima domanda nel gruppo sarà «succede anche con il firmware ufficiale?». Per i repeater sulla rete italiana consigliamo il firmware ufficiale."
+    "text": "L'elenco ha più di 40 fork. Tre esempi di direzioni molto diverse: MeshCore Low-Power per Heltec V3, V4 e diverse altre schede: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine, pensato per più giorni lontano da una presa; Wadamesh , interfaccia touch per T-Deck e Heltec V4 TFT; ZephCore , che riscrive MeshCore da Arduino al sistema operativo Zephyr e supporta già i chip LoRa di nuova generazione di cui abbiamo parlato nell'articolo sull'hardware mesh . Un fork non è il firmware ufficiale: quando qualcosa non va, la prima domanda nel gruppo sarà «succede anche con il firmware ufficiale?». Per i repeater sulla rete italiana consigliamo il firmware ufficiale."
   },
   {
     "id": "blog/percorso-awesome-meshcore--una-nota-sulla-cifratura",
@@ -2026,7 +2026,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Cosa dice il simulatore",
     "url": "https://meshcore-ita.github.io/blog/cactus-j-pole-fabrizio/#cosa-dice-il-simulatore",
-    "text": "A 869,618 MHz, la frequenza del preset italiano , in spazio libero e con 10 cm di palo: Guadagno 3,3 dBi , cioè 1,1 dB più di un dipolo. Il massimo cade circa 20° sopra l'orizzonte; sull'orizzonte si resta fra 2,7 e 3,1 dBi. Impedenza 51,6 − j1,3 Ω, ROS 1,04 , senza nessun adattatore oltre alla J. ROS sotto 2 da 848,5 a 891,5 MHz : 43 MHz di banda, ben oltre il margine che serve per la sub-banda 869,4–869,65 MHz. Omnidirezionale. Tra il lato migliore e quello opposto ci sono 2,9 dB, perché la gamba corta della J rende il diagramma un po' asimmetrico. Messa accanto alle altre verticali omnidirezionali della galleria: Antenna Guadagno ROS Cactus J-Pole, di Fabrizio 3,3 dBi 1,04 Ground plane…"
+    "text": "A 869,618 MHz, la frequenza del preset italiano , in spazio libero e con 10 cm di palo: Guadagno 3,3 dBi , cioè 1,1 dB più di un dipolo. Il massimo cade circa 20° sopra l'orizzonte; sull'orizzonte, nella direzione migliore, si va da 2,7 a 3,1 dBi al variare del palo. Impedenza 51,6 − j1,3 Ω, ROS 1,04 , senza nessun adattatore oltre alla J. ROS sotto 2 da 848,5 a 891,5 MHz : 43 MHz di banda, ben oltre il margine che serve per la sub-banda 869,4–869,65 MHz. Omnidirezionale. Tra il lato migliore e quello opposto ci sono 2,9 dB, perché la gamba corta della J rende il diagramma un po' asimmetrico. Messa accanto alle altre verticali omnidirezionali della galleria: Antenna Guadagno ROS Cactus…"
   },
   {
     "id": "blog/cactus-j-pole-fabrizio--la-prova-del-palo",
@@ -2124,7 +2124,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Le antenne di oggi",
     "url": "https://meshcore-ita.github.io/blog/galleria-antenne/#le-antenne-di-oggi",
-    "text": "Antenna Guadagno ROS a 869,618 MHz Yagi 2 elementi con riflettore, di Fabrizio (in uso su pybot) 6,4 dBi 1,09 Yagi 2 elementi con direttore, di Fabrizio 5,3 dBi 1,02 Yagi 10 elementi, progetto da 432 MHz riscalato, di Fabrizio 12,4 dBi 1,91 Dipolo a mezz'onda 2,1 dBi 1,44 Ground plane λ/4 con 4 radiali a 45° 2,2 dBi 1,01 Yagi 3 elementi 8,1 dBi 1,23 Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo risuona a 160,6 mm , gli stessi 161 mm a cui arriva il tutorial di Paolo su Lora Italia . Qualche numero è diverso da quello che si legge spesso in giro. Un esempio: con quattro radiali orizzontali una ground plane non sta a 36 Ω ma intorno a 25 Ω. Piegando i radiali a 45° si…"
+    "text": "Antenna Guadagno ROS a 869,618 MHz Yagi 2 elementi con riflettore, di Fabrizio (in uso su pybot) 6,4 dBi 1,09 Yagi 2 elementi con direttore, di Fabrizio 5,3 dBi 1,02 Yagi 10 elementi, progetto da 432 MHz riscalato, di Fabrizio 12,4 dBi 1,91 Dipolo a mezz'onda 2,1 dBi 1,44 Ground plane λ/4 con 4 radiali a 45° 2,2 dBi 1,01 Yagi 3 elementi 8,1 dBi 1,23 Aggiornamento: il modello della Yagi a 10 elementi di Fabrizio è stato poi rivisto; oggi la scheda dà 12,5 dBi e ROS 1,82. Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo risuona a 160,6 mm , gli stessi 161 mm a cui arriva il tutorial di Paolo su Lora Italia . Qualche numero è diverso da quello che si legge spesso in giro.…"
   },
   {
     "id": "blog/galleria-antenne--aggiungi-la-tua-antenna",
@@ -2145,14 +2145,14 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Le alternative open source",
     "url": "https://meshcore-ita.github.io/blog/antenne-nec-senza-windows/#le-alternative-open-source",
-    "text": "Strumento Cos'è Piattaforme xnec2c NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file .nec di 4nec2. Linux, BSD, macOS nec2c Il motore NEC-2 tradotto in C, da riga di comando Ovunque necpp / PyNEC NEC-2 in C++ con binding Python, per simulazioni e ottimizzazioni via script Ovunque openEMS Solutore 3D a elementi finiti nel tempo (FDTD) Linux, Windows, macOS Per rifare il tutorial serve xnec2c , che è quello più vicino a EZNEC. PyNEC è utile se volete l'equivalente dell'ottimizzatore di 4nec2 scritto in Python. openEMS è un altro mondo: serve per antenne su circuito stampato e piani di massa, dove NEC fatica. Ci torneremo."
+    "text": "Strumento Cos'è Piattaforme xnec2c NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file .nec di 4nec2, ma le versioni rilasciate (fino alla 4.4.18) ignorano le variabili SY . Linux, BSD, macOS nec2c Il motore NEC-2 tradotto in C, da riga di comando Ovunque necpp / PyNEC NEC-2 in C++ con binding Python, per simulazioni e ottimizzazioni via script Ovunque openEMS Solutore 3D alle differenze finite nel dominio del tempo (FDTD) Linux, Windows, macOS Per rifare il tutorial serve xnec2c , che è quello più vicino a EZNEC. PyNEC è utile se volete l'equivalente dell'ottimizzatore di 4nec2 scritto in Python. openEMS è un altro mondo: serve per antenne su circuito stampato…"
   },
   {
     "id": "blog/antenne-nec-senza-windows--installare-xnec2c",
     "page": "Blog",
     "title": "Installare xnec2c",
     "url": "https://meshcore-ita.github.io/blog/antenne-nec-senza-windows/#installare-xnec2c",
-    "text": "Debian, Ubuntu, Raspberry Pi OS: sudo apt install xnec2c Arch e derivate: sudo pacman -S xnec2c (o dall'AUR) Fedora: sudo dnf install xnec2c macOS: sudo port install xnec2c con MacPorts"
+    "text": "Debian, Ubuntu, Raspberry Pi OS: sudo apt install xnec2c Arch e derivate: dall'AUR, per esempio yay -S xnec2c Fedora: sudo dnf install xnec2c macOS: sudo port install xnec2c con MacPorts"
   },
   {
     "id": "blog/antenne-nec-senza-windows--il-dipolo-a-869-mhz",
@@ -2285,7 +2285,7 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "I tag",
     "url": "https://meshcore-ita.github.io/blog/come-scrivere-un-post/#i-tag",
-    "text": "Ogni voce di tags deve essere uno slug già presente in content/blog/tags.json : un tag non registrato fa fallire la build. Gli slug attuali sono: antenne , autocostruzione , software , community , risorse , sito , contribuire . Per ogni tag usato da almeno un post la build genera una pagina /blog/tag/<slug>/ (con paginazione e feed Atom propri), usando label e description del registro come titolo e testo introduttivo. Per aggiungere un tag nuovo: aggiungi una voce a tags.json con label e description , poi usane lo slug nell'array tags del post."
+    "text": "Ogni voce di tags deve essere uno slug già presente in content/blog/tags.json : un tag non registrato fa fallire la build. Gli slug attuali sono: antenne , autocostruzione , software , community , risorse , hardware , rete , sito , contribuire . Per ogni tag usato da almeno un post la build genera una pagina /blog/tag/<slug>/ (con paginazione e feed Atom propri), usando label e description del registro come titolo e testo introduttivo. Per aggiungere un tag nuovo: aggiungi una voce a tags.json con label e description , poi usane lo slug nell'array tags del post."
   },
   {
     "id": "blog/come-scrivere-un-post--il-corpo",
@@ -2299,6 +2299,6 @@ export const KB_CHUNKS = [
     "page": "Blog",
     "title": "Pubblicare il post",
     "url": "https://meshcore-ita.github.io/blog/come-scrivere-un-post/#pubblicare-il-post",
-    "text": "Dopo aver scritto il file: node build.mjs # rigenera il sito, incluso /blog/ e il feed node build.mjs --check # deve uscire 0: è lo stesso gate della CI Committa sia il file sorgente in content/blog/ sia tutti i file generati che cambiano ( blog/ , feed.xml , search-index.json e l'eventuale sitemap). La CI esegue node build.mjs --check su ogni pull request e la rifiuta se i file generati non corrispondono ai sorgenti. Se preferisci non usare la riga di comando, il link \"Modifica questa pagina su GitHub\" in fondo a ogni pagina apre comunque l'editor web e produce una pull request: in quel caso è chi revisiona la PR a rigenerare e verificare i file di output."
+    "text": "Dopo aver scritto il file: node build.mjs # rigenera il sito, incluso /blog/ e il feed node build.mjs --check # deve uscire 0: è lo stesso gate della CI Committa sia il file sorgente in content/blog/ sia tutti i file generati che cambiano ( blog/ , feed.xml , search-index.json , index.html , worker/kb.generated.mjs e l'eventuale sitemap). La CI esegue node build.mjs --check su ogni pull request e la rifiuta se i file generati non corrispondono ai sorgenti. Se preferisci non usare la riga di comando, il link \"Modifica questa pagina su GitHub\" in fondo a ogni pagina apre comunque l'editor web e produce una pull request: in quel caso è chi revisiona la PR a rigenerare e verificare i file di…"
   }
 ];

@@ -16,7 +16,7 @@ content/blog/<slug>.md   sorgenti dei post della sezione Blog (markdown)
 templates/layout.html    layout condiviso di tutte le pagine generate
 templates/404.html       layout della pagina 404
 build.mjs                generatore statico (Node, dipendenza: marked)
-index.html               home page, scritta a mano
+index.html               home page, scritta a mano (il blocco degli ultimi post è generato)
 <slug>/index.html        pagine generate — NON modificare a mano
 blog/                    indice e post generati della sezione Blog
 feed.xml                 feed Atom dei post, generato

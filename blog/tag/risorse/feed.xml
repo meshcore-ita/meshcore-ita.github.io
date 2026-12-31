@@ -4,7 +4,7 @@
   <id>https://meshcore-ita.github.io/blog/tag/risorse/</id>
   <link rel="self" href="https://meshcore-ita.github.io/blog/tag/risorse/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/tag/risorse/"/>
-  <updated>2026-12-12T10:00:00+01:00</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>MeshCore ITA</name></author>
   <entry>
     <id>https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/</id>
@@ -116,12 +116,12 @@ scrivici nel gruppo Telegram &lt;a href=&quot;https://t.me/meshcore_ita&quot;&gt
     <title>Da dove partire tra le 470 risorse di awesome-meshcore</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/percorso-awesome-meshcore/"/>
     <published>2026-10-06T00:00:00Z</published>
-    <updated>2026-10-06T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">L'elenco ha superato le 470 voci. Abbiamo scelto quelle che servono davvero, divise per quello che vuoi fare: usare un nodo, gestire un repeater, pianificare una tratta o scrivere codice.</summary>
     <category term="risorse" label="Risorse"/>
     <category term="software" label="Software"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-06&quot;&gt;6 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-06&quot;&gt;6 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/risorse/&quot;&gt;Risorse&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;perche-un-percorso&quot;&gt;Perché un percorso&lt;/h2&gt;
@@ -159,14 +159,15 @@ radio, da noi, vanno presi dalla pagina del preset.&lt;/p&gt;
 &lt;a href=&quot;https://config.meshcore.io/&quot;&gt;config.meshcore.io&lt;/a&gt;, che evita di scrivere a
 mano i comandi della &lt;a href=&quot;../../comandi/&quot;&gt;CLI&lt;/a&gt;. Per aggiornare un repeater senza
 salire sul tetto, la &lt;a href=&quot;https://github.com/Mraanderson/meshcore-ota&quot;&gt;guida OTA di Mraanderson&lt;/a&gt;
-spiega passo per passo l&amp;#39;aggiornamento via Bluetooth di repeater e room
-server.&lt;/p&gt;
+spiega passo per passo l&amp;#39;aggiornamento via Wi-Fi (&lt;code&gt;start ota&lt;/code&gt;) di repeater e
+room server ESP32.&lt;/p&gt;
 &lt;p&gt;Quando il repeater è davvero irraggiungibile c&amp;#39;è
 &lt;a href=&quot;https://github.com/recrof/drone_meshcore_updater&quot;&gt;Drone MeshCore Updater&lt;/a&gt;:
 un firmware Zephyr per le schede Seeed XIAO che si porta il pacchetto di
 aggiornamento fino al repeater, in volo su un drone o a piedi, e lo flasha
 via BLE DFU. È un progetto giovane, ma risolve un problema che chi ha un
-nodo su un traliccio conosce bene.&lt;/p&gt;
+nodo su un traliccio conosce bene. (Aggiornamento del 31 dicembre 2026: ora
+gira anche su RAK4631 e aggiorna via Wi-Fi i repeater ESP32.)&lt;/p&gt;
 &lt;p&gt;Per vedere cosa passa davvero sulla rete servono un osservatore e una
 dashboard:&lt;/p&gt;
 &lt;ul&gt;
@@ -230,7 +231,7 @@ bene per capire, meno per seguire le ultime versioni.&lt;/p&gt;
 &lt;p&gt;L&amp;#39;elenco ha più di 40 fork. Tre esempi di direzioni molto diverse:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://github.com/dt267/MeshCore-Low-Power-Firmware&quot;&gt;MeshCore Low-Power&lt;/a&gt;
-per Heltec V3 e V4: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
+per Heltec V3, V4 e diverse altre schede: sonno profondo e BLE, USB e Wi-Fi nella stessa immagine,
 pensato per più giorni lontano da una presa;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://github.com/ALLFATHER-BV/wadamesh&quot;&gt;Wadamesh&lt;/a&gt;, interfaccia touch per
 T-Deck e Heltec V4 TFT;&lt;/li&gt;

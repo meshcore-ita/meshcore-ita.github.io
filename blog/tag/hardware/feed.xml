@@ -4,7 +4,7 @@
   <id>https://meshcore-ita.github.io/blog/tag/hardware/</id>
   <link rel="self" href="https://meshcore-ita.github.io/blog/tag/hardware/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/tag/hardware/"/>
-  <updated>2026-10-29T10:00:00+01:00</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>MeshCore ITA</name></author>
   <entry>
     <id>https://meshcore-ita.github.io/blog/mesh-node-configurator-qrmesh/</id>
@@ -87,12 +87,12 @@ sbagliato si segnalano con una issue sui rispettivi repository.&lt;/p&gt;
     <title>Perché l'hardware mesh vive nel passato? La versione italiana</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/hardware-mesh-nel-passato/"/>
     <published>2026-09-30T00:00:00Z</published>
-    <updated>2026-10-01T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Un articolo americano chiede perché i nodi mesh usino ancora un chip del 2018 e propone di guardare ai 2,4 GHz. Abbiamo rifatto i conti con le regole che valgono in Italia.</summary>
     <category term="hardware" label="Hardware"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-30&quot;&gt;30 settembre 2026&lt;/time&gt; · aggiornato il 1 ottobre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 9 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-30&quot;&gt;30 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 9 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/hardware/&quot;&gt;Hardware&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -297,7 +297,7 @@ lo dice chiaro: niente UF2, si programma via SWD.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Il software.&lt;/strong&gt; Il firmware MeshCore ufficiale gira su Arduino, con una
 copia del core Arduino di Adafruit, che supporta solo la famiglia nRF52. L&amp;#39;nRF54 si programma con
 Zephyr. È uno dei motivi per cui esiste ZephCore, che ha già una build per
-la XIAO nRF54L15, ancora non provata sull&amp;#39;hardware.&lt;/li&gt;
+la XIAO nRF54L15.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Il guadagno reale è piccolo.&lt;/strong&gt; In un repeater la corrente la consuma
 soprattutto la radio LoRa, sempre in ascolto, non il processore. Un
 microcontrollore più efficiente allunga la batteria di un companion, ma

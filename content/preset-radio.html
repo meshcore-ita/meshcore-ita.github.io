@@ -8,7 +8,7 @@
   "description": "Preset radio MeshCore Italia: 869.618 MHz, banda 62.5 kHz, SF8, CR8. Comando per impostarlo, perché il preset 869.525 è deprecato e limiti normativi.",
   "h1": "Il preset radio condiviso per l'Italia",
   "lede": "Frequenza, banda, spreading factor e coding rate che permettono a tutti i nodi MeshCore italiani di sentirsi tra loro.",
-  "updated": "2026-09-10",
+  "updated": "2026-12-31",
   "section": "Hardware",
   "jsonld": [
     {
@@ -33,7 +33,7 @@
         {
           "@type": "Question",
           "name": "Cosa succede se resto sul preset vecchio?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda, spreading factor e coding rate devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda e spreading factor devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato." }
         },
         {
           "@type": "Question",
@@ -49,7 +49,7 @@
   <div class="section__head">
     <p class="eyelash">Il preset in breve</p>
     <h2 class="section__title">I parametri condivisi dalla community italiana</h2>
-    <p class="section__lede">Una radio LoRa sente solo un'altra radio impostata esattamente sugli stessi parametri: frequenza, banda, spreading factor e coding rate devono coincidere.</p>
+    <p class="section__lede">Una radio LoRa sente solo un'altra radio impostata sugli stessi parametri: frequenza, banda e spreading factor devono coincidere esattamente. Il coding rate viaggia nell'header di ogni pacchetto, quindi il ricevitore lo legge da lì, ma va comunque allineato al preset.</p>
   </div>
   <table class="spec">
     <caption>Preset radio EU/Italia — EU/UK (Narrow)</caption>
@@ -66,10 +66,10 @@
       <tr><th scope="row">Spreading Factor</th><td>SF8</td><td>—</td></tr>
       <tr><th scope="row">Coding Rate</th><td>CR8</td><td>—</td></tr>
       <tr><th scope="row">Potenza max</th><td>500 mW ERP</td><td>Entro la sub-banda 869.4–869.65 MHz</td></tr>
-      <tr><th scope="row">Duty cycle</th><td>10%</td><td>Max 6 minuti di trasmissione per ora</td></tr>
+      <tr><th scope="row">Duty cycle</th><td>10%</td><td>Limite di legge: max 6 minuti di trasmissione per ora. Il default del firmware è 50% e il preset non lo cambia: va impostato a mano con <code>set dutycycle 10</code></td></tr>
     </tbody>
   </table>
-  <p class="note">Nel client MeshCore (app o web) questo insieme di parametri corrisponde al preset <strong>EU/UK (Narrow)</strong> nella lista dei preset disponibili.</p>
+  <p class="note">Nel client MeshCore (app o web) questi parametri radio corrispondono al preset <strong>EU/UK (Narrow)</strong> nella lista dei preset disponibili. Il preset riguarda solo frequenza, bandwidth, spreading factor e coding rate: potenza e duty cycle si impostano a parte.</p>
 </section>
 
 <section class="section">
@@ -94,10 +94,10 @@
     </tbody>
   </table>
   <div class="prose">
-    <p>Su repeater e room server imposta anche il duty cycle al 10% con <code>set dutycycle 10</code> (fw 1.15+; sulle versioni precedenti usa <code>set af 9</code>), come richiesto dalla sub-banda 869.4-869.65 MHz.</p>
+    <p><strong>Imposta anche il duty cycle.</strong> Il firmware parte dal 50% su tutti i ruoli e né <code>set radio</code> né il preset dell'app lo modificano, mentre la sub-banda 869.4-869.65 MHz ammette al massimo il 10%. Su repeater e room server usa <code>set dutycycle 10</code> (fw 1.15+; sulle versioni precedenti <code>set af 9</code>); sui companion lo stesso comando è disponibile dal firmware 1.18. Verifica con <code>get dutycycle</code>. Fonte: <a class="link" href="https://docs.meshcore.io/companion_cli/#view-or-change-the-duty-cycle-limit" target="_blank" rel="noopener">documentazione MeshCore<span class="ext-arrow">↗</span></a>.</p>
   </div>
   <div class="prose">
-    <p>Nell'app mobile Android/iOS e nel client web su <a class="link" href="https://app.meshcore.nz/" target="_blank" rel="noopener">app.meshcore.nz<span class="ext-arrow">↗</span></a> lo stesso risultato si ottiene dal menu delle impostazioni radio del nodo, scegliendo il preset <strong>EU/UK (Narrow)</strong> dall'elenco predefinito, senza dover digitare i singoli parametri. Dopo qualsiasi modifica radio il nodo va riavviato prima di riprovare a comunicare con la mesh: se dopo il riavvio non vedi ancora nessun contatto, la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a> copre anche questo caso. L'elenco completo dei comandi CLI, oltre a <code>set radio</code> e <code>get radio</code>, è nella pagina <a class="link" href="../comandi/">comandi CLI per amministrare un nodo MeshCore</a>. Per la sequenza completa di primo avvio, dal flash del firmware fino al primo advert, vedi la <a class="link" href="../guida/">guida passo passo per configurare un nodo MeshCore</a>.</p>
+    <p>Nell'app mobile Android/iOS e nel client web su <a class="link" href="https://app.meshcore.nz/" target="_blank" rel="noopener">app.meshcore.nz<span class="ext-arrow">↗</span></a> gli stessi parametri radio (ma non il duty cycle) si impostano dal menu delle impostazioni radio del nodo, scegliendo il preset <strong>EU/UK (Narrow)</strong> dall'elenco predefinito, senza dover digitare i singoli parametri. Sui companion i parametri impostati dall'app si applicano subito, senza riavvio; con il comando <code>set radio</code> (anche inviato da remoto a repeater e room server) serve invece <code>reboot</code>. Se non vedi ancora nessun contatto, la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a> copre anche questo caso. L'elenco completo dei comandi CLI, oltre a <code>set radio</code> e <code>get radio</code>, è nella pagina <a class="link" href="../comandi/">comandi CLI per amministrare un nodo MeshCore</a>. Per la sequenza completa di primo avvio, dal flash del firmware fino al primo advert, vedi la <a class="link" href="../guida/">guida passo passo per configurare un nodo MeshCore</a>.</p>
   </div>
 </section>
 
@@ -107,7 +107,7 @@
     <h2 class="section__title">Il vecchio preset è deprecato</h2>
   </div>
   <div class="prose">
-    <p>Il preset precedente — <code>869.525 MHz</code>, <code>SF11</code>, <code>BW 250 kHz</code>, <code>CR5</code> — è oggi etichettato come <strong>Deprecato</strong> nell'elenco ufficiale dei preset del client MeshCore. La community internazionale è passata a un preset "narrow", con banda più stretta e spreading factor più basso, per migliorare l'interoperabilità tra reti nazionali diverse. Chi resta sul preset vecchio non è in errore di configurazione in senso stretto, ma è semplicemente su una frequenza e con parametri che nessun altro nodo italiano ascolta più: frequenza, banda, SF e CR devono coincidere esattamente perché due radio LoRa si sentano, quindi un nodo disallineato resta isolato dalla mesh anche se acceso e funzionante. Se hai un nodo configurato da tempo, vale la pena controllare i suoi parametri con <code>get radio</code> e riallinearlo con il comando indicato sopra.</p>
+    <p>Il preset precedente — <code>869.525 MHz</code>, <code>SF11</code>, <code>BW 250 kHz</code>, <code>CR5</code> — è oggi etichettato come <strong>Deprecato</strong> nell'elenco ufficiale dei preset del client MeshCore. La community internazionale è passata a un preset "narrow", con banda più stretta e spreading factor più basso, per migliorare l'interoperabilità tra reti nazionali diverse. Chi resta sul preset vecchio non è in errore di configurazione in senso stretto, ma è semplicemente su una frequenza e con parametri che nessun altro nodo italiano ascolta più: frequenza, banda e SF devono coincidere esattamente perché due radio LoRa si sentano, quindi un nodo disallineato resta isolato dalla mesh anche se acceso e funzionante. Se hai un nodo configurato da tempo, vale la pena controllare i suoi parametri con <code>get radio</code> e riallinearlo con il comando indicato sopra.</p>
   </div>
 </section>
 
@@ -143,7 +143,7 @@
     <h2 class="section__title">Limiti di potenza e duty cycle</h2>
   </div>
   <div class="prose">
-    <p>Il preset condiviso opera nella sub-banda <strong>869.4–869.65 MHz</strong>, dove la normativa europea (ETSI EN 300 220) e il Piano Nazionale di Ripartizione delle Frequenze consentono l'uso libero, senza licenza, entro precisi limiti: potenza massima <strong>500 mW ERP</strong> e <strong>duty cycle del 10%</strong>, cioè al massimo 6 minuti di trasmissione ogni ora per ogni dispositivo. Questi limiti sono già rispettati dai parametri di default consigliati dalla community, ma restano comunque responsabilità di chi configura e gestisce il nodo, in particolare se si aumenta la potenza di trasmissione oltre i valori di default con il comando <code>set tx</code>. Per i termini tecnici usati in questa pagina — advert, path-discovery, room server e altri — consulta il <a class="link" href="../glossario/">glossario dei termini MeshCore</a>; per capire come questo approccio radio si confronta con altri sistemi mesh, vedi il <a class="link" href="../meshcore-vs-meshtastic/">confronto tra MeshCore e Meshtastic</a>.</p>
+    <p>Il preset condiviso opera nella sub-banda <strong>869.4–869.65 MHz</strong>, dove la normativa europea (ETSI EN 300 220) e il Piano Nazionale di Ripartizione delle Frequenze consentono l'uso libero, senza licenza, entro precisi limiti: potenza massima <strong>500 mW ERP</strong> e <strong>duty cycle del 10%</strong>, cioè al massimo 6 minuti di trasmissione ogni ora per ogni dispositivo. Il preset da solo non garantisce il rispetto di questi limiti: il duty cycle di default del firmware è 50% e va abbassato con <code>set dutycycle 10</code>. La responsabilità resta di chi configura e gestisce il nodo, in particolare se si aumenta la potenza di trasmissione oltre i valori di default con il comando <code>set tx</code>. Per i termini tecnici usati in questa pagina — advert, path-discovery, room server e altri — consulta il <a class="link" href="../glossario/">glossario dei termini MeshCore</a>; per capire come questo approccio radio si confronta con altri sistemi mesh, vedi il <a class="link" href="../meshcore-vs-meshtastic/">confronto tra MeshCore e Meshtastic</a>.</p>
   </div>
 </section>
 
@@ -162,7 +162,7 @@
   </details>
   <details class="faq">
     <summary class="faq__q">Cosa succede se resto sul preset vecchio?</summary>
-    <p class="faq__a">Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda, spreading factor e coding rate devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato.</p>
+    <p class="faq__a">Un nodo rimasto sul preset deprecato non riceve né trasmette pacchetti verso i nodi allineati al preset attuale: frequenza, banda e spreading factor devono coincidere esattamente perché due radio LoRa si sentano. Il nodo resta isolato dalla mesh italiana finché non viene riallineato.</p>
   </details>
   <details class="faq">
     <summary class="faq__q">Serve una licenza radioamatoriale per usare questo preset?</summary>

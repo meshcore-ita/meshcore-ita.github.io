@@ -42,7 +42,7 @@
       "@type": "TechArticle",
       "headline": "MeshCore ogni giorno: app Android, iOS e client web",
       "description": "Guida all'uso quotidiano di MeshCore: connessione al nodo via BLE o USB, interfaccia contatti/canali/room server, differenza tra messaggi di canale e diretti, impostazioni del nodo dal client.",
-      "dateModified": "2026-09-11",
+      "dateModified": "2026-12-31",
       "inLanguage": "it",
       "about": "MeshCore companion app"
     },
@@ -54,7 +54,7 @@
           "name": "Qual è il PIN per accoppiare il nodo via Bluetooth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il PIN di default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa."
+            "text": "Sulle board con schermo il PIN è casuale e compare sul display; su quelle senza schermo il default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa."
           }
         },
         {
@@ -90,7 +90,7 @@
           }
         }
       ],
-      "dateModified": "2026-09-11"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -196,7 +196,7 @@
     <h2 id="connettersi-al-nodo-bluetooth-o-usb" class="section__title">Connettersi al nodo: Bluetooth o USB</h2>
   </div>
   <div class="prose">
-    <p>Un nodo con firmware Companion BLE si accoppia cercandolo tra i dispositivi Bluetooth e inserendo il PIN di default <code>123456</code>. Un nodo Companion USB-only, o semplicemente collegato via cavo, si raggiunge invece con una connessione seriale, supportata sia dall'app sia dal client web. Un dettaglio spesso frainteso: un nodo con firmware repeater o room server non apre mai una connessione Bluetooth diretta; per amministrarlo servono un client admin via USB oppure la gestione remota via LoRa dall'app, collegandoti prima a un tuo companion.</p>
+    <p>Un nodo con firmware Companion BLE si accoppia cercandolo tra i dispositivi Bluetooth e inserendo il PIN: sulle board con schermo è casuale e compare sul display, su quelle senza schermo il default è <code>123456</code>. Un nodo Companion USB-only, o semplicemente collegato via cavo, si raggiunge invece con una connessione seriale, supportata dall'app Android e dal client web (l'app iOS si collega via Bluetooth). Un dettaglio spesso frainteso: un nodo con firmware repeater o room server non apre mai una connessione Bluetooth diretta; per amministrarlo servono un client admin via USB oppure la gestione remota via LoRa dall'app, collegandoti prima a un tuo companion.</p>
   </div>
 </section>
 
@@ -206,7 +206,7 @@
     <h2 id="contatti-messaggi-diretti-canali-e-room-server" class="section__title">Contatti, messaggi diretti, canali e room server</h2>
   </div>
   <div class="prose">
-    <p>L'elenco contatti è il punto centrale del client: raccoglie ogni nodo di cui hai ricevuto un advert, con l'indicazione di quando è stato "visto" l'ultima volta. Un contatto normale apre una chat diretta uno-a-uno; i canali funzionano invece come una bacheca condivisa in flood, dove chiunque nel canale legge tutti i messaggi. Un room server è diverso da entrambi: è un server BBS che conserva i messaggi non letti — fino a 32 per utente — così puoi tornare online più tardi e recuperarli, invece di perderli come accade con un canale se sei fuori portata al momento dell'invio.</p>
+    <p>L'elenco contatti è il punto centrale del client: raccoglie ogni nodo di cui hai ricevuto un advert, con l'indicazione di quando è stato "visto" l'ultima volta. Un contatto normale apre una chat diretta uno-a-uno; i canali funzionano invece come una bacheca condivisa in flood, dove chiunque nel canale legge tutti i messaggi. Un room server è diverso da entrambi: è un server BBS che conserva gli ultimi 32 messaggi e ti invia quelli non ancora letti, così puoi tornare online più tardi e recuperarli, invece di perderli come accade con un canale se sei fuori portata al momento dell'invio.</p>
   </div>
 </section>
 
@@ -257,7 +257,7 @@
   </div>
   <details class="faq" id="qual-e-il-pin-per-accoppiare-il-nodo-via-bluetooth">
     <summary class="faq__q">Qual è il PIN per accoppiare il nodo via Bluetooth?</summary>
-    <p class="faq__a">Il PIN di default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa.</p>
+    <p class="faq__a">Sulle board con schermo il PIN è casuale e compare sul display; su quelle senza schermo il default è 123456. Vale solo per un nodo con firmware Companion BLE: un repeater o room server non accetta mai connessioni Bluetooth, va amministrato via USB o da remoto via LoRa.</p>
   </details>
   <details class="faq" id="perche-un-contatto-risulta-visto-molti-giorni-fa-anche-se-e-acceso">
     <summary class="faq__q">Perché un contatto risulta "visto molti giorni fa" anche se è acceso?</summary>
@@ -343,7 +343,7 @@
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 11 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/app.html" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

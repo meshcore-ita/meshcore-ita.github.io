@@ -74,10 +74,11 @@ l&amp;#39;esempio Vesuvio–Venezia.&lt;/p&gt;
 &lt;p&gt;Lo &lt;strong&gt;script Python&lt;/strong&gt; resta collegato a un companion, via WiFi o USB, e
 registra gli annunci ricevuti con il loro percorso. Quando esporta il file
 arrotonda la posizione del tuo nodo a circa 1 km.&lt;/p&gt;
-&lt;p&gt;Un avvertimento, letto nel codice: lo script scarica anche i messaggi in
-attesa sul companion, ma non li salva. Il firmware li cancella dalla coda
-appena vengono letti, quindi &lt;strong&gt;potresti non ritrovarli nell&amp;#39;app&lt;/strong&gt;. Finché è
-così, meglio usare un companion dedicato all&amp;#39;ascolto.&lt;/p&gt;
+&lt;p&gt;Un avvertimento, letto nel codice: la prima versione dello script scaricava
+anche i messaggi in attesa sul companion senza salvarli, e il firmware li
+cancella dalla coda appena vengono letti, quindi &lt;strong&gt;si rischiava di non
+ritrovarli nell&amp;#39;app&lt;/strong&gt;. Pietro l&amp;#39;ha corretto il 31 dicembre: se usi la versione
+del 29, aggiornala.&lt;/p&gt;
 &lt;h2 id=&quot;meshcore-tools-fin-dove-arriva-il-segnale&quot;&gt;MeshCore Tools: fin dove arriva il segnale&lt;/h2&gt;
 &lt;p&gt;&lt;a href=&quot;https://meshcore.sa-robotics.com/&quot;&gt;meshcore.sa-robotics.com&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Andrea, da Pesaro, non aveva ancora una radio quando ha presentato il suo
@@ -138,12 +139,12 @@ o &lt;a href=&quot;../catalogo-awesome-meshcore/&quot;&gt;aggiungilo al catalogo
     <title>ZephCore: MeshCore senza il loop di Arduino</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/zephcore-firmware-senza-loop/"/>
     <published>2026-10-19T10:00:00+02:00</published>
-    <updated>2026-10-19T10:00:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Ne avevamo parlato di passaggio, come il firmware che supporta già i chip LoRa nuovi. Questa volta guardiamo dentro: come gira, cosa fa diversamente dal firmware ufficiale e quando ha senso provarlo.</summary>
     <category term="software" label="Software"/>
     <category term="rete" label="Rete"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-19&quot;&gt;19 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 11 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-19&quot;&gt;19 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 12 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/rete/&quot;&gt;Rete&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -209,8 +210,8 @@ La 1.18.0 di ZephCore contiene le modifiche della 1.18.0 ufficiale.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Ruoli&lt;/td&gt;
-&lt;td&gt;companion, repeater, room server, KISS modem&lt;/td&gt;
-&lt;td&gt;gli stessi più l&amp;#39;observer (MQTT)&lt;/td&gt;
+&lt;td&gt;companion, repeater, room server, sensor, KISS modem&lt;/td&gt;
+&lt;td&gt;companion, repeater, room server, KISS modem, observer (MQTT)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Chi lo scrive&lt;/td&gt;
@@ -341,6 +342,17 @@ consiglio del nostro articolo precedente non si applica. L&amp;#39;unica leva è
 ufficiali è solo un nodo che sceglie il momento in modo diverso. Non
 abbiamo misure sul campo che dicano se una mesh mista funzioni meglio o
 peggio. Se ne hai, scrivici.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Aggiornamento del 31 dicembre 2026:&lt;/em&gt; dalla
+&lt;a href=&quot;https://github.com/liquidraver/ZephCore/releases/tag/1.18.3-zephcore&quot;&gt;1.18.3&lt;/a&gt;
+il rinvio a ogni doppione e &lt;code&gt;set backoff.multiplier&lt;/code&gt; sono stati rimossi. Al
+posto della finestra fino a 2 secondi, il repeater aspetta un numero
+casuale di brevi slot contati dalla fine della ricezione, in una finestra che
+si allarga con i vicini (fino a 64 slot; dalla 1.19.2 almeno 16). &lt;code&gt;txdelay&lt;/code&gt;
+resta ignorato. È cambiata anche l&amp;#39;attesa con il canale occupato: il
+pacchetto parte comunque dopo 15 secondi (&lt;code&gt;set cad.ceiling&lt;/code&gt;) e il riavvio
+della radio scatta dopo 10 secondi senza un pacchetto completato. Sono
+arrivati anche un ruolo forwarder (1.18.3) e un ruolo sensor (1.19.1), da
+compilare da sé.&lt;/p&gt;
 &lt;h2 id=&quot;le-altre-differenze&quot;&gt;Le altre differenze&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Più processori e chip radio.&lt;/strong&gt; nRF52840, nRF54L15, la famiglia ESP32,
@@ -423,12 +435,12 @@ sonno su nRF52:
     <title>Un canale per tutti: quanta aria ha davvero la mesh</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/aria-condivisa/"/>
     <published>2026-10-07T00:00:00Z</published>
-    <updated>2026-10-07T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Quando si parla di limiti si guarda sempre il 10% di duty cycle del singolo nodo. Ma tutta la mesh trasmette sulla stessa frequenza, e il limite che arriva prima è un altro: il tempo d'aria condiviso.</summary>
     <category term="rete" label="Rete"/>
     <category term="software" label="Software"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-07&quot;&gt;7 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 10 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-07&quot;&gt;7 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 10 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/rete/&quot;&gt;Rete&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -508,7 +520,7 @@ sente.&lt;/p&gt;
 cui si trova, sommando tutto quello che sente.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Il primo numero può essere basso mentre il secondo è alto. Un repeater che
-ritrasmette 30 messaggi di canale all&amp;#39;ora usa lo 0,7% del suo 10%. Se però
+ritrasmette 30 messaggi di canale all&amp;#39;ora usa lo 0,7% del tempo, ben sotto il suo 10%. Se però
 sente altri 19 repeater che fanno la stessa cosa, il canale intorno a lui è
 occupato per il 13%. E nessuno ha violato niente.&lt;/p&gt;
 &lt;h2 id=&quot;il-conto-degli-advert&quot;&gt;Il conto degli advert&lt;/h2&gt;

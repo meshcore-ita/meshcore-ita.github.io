@@ -89,7 +89,7 @@
         {
           "@type": "HowToStep",
           "name": "Accoppia il nodo",
-          "text": "Accoppia via Bluetooth con il PIN di default 123456, oppure collega il nodo via USB.",
+          "text": "Accoppia via Bluetooth con il PIN mostrato sul display (o quello di default, 123456, sulle board senza schermo), oppure collega il nodo via USB.",
           "url": "https://meshcore-ita.github.io/guida/#accoppiamento"
         },
         {
@@ -117,7 +117,7 @@
           "url": "https://meshcore-ita.github.io/guida/#community"
         }
       ],
-      "dateModified": "2026-09-10"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -206,7 +206,7 @@
     <li class="step" id="flash">
       <p class="step__num">02</p>
       <h3 id="flasha-il-firmware-companion" class="step__title">Flasha il firmware Companion</h3>
-      <p class="step__body">Collega la board al computer via USB e apri <a class="link" href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io<span class="ext-arrow">↗</span></a> da un browser basato su Chromium (richiede WebSerial). Seleziona la board dall'elenco e installa il firmware Companion. Su Linux, se il flasher non vede la porta seriale, è quasi sempre un problema di permessi: dai i permessi con <code>sudo setfacl -m u:$USER:rw /dev/ttyUSB0</code> (adatta il device path al tuo caso, ad esempio <code>/dev/ttyACM0</code>) e ricarica la pagina. Se il problema persiste, consulta la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a>.</p>
+      <p class="step__body">Collega la board al computer via USB e apri <a class="link" href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io<span class="ext-arrow">↗</span></a> da un browser desktop con supporto Web Serial (Chrome, Edge o altri basati su Chromium, oppure Firefox 151 o successivo). Seleziona la board dall'elenco e installa il firmware Companion. Su Linux, se il flasher non vede la porta seriale, è quasi sempre un problema di permessi: dai i permessi con <code>sudo setfacl -m u:$USER:rw /dev/ttyUSB0</code> (adatta il device path al tuo caso, ad esempio <code>/dev/ttyACM0</code>) e ricarica la pagina. Se il problema persiste, consulta la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a>.</p>
     </li>
     <li class="step" id="app">
       <p class="step__num">03</p>
@@ -216,7 +216,7 @@
     <li class="step" id="accoppiamento">
       <p class="step__num">04</p>
       <h3 id="accoppia-il-nodo" class="step__title">Accoppia il nodo</h3>
-      <p class="step__body">Dall'app cerca il nodo via Bluetooth (companion BLE) e accoppialo inserendo il PIN di default <code>123456</code>. Se preferisci non usare il Bluetooth, o se il firmware installato è la variante "USB-only", collega il nodo via cavo USB: sia l'app mobile sia il client web supportano la connessione seriale.</p>
+      <p class="step__body">Dall'app cerca il nodo via Bluetooth (companion BLE) e accoppialo inserendo il PIN: sulle board con schermo è casuale e compare sul display, su quelle senza schermo il default è <code>123456</code>. Se preferisci non usare il Bluetooth, o se il firmware installato è la variante "USB-only", collega il nodo via cavo USB: l'app Android e il client web supportano la connessione seriale (l'app iOS si collega via Bluetooth).</p>
     </li>
     <li class="step" id="preset">
       <p class="step__num">05</p>
@@ -231,7 +231,7 @@
     <li class="step" id="advert">
       <p class="step__num">07</p>
       <h3 id="invia-il-primo-advert-e-verifica-i-contatti" class="step__title">Invia il primo advert e verifica i contatti</h3>
-      <p class="step__body">Dopo aver riavviato il nodo con il nuovo preset, invia un advert (dal client, o via CLI con il comando <code>advert</code>) e chiedi a un altro membro della community di verificare che il tuo nodo compaia tra i suoi contatti. Se non succede, il problema quasi sempre è un preset radio non allineato: la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a> copre anche questo caso.</p>
+      <p class="step__body">Dopo aver riavviato il nodo con il nuovo preset, invia un advert dal client (su un repeater o room server c'è anche il comando CLI <code>advert</code>) e chiedi a un altro membro della community di verificare che il tuo nodo compaia tra i suoi contatti. Se non succede, il problema quasi sempre è un preset radio non allineato: la pagina <a class="link" href="../problemi/">soluzioni ai problemi più comuni di MeshCore</a> copre anche questo caso.</p>
     </li>
     <li class="step" id="community">
       <p class="step__num">08</p>
@@ -251,12 +251,12 @@
     <article class="card">
       <p class="card__num">01</p>
       <h3 id="companion" class="card__title">Companion</h3>
-      <p class="card__body">Il client collegato via BLE o USB tramite app mobile o interfaccia web, quello configurato in questa guida. Non ripete i pacchetti degli altri nodi: serve per leggere e inviare messaggi, ed è il ruolo giusto per iniziare finché non hai familiarità con la mesh e con il preset radio condiviso.</p>
+      <p class="card__body">Il client collegato via BLE o USB tramite app mobile o interfaccia web, quello configurato in questa guida. Di default non ripete i pacchetti degli altri nodi: serve per leggere e inviare messaggi, ed è il ruolo giusto per iniziare finché non hai familiarità con la mesh e con il preset radio condiviso.</p>
     </article>
     <article class="card">
       <p class="card__num">02</p>
       <h3 id="repeater-e-room-server" class="card__title">Repeater e room server</h3>
-      <p class="card__body">Un repeater estende la copertura della mesh inoltrando i pacchetti sui percorsi appresi dal routing ibrido; un room server conserva fino a 32 messaggi non letti per utente, come una bacheca in stile BBS. Entrambi i ruoli danno il meglio se restano sempre accesi e raggiungibili, con lo stesso preset radio e lo stesso firmware aggiornato del resto della mesh.</p>
+      <p class="card__body">Un repeater estende la copertura della mesh inoltrando i pacchetti sui percorsi appresi dal routing ibrido; un room server conserva gli ultimi 32 messaggi e invia a ogni utente quelli non ancora letti, come una bacheca in stile BBS. Entrambi i ruoli danno il meglio se restano sempre accesi e raggiungibili, con lo stesso preset radio e lo stesso firmware aggiornato del resto della mesh.</p>
     </article>
   </div>
 </section>
@@ -327,7 +327,7 @@
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 10 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/guida.html" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

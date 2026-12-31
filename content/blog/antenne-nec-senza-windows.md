@@ -6,6 +6,7 @@
   "h1": "Simulare antenne senza Windows",
   "lede": "Avendo letto che EZNEC e 4nec2 girano solo su Windows, ci siamo chiesti: chi usa Linux o macOS come simula un'antenna LoRa? La risposta è che il motore di calcolo è pubblico, e attorno a lui esistono strumenti open source.",
   "published": "2026-09-26",
+  "updated": "2026-12-31",
   "time": "11:13",
   "tags": ["antenne", "software", "autocostruzione"]
 }
@@ -31,10 +32,10 @@ aperti.
 
 | Strumento | Cos'è | Piattaforme |
 |---|---|---|
-| [xnec2c](https://www.xnec2c.org/) | NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file `.nec` di 4nec2. | Linux, BSD, macOS |
+| [xnec2c](https://www.xnec2c.org/) | NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file `.nec` di 4nec2, ma le versioni rilasciate (fino alla 4.4.18) ignorano le variabili `SY`. | Linux, BSD, macOS |
 | nec2c | Il motore NEC-2 tradotto in C, da riga di comando | Ovunque |
 | [necpp / PyNEC](https://github.com/tmolteno/necpp) | NEC-2 in C++ con binding Python, per simulazioni e ottimizzazioni via script | Ovunque |
-| [openEMS](https://www.openems.de/) | Solutore 3D a elementi finiti nel tempo (FDTD) | Linux, Windows, macOS |
+| [openEMS](https://www.openems.de/) | Solutore 3D alle differenze finite nel dominio del tempo (FDTD) | Linux, Windows, macOS |
 
 Per rifare il tutorial serve **xnec2c**, che è quello più vicino a EZNEC.
 PyNEC è utile se volete l'equivalente dell'ottimizzatore di 4nec2 scritto in
@@ -44,7 +45,7 @@ piani di massa, dove NEC fatica. Ci torneremo.
 ## Installare xnec2c
 
 - Debian, Ubuntu, Raspberry Pi OS: `sudo apt install xnec2c`
-- Arch e derivate: `sudo pacman -S xnec2c` (o dall'AUR)
+- Arch e derivate: dall'AUR, per esempio `yay -S xnec2c`
 - Fedora: `sudo dnf install xnec2c`
 - macOS: `sudo port install xnec2c` con MacPorts
 

@@ -6,6 +6,7 @@
   "h1": "Dieci elementi, un boom da 74 cm e nessuna rete di adattamento",
   "lede": "Nella galleria c'è una nuova Yagi: dieci elementi calcolati con DL6WU e un radiatore ripiegato che si salda al cavo così com'è. Paolo spiega sul suo blog perché ha scelto questa strada e come ha portato l'impedenza a 50 Ω spostando il radiatore di 35 mm.",
   "published": "2026-10-27",
+  "updated": "2026-12-31",
   "time": "13:00",
   "tags": ["antenne", "autocostruzione", "community"]
 }
@@ -172,7 +173,8 @@ Il materiale è quello che si trova ovunque:
   non sono belli da vedere, anche se ci sono margini prima che il diagramma
   ne risenta.
 
-Per il radiatore non serve nessun foro. Il file del modello è nella scheda e si apre con xnec2c o 4nec2:
+Per il radiatore non serve nessun foro. Il file del modello è nella scheda e si apre con 4nec2; usa le variabili
+`SY`, che xnec2c legge solo se compilato dai sorgenti recenti:
 vedi l'articolo sulle [antenne NEC senza Windows](../antenne-nec-senza-windows/).
 
 ## Il confronto con le altre Yagi

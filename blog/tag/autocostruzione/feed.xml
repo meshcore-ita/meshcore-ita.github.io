@@ -4,20 +4,20 @@
   <id>https://meshcore-ita.github.io/blog/tag/autocostruzione/</id>
   <link rel="self" href="https://meshcore-ita.github.io/blog/tag/autocostruzione/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/tag/autocostruzione/"/>
-  <updated>2026-10-27T13:00:00+01:00</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>MeshCore ITA</name></author>
   <entry>
     <id>https://meshcore-ita.github.io/blog/yagi-10-paolo/</id>
     <title>La Yagi a 10 elementi di Paolo: 14 dBi e un dipolo ripiegato senza balun</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/yagi-10-paolo/"/>
     <published>2026-10-27T13:00:00+01:00</published>
-    <updated>2026-10-27T13:00:00+01:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Nella galleria c'è una nuova Yagi: dieci elementi calcolati con DL6WU e un radiatore ripiegato che si salda al cavo così com'è. Paolo spiega sul suo blog perché ha scelto questa strada e come ha portato l'impedenza a 50 Ω spostando il radiatore di 35 mm.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-27&quot;&gt;27 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 8 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-27&quot;&gt;27 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 8 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;cos-e-una-yagi&quot;&gt;Cos&amp;#39;è una Yagi&lt;/h2&gt;
@@ -239,7 +239,8 @@ boom;&lt;/li&gt;
 non sono belli da vedere, anche se ci sono margini prima che il diagramma
 ne risenta.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Per il radiatore non serve nessun foro. Il file del modello è nella scheda e si apre con xnec2c o 4nec2:
+&lt;p&gt;Per il radiatore non serve nessun foro. Il file del modello è nella scheda e si apre con 4nec2; usa le variabili
+&lt;code&gt;SY&lt;/code&gt;, che xnec2c legge solo se compilato dai sorgenti recenti:
 vedi l&amp;#39;articolo sulle &lt;a href=&quot;../antenne-nec-senza-windows/&quot;&gt;antenne NEC senza Windows&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id=&quot;il-confronto-con-le-altre-yagi&quot;&gt;Il confronto con le altre Yagi&lt;/h2&gt;
 &lt;table&gt;
@@ -339,13 +340,13 @@ giusta.&lt;/p&gt;
     <title>La collineare di Paolo: uno sleeve dipole da Amazon diventa a due elementi</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/collineare-paolo/"/>
     <published>2026-10-21T18:00:00+02:00</published>
-    <updated>2026-10-21T18:00:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Paolo ha caricato nella galleria la collineare a due elementi che ha ricavato da uno sleeve dipole commerciale, e sul suo blog racconta sia il modello EZNEC sia la costruzione e la taratura con il NanoVNA.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-21&quot;&gt;21 ottobre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 7 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-10-21&quot;&gt;21 ottobre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 7 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;cos-e-una-collineare&quot;&gt;Cos&amp;#39;è una collineare&lt;/h2&gt;
@@ -403,7 +404,7 @@ sull&amp;#39;orizzonte.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&quot;il-ros-sbagliato-che-non-e-sbagliato&quot;&gt;Il ROS &amp;quot;sbagliato&amp;quot; che non è sbagliato&lt;/h2&gt;
 &lt;p&gt;Qui c&amp;#39;è la parte più istruttiva. Il modello originale di Paolo in EZNEC
-include un pezzo che il motore della galleria non sa simulare: la &lt;strong&gt;linea di
+include un pezzo che il modello della galleria non ha: la &lt;strong&gt;linea di
 trasmissione&lt;/strong&gt; dentro lo sleeve dipole. Il cavo che va dal connettore N al
 centro del dipolo è un coassiale lungo circa 19 cm, che a 869 MHz vale
 grosso modo &lt;strong&gt;tre quarti d&amp;#39;onda&lt;/strong&gt;.&lt;/p&gt;
@@ -750,13 +751,13 @@ per gli strumenti open source equivalenti c&amp;#39;è il nostro articolo sulle
     <title>La Cactus J-Pole di Fabrizio: una J-pole che ignora il palo</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/cactus-j-pole-fabrizio/"/>
     <published>2026-09-28T00:00:00Z</published>
-    <updated>2026-09-28T00:00:00Z</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Dopo la Yagi LFA, Fabrizio ha caricato nella galleria una J-pole verticale pensata per il palo metallico. Il primo prototipo è già in funzione sul suo nodo di casa.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-28&quot;&gt;28 settembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-28&quot;&gt;28 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;il-problema-della-j-pole-sul-palo&quot;&gt;Il problema della J-pole sul palo&lt;/h2&gt;
@@ -812,8 +813,8 @@ tenere conto dello spessore del filo.&lt;/p&gt;
 spazio libero e con 10 cm di palo:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Guadagno 3,3 dBi&lt;/strong&gt;, cioè 1,1 dB più di un dipolo. Il massimo cade
-circa 20° sopra l&amp;#39;orizzonte; sull&amp;#39;orizzonte si resta fra 2,7 e
-3,1 dBi.&lt;/li&gt;
+circa 20° sopra l&amp;#39;orizzonte; sull&amp;#39;orizzonte, nella direzione migliore, si va
+da 2,7 a 3,1 dBi al variare del palo.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Impedenza 51,6 − j1,3 Ω, ROS 1,04&lt;/strong&gt;, senza nessun adattatore oltre alla J.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;ROS sotto 2 da 848,5 a 891,5 MHz&lt;/strong&gt;: 43 MHz di banda, ben oltre il
 margine che serve per la sub-banda 869,4–869,65 MHz.&lt;/li&gt;
@@ -926,6 +927,8 @@ resta intorno ai 3 dBi sull&amp;#39;orizzonte con qualunque palo.&lt;/p&gt;
 segmento diventerebbe lungo 60 cm, troppo per NEC. Quando si allunga
 &lt;code&gt;pole&lt;/code&gt; bisogna aumentare anche i segmenti. Noi ne abbiamo usato uno ogni
 1,6 cm circa.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Aggiornamento: dal 30 settembre il file calcola da solo i segmenti del palo
+in base a &lt;code&gt;pole&lt;/code&gt;.&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&quot;potenza&quot;&gt;Potenza&lt;/h2&gt;
 &lt;p&gt;Con 1,1 dBd di guadagno, per restare nei 500 mW ERP della sub-banda (vedi
 la &lt;a href=&quot;../../normativa/&quot;&gt;normativa&lt;/a&gt;) sul nodo si possono impostare fino a
@@ -1111,14 +1114,14 @@ spiegato riga per riga è qui:
     <title>Nasce la galleria delle antenne della community</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/galleria-antenne/"/>
     <published>2026-09-26T20:04:00+02:00</published>
-    <updated>2026-09-26T20:04:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Dopo l'articolo su xnec2c, Fabrizio ci ha mandato la Yagi che usa sul suo nodo. Da lì è nata una galleria aperta: si condivide il file .nec, e il sito simula l'antenna e spiega cosa significano i numeri.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="software" label="Software"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <category term="community" label="Community"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 3 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;com-e-nata&quot;&gt;Com&amp;#39;è nata&lt;/h2&gt;
@@ -1145,7 +1148,8 @@ I limiti sono spiegati nella pagina sulla &lt;a href=&quot;../../normativa/&quot
 ruotare col mouse o col dito, e i grafici di ROS e impedenza da 855 a
 885 MHz.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Il file &lt;code&gt;.nec&lt;/code&gt; spiegato riga per riga&lt;/strong&gt;, da scaricare e aprire con
-xnec2c, 4nec2 o EZNEC.&lt;/li&gt;
+4nec2. Usa le variabili &lt;code&gt;SY&lt;/code&gt;: EZNEC non le legge, e xnec2c solo se compilato
+dai sorgenti recenti (le versioni fino alla 4.4.18 le ignorano).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Costruzione, esperimenti ed errori comuni&lt;/strong&gt;: misure, lista di taglio,
 materiali e cosa succede se si cambia qualcosa.&lt;/li&gt;
 &lt;/ul&gt;
@@ -1192,6 +1196,8 @@ a 50 Ω, ERP e come si scrive un file NEC.&lt;/p&gt;
 &lt;td&gt;1,23&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;Aggiornamento: il modello della Yagi a 10 elementi di Fabrizio è stato poi
+rivisto; oggi la scheda dà 12,5 dBi e ROS 1,82.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo
 risuona a &lt;strong&gt;160,6 mm&lt;/strong&gt;, gli stessi 161 mm a cui arriva il
 &lt;a href=&quot;https://www.loraitalia.it/eznec-chi-era-costui/&quot;&gt;tutorial di Paolo su Lora Italia&lt;/a&gt;.&lt;/p&gt;
@@ -1220,13 +1226,13 @@ A ogni modifica il sito rifà da solo le simulazioni e rigenera le pagine.&lt;/p
     <title>Simulare antenne senza Windows: xnec2c e il dipolo a 869 MHz</title>
     <link rel="alternate" href="https://meshcore-ita.github.io/blog/antenne-nec-senza-windows/"/>
     <published>2026-09-26T11:13:00+02:00</published>
-    <updated>2026-09-26T11:13:00+02:00</updated>
+    <updated>2026-12-31T00:00:00Z</updated>
     <summary type="text">Avendo letto che EZNEC e 4nec2 girano solo su Windows, ci siamo chiesti: chi usa Linux o macOS come simula un'antenna LoRa? La risposta è che il motore di calcolo è pubblico, e attorno a lui esistono strumenti open source.</summary>
     <category term="antenne" label="Antenne"/>
     <category term="software" label="Software"/>
     <category term="autocostruzione" label="Autocostruzione"/>
     <content type="html">&lt;section class=&quot;section&quot;&gt;
-  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 5 min di lettura&lt;/p&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-09-26&quot;&gt;26 settembre 2026&lt;/time&gt; · aggiornato il 31 dicembre 2026 · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 5 min di lettura&lt;/p&gt;
   &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/antenne/&quot;&gt;Antenne&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/autocostruzione/&quot;&gt;Autocostruzione&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
   &lt;div class=&quot;prose&quot;&gt;
 &lt;h2 id=&quot;da-dove-partiamo&quot;&gt;Da dove partiamo&lt;/h2&gt;
@@ -1253,7 +1259,7 @@ aperti.&lt;/p&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;&lt;tr&gt;
 &lt;td&gt;&lt;a href=&quot;https://www.xnec2c.org/&quot;&gt;xnec2c&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file &lt;code&gt;.nec&lt;/code&gt; di 4nec2.&lt;/td&gt;
+&lt;td&gt;NEC-2 con interfaccia grafica: geometria, diagrammi, impedenza, ROS. Legge i file &lt;code&gt;.nec&lt;/code&gt; di 4nec2, ma le versioni rilasciate (fino alla 4.4.18) ignorano le variabili &lt;code&gt;SY&lt;/code&gt;.&lt;/td&gt;
 &lt;td&gt;Linux, BSD, macOS&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -1268,7 +1274,7 @@ aperti.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;a href=&quot;https://www.openems.de/&quot;&gt;openEMS&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;Solutore 3D a elementi finiti nel tempo (FDTD)&lt;/td&gt;
+&lt;td&gt;Solutore 3D alle differenze finite nel dominio del tempo (FDTD)&lt;/td&gt;
 &lt;td&gt;Linux, Windows, macOS&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
@@ -1279,7 +1285,7 @@ piani di massa, dove NEC fatica. Ci torneremo.&lt;/p&gt;
 &lt;h2 id=&quot;installare-xnec2c&quot;&gt;Installare xnec2c&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;Debian, Ubuntu, Raspberry Pi OS: &lt;code&gt;sudo apt install xnec2c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;Arch e derivate: &lt;code&gt;sudo pacman -S xnec2c&lt;/code&gt; (o dall&amp;#39;AUR)&lt;/li&gt;
+&lt;li&gt;Arch e derivate: dall&amp;#39;AUR, per esempio &lt;code&gt;yay -S xnec2c&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;Fedora: &lt;code&gt;sudo dnf install xnec2c&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;macOS: &lt;code&gt;sudo port install xnec2c&lt;/code&gt; con MacPorts&lt;/li&gt;
 &lt;/ul&gt;

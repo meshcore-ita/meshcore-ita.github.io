@@ -43,7 +43,7 @@
       "headline": "Nasce la galleria delle antenne della community",
       "description": "Modelli NEC-2 di antenne per MeshCore simulati a 869.618 MHz, con vista 3D, spiegazioni dei risultati, potenza massima in ERP e una guida per chi inizia.",
       "datePublished": "2026-09-26",
-      "dateModified": "2026-09-26",
+      "dateModified": "2026-12-31",
       "author": {
         "@type": "Organization",
         "name": "MeshCore ITA"
@@ -51,7 +51,7 @@
       "inLanguage": "it",
       "mainEntityOfPage": "https://meshcore-ita.github.io/blog/galleria-antenne/",
       "keywords": "Antenne, Software, Autocostruzione, Community",
-      "wordCount": 541,
+      "wordCount": 585,
       "timeRequired": "PT3M",
       "articleSection": "Blog"
     },
@@ -125,7 +125,7 @@
   </section>
 
 <section class="section">
-  <p class="post-meta"><time datetime="2026-09-26">26 settembre 2026</time> · <span class="post-meta__author">MeshCore ITA</span> · 3 min di lettura</p>
+  <p class="post-meta"><time datetime="2026-09-26">26 settembre 2026</time> · aggiornato il 31 dicembre 2026 · <span class="post-meta__author">MeshCore ITA</span> · 3 min di lettura</p>
   <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/antenne/">Antenne</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/autocostruzione/">Autocostruzione</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/community/">Community</a></li></ul>
 
 <nav class="toc" aria-label="In questo articolo">
@@ -157,7 +157,8 @@ I limiti sono spiegati nella pagina sulla <a href="../../normativa/">normativa</
 ruotare col mouse o col dito, e i grafici di ROS e impedenza da 855 a
 885 MHz.</li>
 <li><strong>Il file <code>.nec</code> spiegato riga per riga</strong>, da scaricare e aprire con
-xnec2c, 4nec2 o EZNEC.</li>
+4nec2. Usa le variabili <code>SY</code>: EZNEC non le legge, e xnec2c solo se compilato
+dai sorgenti recenti (le versioni fino alla 4.4.18 le ignorano).</li>
 <li><strong>Costruzione, esperimenti ed errori comuni</strong>: misure, lista di taglio,
 materiali e cosa succede se si cambia qualcosa.</li>
 </ul>
@@ -204,6 +205,8 @@ a 50 Ω, ERP e come si scrive un file NEC.</p>
 <td>1,23</td>
 </tr>
 </tbody></table>
+<p><em>Aggiornamento: il modello della Yagi a 10 elementi di Fabrizio è stato poi
+rivisto; oggi la scheda dà 12,5 dBi e ROS 1,82.</em></p>
 <p>Le ultime tre sono progetti di riferimento accordati da noi. Il dipolo
 risuona a <strong>160,6 mm</strong>, gli stessi 161 mm a cui arriva il
 <a href="https://www.loraitalia.it/eznec-chi-era-costui/">tutorial di Paolo su Lora Italia</a>.</p>
@@ -337,7 +340,7 @@ A ogni modifica il sito rifà da solo le simulazioni e rigenera le pagine.</p>
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 26 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/blog/galleria-antenne.md" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>

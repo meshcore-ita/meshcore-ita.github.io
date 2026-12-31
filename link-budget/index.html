@@ -43,7 +43,7 @@
       "headline": "Link budget MeshCore: portata, sensibilità SX1262 e perdita di spazio libero",
       "description": "Come calcolare il link budget di un nodo MeshCore sul preset radio italiano: sensibilità del chip SX1262, tempo in aria, perdita di spazio libero a 869 MHz, zona di Fresnel, perdite dei cavi coassiali e dimensionamento solare.",
       "about": "Link budget e portata radio MeshCore",
-      "dateModified": "2026-09-14"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "FAQPage",
@@ -69,7 +69,7 @@
           "name": "Conviene un cavo coassiale lungo per portare l'antenna più in alto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, quanto quasi dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati."
+            "text": "Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, cioè più che dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati."
           }
         },
         {
@@ -81,7 +81,7 @@
           }
         }
       ],
-      "dateModified": "2026-09-14"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -182,10 +182,10 @@
       <tr><th scope="row">62.5 kHz</th><td>SF10</td><td>-134.8 dBm</td><td>≈305 bit/s</td><td>≈2167 ms</td></tr>
       <tr><th scope="row">62.5 kHz</th><td>SF11</td><td>-137.4 dBm</td><td>≈168 bit/s</td><td>≈4071 ms</td></tr>
       <tr><th scope="row">62.5 kHz</th><td>SF12</td><td>-140.0 dBm</td><td>≈92 bit/s</td><td>≈7094 ms</td></tr>
-      <tr><th scope="row">125 kHz</th><td>SF7</td><td>-124.0 dBm</td><td>≈3418 bit/s</td><td>≈169 ms</td></tr>
+      <tr><th scope="row">125 kHz</th><td>SF7</td><td>-124.0 dBm</td><td>≈3418 bit/s</td><td>≈168 ms</td></tr>
       <tr><th scope="row">125 kHz</th><td>SF8</td><td>-126.6 dBm</td><td>≈1953 bit/s</td><td>≈304 ms</td></tr>
       <tr><th scope="row">125 kHz</th><td>SF9</td><td>-129.2 dBm</td><td>≈1099 bit/s</td><td>≈509 ms</td></tr>
-      <tr><th scope="row">125 kHz</th><td>SF10</td><td>-131.8 dBm</td><td>≈610 bit/s</td><td>≈953 ms</td></tr>
+      <tr><th scope="row">125 kHz</th><td>SF10</td><td>-131.8 dBm</td><td>≈610 bit/s</td><td>≈952 ms</td></tr>
       <tr><th scope="row">125 kHz</th><td>SF11</td><td>-134.4 dBm</td><td>≈336 bit/s</td><td>≈2036 ms</td></tr>
       <tr><th scope="row">125 kHz</th><td>SF12</td><td>-137.0 dBm</td><td>≈183 bit/s</td><td>≈3547 ms</td></tr>
   </table>
@@ -200,10 +200,10 @@
     <p class="section__lede">La FSPL da sola lascia margini enormi anche a 50 km: quasi mai è lei a fermare un collegamento MeshCore in Italia.</p>
   </div>
   <div class="prose">
-    <p>La perdita di spazio libero (free space path loss, FSPL) in decibel è <code>FSPL = 20·log₁₀(d_km) + 20·log₁₀(f_MHz) + 32.44</code>. Applicandola a 869.618 MHz, con il limite di potenza di 500 mW ERP (27 dBm ERP) della sub-banda 869.4-869.65 MHz<sup class="cit"><a href="#f3">3</a></sup> — limiti approfonditi nella pagina sulla <a class="link" href="../normativa/">normativa delle sub-bande libere</a> — e la sensibilità stimata di circa -129.6 dBm per SF8/BW62.5 kHz:</p>
+    <p>La perdita di spazio libero (free space path loss, FSPL) in decibel è <code>FSPL = 20·log₁₀(d_km) + 20·log₁₀(f_MHz) + 32.44</code>. Applicandola a 869.618 MHz, con 27 dBm irradiati da antenne a 0 dBi, entro il limite di potenza di 500 mW ERP (27 dBm ERP) della sub-banda 869.4-869.65 MHz<sup class="cit"><a href="#f3">3</a></sup> — limiti approfonditi nella pagina sulla <a class="link" href="../normativa/">normativa delle sub-bande libere</a> — e la sensibilità stimata di circa -129.6 dBm per SF8/BW62.5 kHz:</p>
   </div>
   <table class="spec">
-    <caption>FSPL e margine teorico a 869.618 MHz, 27 dBm ERP, sensibilità -129.6 dBm</caption>
+    <caption>FSPL e margine teorico a 869.618 MHz, 27 dBm EIRP, sensibilità -129.6 dBm</caption>
     <thead>
       <tr><th scope="col">Distanza</th><th scope="col">FSPL</th><th scope="col">Margine (antenne unitarie, no ostacoli)</th></tr>
     </thead>
@@ -240,7 +240,7 @@
     </tbody>
   </table>
   <div class="prose">
-    <p>4.3 dB persi in soli 10 m di RG-58 equivalgono a lasciare a terra più di due terzi della potenza trasmessa. La regola pratica resta la stessa: tenere il cavo il più corto possibile, e se la distanza tra radio e antenna è superiore a qualche metro conviene un cavo a bassa perdita come l'LMR-400 oppure spostare il radio vicino all'antenna, portando giù solo alimentazione e dati (dettagli nella <a class="link" href="../installare-repeater/">guida all'installazione di un repeater</a>).</p>
+    <p>4.3 dB persi in soli 10 m di RG-58 equivalgono a lasciare a terra quasi due terzi della potenza trasmessa. La regola pratica resta la stessa: tenere il cavo il più corto possibile, e se la distanza tra radio e antenna è superiore a qualche metro conviene un cavo a bassa perdita come l'LMR-400 oppure spostare il radio vicino all'antenna, portando giù solo alimentazione e dati (dettagli nella <a class="link" href="../installare-repeater/">guida all'installazione di un repeater</a>).</p>
   </div>
 </section>
 
@@ -310,7 +310,7 @@
   </details>
   <details class="faq" id="conviene-un-cavo-coassiale-lungo-per-portare-l-antenna-piu-in-alto">
     <summary class="faq__q">Conviene un cavo coassiale lungo per portare l'antenna più in alto?</summary>
-    <p class="faq__a">Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, quanto quasi dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati.</p>
+    <p class="faq__a">Solo se il guadagno di quota supera la perdita del cavo aggiuntivo. Un cavo economico come l'RG-58 perde oltre 4 dB ogni 10 metri a 869 MHz, cioè più che dimezzare la potenza trasmessa: per run superiori a pochi metri conviene un cavo a bassa perdita come l'LMR-400, oppure spostare il radio vicino all'antenna e portare giù solo l'alimentazione e i dati.</p>
   </details>
   <details class="faq" id="un-piccolo-pannello-solare-basta-per-un-nodo-nrf52-sempre-acceso">
     <summary class="faq__q">Un piccolo pannello solare basta per un nodo nRF52 sempre acceso?</summary>
@@ -330,7 +330,7 @@
   </div>
   <div class="widget" data-widget="antenna" aria-label="Simulatore interattivo di direttività, impedenza e SWR dell'antenna"></div>
   <div class="prose">
-    <p>La carta di Smith e la curva SWR rispondono alla domanda successiva dell'autocostruttore: l'antenna è accordata? Il punto rappresenta l'impedenza al connettore normalizzata a 50 Ω; al centro l'adattamento è perfetto, e la distanza dal centro è il modulo del coefficiente di riflessione <code>|Γ| = (SWR − 1)/(SWR + 1)</code><sup class="cit"><a href="#f14">14</a></sup>. Con SWR 2:1 torna indietro l'11 % della potenza (0.5 dB persi): trascurabile rispetto a un cavo sbagliato, ma un SWR molto alto su un modulo LoRa da 22 dBm senza protezione può danneggiare il finale<sup class="cit"><a href="#f2">2</a></sup>. La banda utile è stretta per progetto: un'antenna tagliata per 869.6 MHz non è quella giusta per LoRaWAN a 868.1 né per il 433 MHz, e il pannello "Calcolo lunghezze" dà le misure di partenza per tagliarla, da rifinire con un NanoVNA.</p>
+    <p>La carta di Smith e la curva SWR rispondono alla domanda successiva dell'autocostruttore: l'antenna è accordata? Il punto rappresenta l'impedenza al connettore normalizzata a 50 Ω; al centro l'adattamento è perfetto, e la distanza dal centro è il modulo del coefficiente di riflessione <code>|Γ| = (SWR − 1)/(SWR + 1)</code><sup class="cit"><a href="#f14">14</a></sup>. Con SWR 2:1 torna indietro l'11 % della potenza (0.5 dB persi): trascurabile rispetto a un cavo sbagliato, ma un SWR oltre 10:1 (per esempio trasmettendo senza antenna) è fuori dal campo operativo garantito dell'SX1262<sup class="cit"><a href="#f2">2</a></sup>. La banda utile è stretta per progetto: un'antenna tagliata per 869.6 MHz non è quella giusta per LoRaWAN a 868.1 né per il 433 MHz, e il pannello "Calcolo lunghezze" dà le misure di partenza per tagliarla, da rifinire con un NanoVNA.</p>
   </div>
   <table class="spec">
     <caption>Antenne tipiche a 869 MHz: valori nominali di riferimento</caption>
@@ -438,7 +438,7 @@
     </div>
     <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
     <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
-    <p class="foot__meta">Aggiornato il 14 settembre 2026</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
     <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/link-budget.html" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
     <ul class="site-footer__links">
       <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>
