@@ -1427,6 +1427,48 @@ export const KB_CHUNKS = [
     "text": "Semtech Corporation, AN1200.22 LoRa Modulation Basics , Revision 2, maggio 2015 (§5.3 Link Budget, §4.2 rumore/sensibilità). ea1jao.com/wp-content/uploads/2024/02/an1200.22.pdf Semtech Corporation, SX1261/2 datasheet , Rev. 1.2, giugno 2019, Tabella 3-8 \"Receive Mode Specifications\" (p. 19/111), §6.1.4 \"LoRa Time-on-Air\" (p. 41/111), nota LDRO (p. 39/111). cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf ETSI, EN 300 220-2 V3.2.1 , giugno 2018 (limiti di potenza ERP e duty cycle per SRD 863-876 MHz). etsi.org/deliver/.../en_30022002v030201p.pdf ITU-R, Recommendation ITU-R P.526-16, Propagation by diffraction , novembre 2025 (§2.1 raggio zona di Fresnel, §2.3/2.5 criterio del 60% di…"
   },
   {
+    "id": "blog/vesuvio-venezia-strumenti--cosa-e-successo",
+    "page": "Blog",
+    "title": "Cosa è successo",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#cosa-e-successo",
+    "text": "Il 22 dicembre Pietro, dal Veneto ma in quei giorni a Palermo, chiede nel gruppo se qualcuno ha già pensato a un ripetitore sul Faito, per collegare la Sicilia alla Campania. Giuliano risponde che il giorno dopo ne installano uno sul Vesuvio. Il 23, poco prima delle 13, IQ8GT-RPT-VESUVIO è acceso. Il 25 dicembre alle 23:46 il nodo di Pietro a Venezia riceve un suo annuncio. In linea d'aria sono 547 km , attraversati con 11 ripetitori : Napoli, T_Rotonda e Monte Calvo in Abruzzo, Ostia, Roma nord, Foligno, Gubbio, Urbino, un nodo di cui non si conosce la posizione, Monte Cesen e un ultimo ripetitore nel Veneziano. Uno degli 11 all'inizio era un mistero: Pietro ne aveva solo il codice, 5518 .…"
+  },
+  {
+    "id": "blog/vesuvio-venezia-strumenti--cosa-dimostra-e-cosa-no",
+    "page": "Blog",
+    "title": "Cosa dimostra, e cosa no",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#cosa-dimostra-e-cosa-no",
+    "text": "È un bel risultato, ma va letto per quello che è: un annuncio, ricevuto in una direzione . Non è una conversazione fra Napoli e Venezia. Un messaggio diretto deve arrivare e la conferma deve tornare indietro, e con 11 passaggi basta che ne manchi uno. C'è poi un dettaglio nel firmware. Dalla versione 1.16.0 un ripetitore, con le impostazioni predefinite, non inoltra più gli annunci che hanno già fatto 8 passaggi ( flood.max.advert ). Questo ne ha fatti 11: almeno gli ultimi tre ripetitori, quindi, non applicavano quel limite, perché hanno un firmware precedente o un valore più alto. Il limite serve a risparmiare aria, come spiegato in Un canale per tutti , e non è un buon motivo per…"
+  },
+  {
+    "id": "blog/vesuvio-venezia-strumenti--meshcore-tratte-la-cartolina-del-percorso",
+    "page": "Blog",
+    "title": "MeshCore Tratte: la cartolina del percorso",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#meshcore-tratte-la-cartolina-del-percorso",
+    "text": "Web app · codice (MIT) La mappa del percorso è piaciuta, e in due hanno chiesto come fosse fatta. Pietro ha risposto: «con un po' di codice e l'aiuto dell'AI». Il 29 dicembre, poco più di un giorno dopo la richiesta di poterla rifare, lo script era ripulito e pubblico. Ha due parti. La web app disegna la tratta e la esporta in PNG. Il percorso si può: comporre a mano, cercando i ripetitori per nome o per prefisso; ricavare dagli hop letti sul nodo, a 1 o 2 byte. Se più ripetitori hanno lo stesso prefisso, l'app propone il più coerente con la rotta e si può cambiare; importare da un file JSON prodotto dallo script. Le posizioni arrivano dalla mappa ufficiale e si aggiornano una volta al…"
+  },
+  {
+    "id": "blog/vesuvio-venezia-strumenti--meshcore-tools-fin-dove-arriva-il-segnale",
+    "page": "Blog",
+    "title": "MeshCore Tools: fin dove arriva il segnale",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#meshcore-tools-fin-dove-arriva-il-segnale",
+    "text": "meshcore.sa-robotics.com Andrea, da Pesaro, non aveva ancora una radio quando ha presentato il suo servizio: lo ha creato per capire la copertura del segnale. Sono due strumenti, più una guida per chi comincia: Copertura : scegli un punto e l'altezza dell'antenna, e la mappa si colora dove il segnale dovrebbe arrivare; Percorso : scegli due punti, fino a 1.200 km di distanza, e il pianificatore dice se si sentono direttamente. Altrimenti cerca una catena di ripetitori già attivi e propone dove metterne di nuovi. Il calcolo considera il terreno, gli edifici e la vegetazione di OpenStreetMap. Il preset già selezionato è EU/UK Narrow, quello che usiamo in Italia. Senza registrarsi si possono…"
+  },
+  {
+    "id": "blog/vesuvio-venezia-strumenti--in-lavorazione-un-nodo-che-muove-le-cose",
+    "page": "Blog",
+    "title": "In lavorazione: un nodo che muove le cose",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#in-lavorazione-un-nodo-che-muove-le-cose",
+    "text": "Un altro membro del gruppo sta lavorando a un firmware MeshCore per XIAO nRF52 che comanda relè e motori passo-passo . L'idea di partenza è orientare da soli i pannelli solari di un ripetitore. I comandi arrivano dalla CLI, da un'interfaccia web o da un altro nodo, con un messaggio come PASSWORD:RELAY1_ON . Il problema sono i pin: il modulo LoRa li occupa quasi tutti. Per ora ne ha recuperati due disattivando la UART e uno riservato al GPS, e i prossimi candidati sono i due dell'NFC. Il prototipo funziona, ma è fermo in attesa di nuove schede. Il codice non è ancora pubblico: quando lo sarà, ne riparleremo."
+  },
+  {
+    "id": "blog/vesuvio-venezia-strumenti--se-stai-costruendo-qualcosa",
+    "page": "Blog",
+    "title": "Se stai costruendo qualcosa",
+    "url": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/#se-stai-costruendo-qualcosa",
+    "text": "Oggi, con l'aiuto dell'AI, uno script nato per curiosità può diventare uno strumento in un paio di giorni. Va benissimo. Qualche accortezza lo rende utile anche agli altri: Pubblica il codice, con una licenza. È il modo più semplice per ricevere correzioni. L'avvertimento sui messaggi qui sopra viene proprio dal codice che Pietro ha pubblicato. Dichiara cosa trasmette. Uno strumento che ascolta non pesa su nessuno. Uno che invia messaggi o annunci consuma aria di tutti. Attenzione alle posizioni. Arrotonda quelle di casa, come fa lo script di Pietro. Rispetta i servizi degli altri. Scarica i dati una volta e conservali, e leggi le regole: l'EU MeshCore Analyzer, per esempio, non permette la…"
+  },
+  {
     "id": "blog/catalogo-awesome-meshcore--perche-cambiare",
     "page": "Blog",
     "title": "Perché cambiare",

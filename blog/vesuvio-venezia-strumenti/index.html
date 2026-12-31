@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+
+<title>Dal Vesuvio a Venezia in 11 ripetitori, e gli strumenti nati nel gruppo</title>
+<meta name="description" content="Un annuncio del nuovo ripetitore sul Vesuvio è arrivato a Venezia: 547 km e 11 ripetitori. Da quella ricezione è nato MeshCore Tratte, che disegna i percorsi su una mappa. Con MeshCore Tools e un nodo che comanda relè, ecco cosa sta costruendo il gruppo.">
+<link rel="canonical" href="https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="application/atom+xml" title="MeshCore ITA — Blog" href="https://meshcore-ita.github.io/feed.xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MeshCore ITA">
+<meta property="og:title" content="Dal Vesuvio a Venezia in 11 ripetitori, e gli strumenti nati nel gruppo">
+<meta property="og:description" content="Un annuncio del nuovo ripetitore sul Vesuvio è arrivato a Venezia: 547 km e 11 ripetitori. Da quella ricezione è nato MeshCore Tratte, che disegna i percorsi su una mappa. Con MeshCore Tools e un nodo che comanda relè, ecco cosa sta costruendo il gruppo.">
+<meta property="og:url" content="https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/">
+<meta property="og:image" content="https://meshcore-ita.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dal Vesuvio a Venezia in 11 ripetitori, e gli strumenti nati nel gruppo">
+<meta name="twitter:description" content="Un annuncio del nuovo ripetitore sul Vesuvio è arrivato a Venezia: 547 km e 11 ripetitori. Da quella ricezione è nato MeshCore Tratte, che disegna i percorsi su una mappa. Con MeshCore Tools e un nodo che comanda relè, ecco cosa sta costruendo il gruppo.">
+<meta name="twitter:image" content="https://meshcore-ita.github.io/assets/img/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="mask-icon" href="../../assets/img/favicon.svg" color="#22c55e">
+
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geist-300-700-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/jetbrains-mono-400-latin.woff2" crossorigin>
+
+<link rel="stylesheet" href="../../assets/css/style.css?v=9">
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Dal Vesuvio a Venezia in 11 ripetitori, e gli strumenti nati nel gruppo",
+      "description": "Un annuncio del nuovo ripetitore sul Vesuvio è arrivato a Venezia: 547 km e 11 ripetitori. Da quella ricezione è nato MeshCore Tratte, che disegna i percorsi su una mappa. Con MeshCore Tools e un nodo che comanda relè, ecco cosa sta costruendo il gruppo.",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Organization",
+        "name": "MeshCore ITA"
+      },
+      "inLanguage": "it",
+      "mainEntityOfPage": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/",
+      "keywords": "Community, Software, Rete",
+      "wordCount": 1020,
+      "timeRequired": "PT6M",
+      "articleSection": "Blog"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://meshcore-ita.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://meshcore-ita.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dal Vesuvio a Venezia in 11 ripetitori",
+          "item": "https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header" data-scrolled="false">
+  <div class="site-header__inner">
+    <a class="brand" href="../../">
+      <img class="brand__mark" src="../../assets/img/logo.svg" alt="" width="28" height="28">
+      <span class="brand__text">MeshCore <em>ITA</em></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a class="nav__link" href="../../#cos-e">Cos'è</a>
+      <a class="nav__link" href="../../guida/">Guida</a>
+      <a class="nav__link" href="../../preset-radio/">Preset radio</a>
+      <a class="nav__link" href="../../hardware/">Hardware</a>
+      <a class="nav__link" href="../../faq/">FAQ</a>
+      <a class="nav__link" href="../../community/">Community</a>
+      <a class="nav__link" href="../../blog/" aria-current="true">Blog</a>
+      <a class="nav__link nav__link--ext" href="https://t.me/meshcore_ita" target="_blank" rel="noopener">TELEGRAM<span class="ext-arrow">↗</span></a>
+      <a class="nav__link nav__link--ext" href="https://github.com/meshcore-ita" target="_blank" rel="noopener">GitHub<span class="ext-arrow">↗</span></a>
+    </nav>
+    <button class="search-toggle" type="button" aria-label="Cerca" data-search-open></button>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">Apri il menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Home</a></li>
+        <li><a href="../">Blog</a></li>
+        <li aria-current="page">Dal Vesuvio a Venezia in 11 ripetitori</li>
+      </ol>
+    </nav>
+    <p class="eyelash">Blog</p>
+    <h1 class="hero__title">Dal Vesuvio a Venezia in 11 ripetitori</h1>
+    <p class="hero__lede">Il 23 dicembre si accende un ripetitore sul Vesuvio. Due giorni dopo un nodo a Venezia sente il suo annuncio, e nel giro di una settimana lo script che ha disegnato quel percorso diventa uno strumento per tutti. Non è l'unico progetto nato nel gruppo.</p>
+  </section>
+
+<section class="section">
+  <p class="post-meta"><time datetime="2026-12-31">31 dicembre 2026</time> · <span class="post-meta__author">MeshCore ITA</span> · 6 min di lettura</p>
+  <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/community/">Community</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/rete/">Rete</a></li></ul>
+
+<nav class="toc" aria-label="In questo articolo">
+  <p class="toc__label">In questo articolo</p>
+  <ol class="toc__list"><li><a href="#cosa-e-successo">Cosa è successo</a></li><li><a href="#cosa-dimostra-e-cosa-no">Cosa dimostra, e cosa no</a></li><li><a href="#meshcore-tratte-la-cartolina-del-percorso">MeshCore Tratte: la cartolina del percorso</a></li><li><a href="#meshcore-tools-fin-dove-arriva-il-segnale">MeshCore Tools: fin dove arriva il segnale</a></li><li><a href="#in-lavorazione-un-nodo-che-muove-le-cose">In lavorazione: un nodo che muove le cose</a></li><li><a href="#se-stai-costruendo-qualcosa">Se stai costruendo qualcosa</a></li></ol>
+</nav>
+  <div class="prose">
+<h2 id="cosa-e-successo">Cosa è successo</h2>
+<p>Il 22 dicembre Pietro, dal Veneto ma in quei giorni a Palermo, chiede nel
+gruppo se qualcuno ha già pensato a un ripetitore sul Faito, per collegare la
+Sicilia alla Campania. Giuliano risponde che il giorno dopo ne installano uno
+sul Vesuvio. Il 23, poco prima delle 13, <code>IQ8GT-RPT-VESUVIO</code> è acceso.</p>
+<p>Il 25 dicembre alle 23:46 il nodo di Pietro a Venezia riceve un suo annuncio.
+In linea d&#39;aria sono <strong>547 km</strong>, attraversati con <strong>11 ripetitori</strong>: Napoli,
+T_Rotonda e Monte Calvo in Abruzzo, Ostia, Roma nord, Foligno, Gubbio, Urbino,
+un nodo di cui non si conosce la posizione, Monte Cesen e un ultimo
+ripetitore nel Veneziano.</p>
+<p>Uno degli 11 all&#39;inizio era un mistero: Pietro ne aveva solo il codice,
+<code>5518</code>. La mattina dopo Fabrizio lo ha trovato
+sull&#39;<a href="https://meshcore-analyzer.eu/">EU MeshCore Analyzer</a>: è <code>IR0FO</code>, della
+sezione ARI di Foligno. Il giorno stesso, sempre passando da Foligno, a
+Venezia sono arrivati anche un nodo campano da 545 km e San Marco in Puglia da
+494 km.</p>
+<h2 id="cosa-dimostra-e-cosa-no">Cosa dimostra, e cosa no</h2>
+<p>È un bel risultato, ma va letto per quello che è: <strong>un annuncio, ricevuto in
+una direzione</strong>. Non è una conversazione fra Napoli e Venezia. Un messaggio
+diretto deve arrivare e la conferma deve tornare indietro, e con 11
+passaggi basta che ne manchi uno.</p>
+<p>C&#39;è poi un dettaglio nel firmware. Dalla versione 1.16.0 un ripetitore, con
+le impostazioni predefinite, non inoltra più gli annunci che hanno già fatto
+8 passaggi (<code>flood.max.advert</code>). Questo ne ha fatti 11: almeno gli ultimi tre
+ripetitori, quindi, non applicavano quel limite, perché hanno un firmware
+precedente o un valore più alto.</p>
+<p>Il limite serve a risparmiare aria, come spiegato in
+<a href="../aria-condivisa/">Un canale per tutti</a>, e non è un buon motivo per
+alzarlo. Riguarda solo gli annunci: per i messaggi in flood il massimo
+predefinito resta 64 passaggi. Man mano che la rete si aggiorna, però,
+ricezioni come questa diventeranno più rare, anche se i collegamenti radio
+sono gli stessi.</p>
+<h2 id="meshcore-tratte-la-cartolina-del-percorso">MeshCore Tratte: la cartolina del percorso</h2>
+<p><a href="https://pietromezzaroba.github.io/meshcore-tratte/">Web app</a> ·
+<a href="https://github.com/PietroMezzaroba/meshcore-tratte">codice</a> (MIT)</p>
+<p>La mappa del percorso è piaciuta, e in due hanno chiesto come fosse fatta.
+Pietro ha risposto: «con un po&#39; di codice e l&#39;aiuto dell&#39;AI». Il 29 dicembre,
+poco più di un giorno dopo la richiesta di poterla rifare, lo script era
+ripulito e pubblico. Ha due parti.</p>
+<p>La <strong>web app</strong> disegna la tratta e la esporta in PNG. Il percorso si può:</p>
+<ul>
+<li>comporre a mano, cercando i ripetitori per nome o per prefisso;</li>
+<li>ricavare dagli hop letti sul nodo, a 1 o 2 byte. Se più ripetitori hanno lo
+stesso prefisso, l&#39;app propone il più coerente con la rotta e si può
+cambiare;</li>
+<li>importare da un file JSON prodotto dallo script.</li>
+</ul>
+<p>Le posizioni arrivano dalla mappa ufficiale e si aggiornano una volta al
+giorno. Chi non è sulla mappa, come Foligno, si aggiunge a mano; se la
+posizione non è nota, il tratto diventa tratteggiato. All&#39;apertura c&#39;è già
+l&#39;esempio Vesuvio–Venezia.</p>
+<p>Lo <strong>script Python</strong> resta collegato a un companion, via WiFi o USB, e
+registra gli annunci ricevuti con il loro percorso. Quando esporta il file
+arrotonda la posizione del tuo nodo a circa 1 km.</p>
+<p>Un avvertimento, letto nel codice: lo script scarica anche i messaggi in
+attesa sul companion, ma non li salva. Il firmware li cancella dalla coda
+appena vengono letti, quindi <strong>potresti non ritrovarli nell&#39;app</strong>. Finché è
+così, meglio usare un companion dedicato all&#39;ascolto.</p>
+<h2 id="meshcore-tools-fin-dove-arriva-il-segnale">MeshCore Tools: fin dove arriva il segnale</h2>
+<p><a href="https://meshcore.sa-robotics.com/">meshcore.sa-robotics.com</a></p>
+<p>Andrea, da Pesaro, non aveva ancora una radio quando ha presentato il suo
+servizio: lo ha creato per capire la copertura del segnale. Sono due
+strumenti, più una guida per chi comincia:</p>
+<ul>
+<li><strong>Copertura</strong>: scegli un punto e l&#39;altezza dell&#39;antenna, e la mappa si
+colora dove il segnale dovrebbe arrivare;</li>
+<li><strong>Percorso</strong>: scegli due punti, fino a 1.200 km di distanza, e il
+pianificatore dice se si sentono direttamente. Altrimenti cerca una catena
+di ripetitori già attivi e propone dove metterne di nuovi.</li>
+</ul>
+<p>Il calcolo considera il terreno, gli edifici e la vegetazione di
+OpenStreetMap. Il preset già selezionato è EU/UK Narrow, quello che usiamo in
+Italia. Senza registrarsi si possono fare 20 simulazioni al giorno. Il sito
+è gratuito, ma il codice non è pubblico.</p>
+<p>È una stima, e la guida del sito lo dice: riflessioni e fading non sono
+modellati, e l&#39;altezza delle antenne esistenti è ipotizzata. Serve a
+scegliere dove provare, poi decide la prova sul campo. Per i conti a mano
+c&#39;è la nostra pagina sul <a href="../../link-budget/">link budget</a>.</p>
+<h2 id="in-lavorazione-un-nodo-che-muove-le-cose">In lavorazione: un nodo che muove le cose</h2>
+<p>Un altro membro del gruppo sta lavorando a un firmware MeshCore per XIAO
+nRF52 che comanda <strong>relè e motori passo-passo</strong>. L&#39;idea di partenza è
+orientare da soli i pannelli solari di un ripetitore. I comandi arrivano dalla
+CLI, da un&#39;interfaccia web o da un altro nodo, con un messaggio come
+<code>PASSWORD:RELAY1_ON</code>.</p>
+<p>Il problema sono i pin: il modulo LoRa li occupa quasi tutti. Per ora ne ha
+recuperati due disattivando la UART e uno riservato al GPS, e i prossimi
+candidati sono i due dell&#39;NFC. Il prototipo funziona, ma è fermo in attesa di
+nuove schede. Il codice non è ancora pubblico: quando lo sarà, ne
+riparleremo.</p>
+<h2 id="se-stai-costruendo-qualcosa">Se stai costruendo qualcosa</h2>
+<p>Oggi, con l&#39;aiuto dell&#39;AI, uno script nato per curiosità può diventare uno
+strumento in un paio di giorni. Va benissimo. Qualche accortezza lo rende
+utile anche agli altri:</p>
+<ol>
+<li><strong>Pubblica il codice, con una licenza.</strong> È il modo più semplice per
+ricevere correzioni. L&#39;avvertimento sui messaggi qui sopra viene proprio
+dal codice che Pietro ha pubblicato.</li>
+<li><strong>Dichiara cosa trasmette.</strong> Uno strumento che ascolta non pesa su
+nessuno. Uno che invia messaggi o annunci consuma aria di tutti.</li>
+<li><strong>Attenzione alle posizioni.</strong> Arrotonda quelle di casa, come fa lo script
+di Pietro.</li>
+<li><strong>Rispetta i servizi degli altri.</strong> Scarica i dati una volta e
+conservali, e leggi le regole: l&#39;EU MeshCore Analyzer, per esempio, non
+permette la raccolta automatica dal sito.</li>
+</ol>
+<p>MeshCore Tratte e MeshCore Tools sono anche nel catalogo
+<a href="https://meshcore-ita.github.io/awesome-meshcore/">awesome-meshcore</a>. Se hai
+un progetto tuo, raccontalo nel <a href="https://t.me/meshcore_ita">gruppo Telegram</a>
+o <a href="../catalogo-awesome-meshcore/">aggiungilo al catalogo</a>.</p>
+
+  </div>
+</section>
+<nav class="post-nav" aria-label="Articoli adiacenti">
+<a class="post-nav__link post-nav__link--prev" href="../../blog/catalogo-awesome-meshcore/"><span class="post-nav__label">Articolo precedente</span><span class="post-nav__title">Awesome MeshCore diventa un catalogo: ricerca, filtri per paese e stelle GitHub</span></a>
+<span class="post-nav__link post-nav__link--next post-nav__link--empty"></span>
+</nav>
+
+<div class="share">
+  <p class="share__label">Condividi</p>
+  <a class="share__btn" href="https://t.me/share/url?url=https%3A%2F%2Fmeshcore-ita.github.io%2Fblog%2Fvesuvio-venezia-strumenti%2F&text=Dal%20Vesuvio%20a%20Venezia%20in%2011%20ripetitori%2C%20e%20gli%20strumenti%20nati%20nel%20gruppo" target="_blank" rel="noopener">Telegram</a>
+  <button class="share__btn share__copy" type="button" data-copy-link="https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/" hidden>Copia link</button>
+  <span class="share__status" role="status" aria-live="polite"></span>
+</div>
+
+<section class="section related-posts" data-reveal>
+    <div class="section__head">
+      <p class="eyelash">Correlati</p>
+      <h2 class="section__title">Articoli correlati</h2>
+    </div>
+    <ul class="posts">
+    <li class="post-card">
+      <article class="post-card__inner">
+        <p class="post-card__meta"><time datetime="2026-10-29">29 ottobre 2026</time> · 3 min di lettura</p>
+        <h3 class="post-card__title"><a class="post-card__link" href="../../blog/mesh-node-configurator-qrmesh/">Mesh Node Configurator e QRMesh: due strumenti per le domande che tornano sempre</a></h3>
+        <p class="post-card__body">Cosa mettere in un nodo sul tetto e dove trovare la chiave di un canale sono le due domande che tornano più spesso nel gruppo. Per rispondere Alessandro ha creato Mesh Node Configurator e QRMesh, pubblicati con il codice su GitHub.</p>
+        <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/community/">Community</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/hardware/">Hardware</a></li></ul>
+      </article>
+    </li>
+    <li class="post-card">
+      <article class="post-card__inner">
+        <p class="post-card__meta"><time datetime="2026-10-23">23 ottobre 2026</time> · 4 min di lettura</p>
+        <h3 class="post-card__title"><a class="post-card__link" href="../../blog/galleria-antenne-novita/">Galleria antenne: correnti nel 3D, listato NEC collegato e foto a schermo intero</a></h3>
+        <p class="post-card__body">Da quando è nata la galleria sono arrivate la biquad e la collineare di Paolo, e con loro un po' di lavoro sotto il cofano. Ecco cosa è cambiato per chi guarda le schede e per chi vuole caricare un modello.</p>
+        <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/antenne/">Antenne</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/community/">Community</a></li></ul>
+      </article>
+    </li>
+    <li class="post-card">
+      <article class="post-card__inner">
+        <p class="post-card__meta"><time datetime="2026-10-19">19 ottobre 2026</time> · 11 min di lettura</p>
+        <h3 class="post-card__title"><a class="post-card__link" href="../../blog/zephcore-firmware-senza-loop/">ZephCore: MeshCore senza il loop di Arduino</a></h3>
+        <p class="post-card__body">Ne avevamo parlato di passaggio, come il firmware che supporta già i chip LoRa nuovi. Questa volta guardiamo dentro: come gira, cosa fa diversamente dal firmware ufficiale e quando ha senso provarlo.</p>
+        <ul class="tags"><li class="tag"><a class="tag__link" href="../../blog/tag/software/">Software</a></li><li class="tag"><a class="tag__link" href="../../blog/tag/rete/">Rete</a></li></ul>
+      </article>
+    </li>
+    </ul>
+  </section>
+<section class="section related" data-reveal>
+    <div class="section__head">
+      <p class="eyelash">Continua a leggere</p>
+      <h2 class="section__title">Altri contenuti MeshCore ITA</h2>
+    </div>
+    <div class="grid grid--2">
+      <a class="card" href="../../guida/">
+        <h3 class="card__title">Guida</h3>
+        <p class="card__body">Tutti i passaggi, in italiano, per configurare il tuo primo nodo MeshCore e agganciarlo alla mesh italiana.</p>
+      </a>
+      <a class="card" href="../../preset-radio/">
+        <h3 class="card__title">Preset radio</h3>
+        <p class="card__body">Frequenza, banda, spreading factor e coding rate che permettono a tutti i nodi MeshCore italiani di sentirsi tra loro.</p>
+      </a>
+      <a class="card" href="../../hardware/">
+        <h3 class="card__title">Hardware</h3>
+        <p class="card__body">Le board LoRa supportate dal firmware Companion, confrontate per chip, connettività e uso tipico.</p>
+      </a>
+      <a class="card" href="../">
+        <h3 class="card__title">Blog</h3>
+        <p class="card__body">Tutti gli articoli e le novità di MeshCore ITA.</p>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="foot__nav">
+      <p class="foot__nav-label">Inizia</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../guida/">Guida</a></li>
+        <li><a href="../../app/">App</a></li>
+      </ul>
+      <p class="foot__nav-label">Hardware</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../preset-radio/">Preset radio</a></li>
+        <li><a href="../../hardware/">Hardware</a></li>
+        <li><a href="../../installare-repeater/">Repeater</a></li>
+        <li><a href="../../link-budget/">Portata e link budget</a></li>
+      </ul>
+      <p class="foot__nav-label">Rete</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../mappa-copertura/">Mappa</a></li>
+        <li><a href="../../regioni/">Regioni</a></li>
+      </ul>
+      <p class="foot__nav-label">Riferimento</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../comandi/">Comandi</a></li>
+        <li><a href="../../problemi/">Problemi</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+        <li><a href="../../meshcore-vs-meshtastic/">Confronti</a></li>
+        <li><a href="../../glossario/">Glossario</a></li>
+        <li><a href="../../normativa/">Normativa</a></li>
+      </ul>
+      <p class="foot__nav-label">Community</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../community/">Community</a></li>
+      </ul>
+      <p class="foot__nav-label">Blog</p>
+      <ul class="foot__nav-list">
+        <li><a href="../../blog/" aria-current="true">Blog</a></li>
+      </ul>
+    </div>
+    <p class="site-footer__note">MeshCore ITA — community indipendente. Non affiliata al progetto MeshCore.</p>
+    <p class="site-footer__note">Contenuti sotto licenza CC BY 4.0, codice del sito sotto licenza MIT.</p>
+    <p class="foot__meta">Aggiornato il 31 dicembre 2026</p>
+    <p class="foot__meta">Trovato un errore o vuoi aggiungere qualcosa? <a class="link" href="https://github.com/meshcore-ita/meshcore-ita.github.io/edit/main/content/blog/vesuvio-venezia-strumenti.md" target="_blank" rel="noopener">Modifica questa pagina su GitHub<span class="ext-arrow">↗</span></a> — la modifica diventa una pull request.</p>
+    <ul class="site-footer__links">
+      <li><a href="https://t.me/meshcore_ita" target="_blank" rel="noopener">Telegram<span class="ext-arrow">↗</span></a></li>
+      <li><a href="https://github.com/meshcore-ita" target="_blank" rel="noopener">GitHub<span class="ext-arrow">↗</span></a></li>
+      <li><a href="https://meshcore.io/" target="_blank" rel="noopener">MeshCore<span class="ext-arrow">↗</span></a></li>
+      <li><a href="https://docs.meshcore.io/" target="_blank" rel="noopener">Docs<span class="ext-arrow">↗</span></a></li>
+      <li><a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">Flasher<span class="ext-arrow">↗</span></a></li>
+      <li><a href="https://map.meshcore.io/" target="_blank" rel="noopener">Mappa pubblica<span class="ext-arrow">↗</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="search" id="search" aria-label="Cerca nella documentazione" data-search-index="../../search-index.json" data-search-extra="../../antenne/search-index.json">
+  <form class="search__form" method="dialog">
+    <label class="sr-only" for="search-input">Cerca nella documentazione</label>
+    <input class="search__input" id="search-input" type="search" placeholder="Cerca nella documentazione…" autocomplete="off" spellcheck="false">
+    <button class="search__close" type="submit" value="close" aria-label="Chiudi">Esc</button>
+  </form>
+  <ul class="search__results" id="search-results"></ul>
+  <p class="search__empty" id="search-empty" hidden>Nessun risultato.</p>
+</dialog>
+<script type="module" src="../../assets/js/main.js?v=6" defer></script>
+<script type="module" src="../../assets/js/search.js?v=2" defer></script>
+<script type="module" src="../../assets/js/widgets.js?v=2" defer></script>
+</body>
+</html>

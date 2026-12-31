@@ -4,8 +4,135 @@
   <id>https://meshcore-ita.github.io/blog/</id>
   <link rel="self" href="https://meshcore-ita.github.io/feed.xml"/>
   <link rel="alternate" href="https://meshcore-ita.github.io/blog/"/>
-  <updated>2026-12-12T10:00:00+01:00</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>MeshCore ITA</name></author>
+  <entry>
+    <id>https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/</id>
+    <title>Dal Vesuvio a Venezia in 11 ripetitori, e gli strumenti nati nel gruppo</title>
+    <link rel="alternate" href="https://meshcore-ita.github.io/blog/vesuvio-venezia-strumenti/"/>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary type="text">Il 23 dicembre si accende un ripetitore sul Vesuvio. Due giorni dopo un nodo a Venezia sente il suo annuncio, e nel giro di una settimana lo script che ha disegnato quel percorso diventa uno strumento per tutti. Non è l'unico progetto nato nel gruppo.</summary>
+    <category term="community" label="Community"/>
+    <category term="software" label="Software"/>
+    <category term="rete" label="Rete"/>
+    <content type="html">&lt;section class=&quot;section&quot;&gt;
+  &lt;p class=&quot;post-meta&quot;&gt;&lt;time datetime=&quot;2026-12-31&quot;&gt;31 dicembre 2026&lt;/time&gt; · &lt;span class=&quot;post-meta__author&quot;&gt;MeshCore ITA&lt;/span&gt; · 6 min di lettura&lt;/p&gt;
+  &lt;ul class=&quot;tags&quot;&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/community/&quot;&gt;Community&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/software/&quot;&gt;Software&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;tag&quot;&gt;&lt;a class=&quot;tag__link&quot; href=&quot;../../blog/tag/rete/&quot;&gt;Rete&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;div class=&quot;prose&quot;&gt;
+&lt;h2 id=&quot;cosa-e-successo&quot;&gt;Cosa è successo&lt;/h2&gt;
+&lt;p&gt;Il 22 dicembre Pietro, dal Veneto ma in quei giorni a Palermo, chiede nel
+gruppo se qualcuno ha già pensato a un ripetitore sul Faito, per collegare la
+Sicilia alla Campania. Giuliano risponde che il giorno dopo ne installano uno
+sul Vesuvio. Il 23, poco prima delle 13, &lt;code&gt;IQ8GT-RPT-VESUVIO&lt;/code&gt; è acceso.&lt;/p&gt;
+&lt;p&gt;Il 25 dicembre alle 23:46 il nodo di Pietro a Venezia riceve un suo annuncio.
+In linea d&amp;#39;aria sono &lt;strong&gt;547 km&lt;/strong&gt;, attraversati con &lt;strong&gt;11 ripetitori&lt;/strong&gt;: Napoli,
+T_Rotonda e Monte Calvo in Abruzzo, Ostia, Roma nord, Foligno, Gubbio, Urbino,
+un nodo di cui non si conosce la posizione, Monte Cesen e un ultimo
+ripetitore nel Veneziano.&lt;/p&gt;
+&lt;p&gt;Uno degli 11 all&amp;#39;inizio era un mistero: Pietro ne aveva solo il codice,
+&lt;code&gt;5518&lt;/code&gt;. La mattina dopo Fabrizio lo ha trovato
+sull&amp;#39;&lt;a href=&quot;https://meshcore-analyzer.eu/&quot;&gt;EU MeshCore Analyzer&lt;/a&gt;: è &lt;code&gt;IR0FO&lt;/code&gt;, della
+sezione ARI di Foligno. Il giorno stesso, sempre passando da Foligno, a
+Venezia sono arrivati anche un nodo campano da 545 km e San Marco in Puglia da
+494 km.&lt;/p&gt;
+&lt;h2 id=&quot;cosa-dimostra-e-cosa-no&quot;&gt;Cosa dimostra, e cosa no&lt;/h2&gt;
+&lt;p&gt;È un bel risultato, ma va letto per quello che è: &lt;strong&gt;un annuncio, ricevuto in
+una direzione&lt;/strong&gt;. Non è una conversazione fra Napoli e Venezia. Un messaggio
+diretto deve arrivare e la conferma deve tornare indietro, e con 11
+passaggi basta che ne manchi uno.&lt;/p&gt;
+&lt;p&gt;C&amp;#39;è poi un dettaglio nel firmware. Dalla versione 1.16.0 un ripetitore, con
+le impostazioni predefinite, non inoltra più gli annunci che hanno già fatto
+8 passaggi (&lt;code&gt;flood.max.advert&lt;/code&gt;). Questo ne ha fatti 11: almeno gli ultimi tre
+ripetitori, quindi, non applicavano quel limite, perché hanno un firmware
+precedente o un valore più alto.&lt;/p&gt;
+&lt;p&gt;Il limite serve a risparmiare aria, come spiegato in
+&lt;a href=&quot;../aria-condivisa/&quot;&gt;Un canale per tutti&lt;/a&gt;, e non è un buon motivo per
+alzarlo. Riguarda solo gli annunci: per i messaggi in flood il massimo
+predefinito resta 64 passaggi. Man mano che la rete si aggiorna, però,
+ricezioni come questa diventeranno più rare, anche se i collegamenti radio
+sono gli stessi.&lt;/p&gt;
+&lt;h2 id=&quot;meshcore-tratte-la-cartolina-del-percorso&quot;&gt;MeshCore Tratte: la cartolina del percorso&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://pietromezzaroba.github.io/meshcore-tratte/&quot;&gt;Web app&lt;/a&gt; ·
+&lt;a href=&quot;https://github.com/PietroMezzaroba/meshcore-tratte&quot;&gt;codice&lt;/a&gt; (MIT)&lt;/p&gt;
+&lt;p&gt;La mappa del percorso è piaciuta, e in due hanno chiesto come fosse fatta.
+Pietro ha risposto: «con un po&amp;#39; di codice e l&amp;#39;aiuto dell&amp;#39;AI». Il 29 dicembre,
+poco più di un giorno dopo la richiesta di poterla rifare, lo script era
+ripulito e pubblico. Ha due parti.&lt;/p&gt;
+&lt;p&gt;La &lt;strong&gt;web app&lt;/strong&gt; disegna la tratta e la esporta in PNG. Il percorso si può:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;comporre a mano, cercando i ripetitori per nome o per prefisso;&lt;/li&gt;
+&lt;li&gt;ricavare dagli hop letti sul nodo, a 1 o 2 byte. Se più ripetitori hanno lo
+stesso prefisso, l&amp;#39;app propone il più coerente con la rotta e si può
+cambiare;&lt;/li&gt;
+&lt;li&gt;importare da un file JSON prodotto dallo script.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Le posizioni arrivano dalla mappa ufficiale e si aggiornano una volta al
+giorno. Chi non è sulla mappa, come Foligno, si aggiunge a mano; se la
+posizione non è nota, il tratto diventa tratteggiato. All&amp;#39;apertura c&amp;#39;è già
+l&amp;#39;esempio Vesuvio–Venezia.&lt;/p&gt;
+&lt;p&gt;Lo &lt;strong&gt;script Python&lt;/strong&gt; resta collegato a un companion, via WiFi o USB, e
+registra gli annunci ricevuti con il loro percorso. Quando esporta il file
+arrotonda la posizione del tuo nodo a circa 1 km.&lt;/p&gt;
+&lt;p&gt;Un avvertimento, letto nel codice: lo script scarica anche i messaggi in
+attesa sul companion, ma non li salva. Il firmware li cancella dalla coda
+appena vengono letti, quindi &lt;strong&gt;potresti non ritrovarli nell&amp;#39;app&lt;/strong&gt;. Finché è
+così, meglio usare un companion dedicato all&amp;#39;ascolto.&lt;/p&gt;
+&lt;h2 id=&quot;meshcore-tools-fin-dove-arriva-il-segnale&quot;&gt;MeshCore Tools: fin dove arriva il segnale&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://meshcore.sa-robotics.com/&quot;&gt;meshcore.sa-robotics.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Andrea, da Pesaro, non aveva ancora una radio quando ha presentato il suo
+servizio: lo ha creato per capire la copertura del segnale. Sono due
+strumenti, più una guida per chi comincia:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Copertura&lt;/strong&gt;: scegli un punto e l&amp;#39;altezza dell&amp;#39;antenna, e la mappa si
+colora dove il segnale dovrebbe arrivare;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Percorso&lt;/strong&gt;: scegli due punti, fino a 1.200 km di distanza, e il
+pianificatore dice se si sentono direttamente. Altrimenti cerca una catena
+di ripetitori già attivi e propone dove metterne di nuovi.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Il calcolo considera il terreno, gli edifici e la vegetazione di
+OpenStreetMap. Il preset già selezionato è EU/UK Narrow, quello che usiamo in
+Italia. Senza registrarsi si possono fare 20 simulazioni al giorno. Il sito
+è gratuito, ma il codice non è pubblico.&lt;/p&gt;
+&lt;p&gt;È una stima, e la guida del sito lo dice: riflessioni e fading non sono
+modellati, e l&amp;#39;altezza delle antenne esistenti è ipotizzata. Serve a
+scegliere dove provare, poi decide la prova sul campo. Per i conti a mano
+c&amp;#39;è la nostra pagina sul &lt;a href=&quot;../../link-budget/&quot;&gt;link budget&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;in-lavorazione-un-nodo-che-muove-le-cose&quot;&gt;In lavorazione: un nodo che muove le cose&lt;/h2&gt;
+&lt;p&gt;Un altro membro del gruppo sta lavorando a un firmware MeshCore per XIAO
+nRF52 che comanda &lt;strong&gt;relè e motori passo-passo&lt;/strong&gt;. L&amp;#39;idea di partenza è
+orientare da soli i pannelli solari di un ripetitore. I comandi arrivano dalla
+CLI, da un&amp;#39;interfaccia web o da un altro nodo, con un messaggio come
+&lt;code&gt;PASSWORD:RELAY1_ON&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Il problema sono i pin: il modulo LoRa li occupa quasi tutti. Per ora ne ha
+recuperati due disattivando la UART e uno riservato al GPS, e i prossimi
+candidati sono i due dell&amp;#39;NFC. Il prototipo funziona, ma è fermo in attesa di
+nuove schede. Il codice non è ancora pubblico: quando lo sarà, ne
+riparleremo.&lt;/p&gt;
+&lt;h2 id=&quot;se-stai-costruendo-qualcosa&quot;&gt;Se stai costruendo qualcosa&lt;/h2&gt;
+&lt;p&gt;Oggi, con l&amp;#39;aiuto dell&amp;#39;AI, uno script nato per curiosità può diventare uno
+strumento in un paio di giorni. Va benissimo. Qualche accortezza lo rende
+utile anche agli altri:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Pubblica il codice, con una licenza.&lt;/strong&gt; È il modo più semplice per
+ricevere correzioni. L&amp;#39;avvertimento sui messaggi qui sopra viene proprio
+dal codice che Pietro ha pubblicato.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dichiara cosa trasmette.&lt;/strong&gt; Uno strumento che ascolta non pesa su
+nessuno. Uno che invia messaggi o annunci consuma aria di tutti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attenzione alle posizioni.&lt;/strong&gt; Arrotonda quelle di casa, come fa lo script
+di Pietro.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rispetta i servizi degli altri.&lt;/strong&gt; Scarica i dati una volta e
+conservali, e leggi le regole: l&amp;#39;EU MeshCore Analyzer, per esempio, non
+permette la raccolta automatica dal sito.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;MeshCore Tratte e MeshCore Tools sono anche nel catalogo
+&lt;a href=&quot;https://meshcore-ita.github.io/awesome-meshcore/&quot;&gt;awesome-meshcore&lt;/a&gt;. Se hai
+un progetto tuo, raccontalo nel &lt;a href=&quot;https://t.me/meshcore_ita&quot;&gt;gruppo Telegram&lt;/a&gt;
+o &lt;a href=&quot;../catalogo-awesome-meshcore/&quot;&gt;aggiungilo al catalogo&lt;/a&gt;.&lt;/p&gt;
+
+  &lt;/div&gt;
+&lt;/section&gt;</content>
+  </entry>
   <entry>
     <id>https://meshcore-ita.github.io/blog/catalogo-awesome-meshcore/</id>
     <title>Awesome MeshCore diventa un catalogo: ricerca, filtri per paese e stelle GitHub</title>
